@@ -1531,6 +1531,11 @@
   .rail-status .rs-top, .rail-status .rs-sub { padding-left: 0; margin-left: 0; overflow-wrap: anywhere; }
   .rail-status .rs-sub { line-height: 1.4; text-wrap: balance; }
 
+  /* ACE-37: acronym letters (e.g. "- S:") in bold Original Orange */
+  .reader-body .acr-letter { color: var(--accent-bright, #fb923c); font-weight: 800; }
+  .reader-body mark .acr-letter, .reader-body .acr-letter mark { color: inherit; }
+  body.night-vision .reader-body .acr-letter { color: #ff5a5a; font-weight: 800; }
+
 </style>
 </head>
 <body>
@@ -2418,6 +2423,64 @@
     $("libReader").scrollTop = 0;
     try { if (window.ArkHighlights) window.ArkHighlights.libOpened(g, s); } catch (e) { console.warn(e); }
     try { if (window.ArkFieldDiagrams) window.ArkFieldDiagrams.insert(g, s); } catch (e) { console.warn(e); }
+    try { arkColorAcronymLetters($("readerContent").querySelector(".reader-body")); } catch (e) { console.warn(e); }
+  }
+
+  /* ACE-37: lines like "- S: Size up..." — color the leading "S:" bold Original Orange.
+     Runs after highlights build their paragraph blocks; wraps text in place so the
+     text content (and highlight offsets) stay unchanged. */
+  function arkColorAcronymLetters(root) {
+    if (!root) return;
+    const blocks = root.querySelectorAll(".hl-block");
+    const targets = blocks.length ? Array.from(blocks) : [root];
+    const re = /^([ \t]*[-*\u2022][ \t]+)([A-Z]:)/;
+    const collect = (blk) => {
+      const w = document.createTreeWalker(blk, NodeFilter.SHOW_TEXT, null);
+      const out = []; let n;
+      while ((n = w.nextNode())) if (!n.parentNode.closest(".acr-letter")) out.push(n);
+      return out;
+    };
+    for (const blk of targets) {
+      for (let guard = 0; guard < 2000; guard++) {
+        const nodes = collect(blk);
+        // Build a linear text with positions; a wrapped letter counts as text but is excluded,
+        // so track line starts across excluded spans via the block's full text instead.
+        let found = null, pos = 0, prevEndedWithNewline = true;
+        const wAll = document.createTreeWalker(blk, NodeFilter.SHOW_TEXT, null);
+        const all = []; let nn; while ((nn = wAll.nextNode())) all.push(nn);
+        for (const node of all) {
+          const t = node.nodeValue;
+          const excluded = !!node.parentNode.closest(".acr-letter");
+          if (!excluded) {
+            const starts = [];
+            if (prevEndedWithNewline) starts.push(0);
+            for (let k = t.indexOf("\n"); k >= 0; k = t.indexOf("\n", k + 1)) if (k + 1 < t.length) starts.push(k + 1);
+            for (const s of starts) {
+              const nl = t.indexOf("\n", s);
+              const m = t.slice(s, nl < 0 ? t.length : nl).match(re);
+              if (m) { const a0 = pos + s + m[1].length; found = { s: a0, e: a0 + 2 }; break; }
+            }
+          }
+          if (found) break;
+          if (t.length) prevEndedWithNewline = t.endsWith("\n");
+          pos += t.length;
+        }
+        if (!found) break;
+        const span = document.createElement("span"); span.className = "acr-letter";
+        let inserted = false, p2 = 0;
+        for (const node of all) {
+          const len = node.nodeValue.length, s0 = p2, e0 = p2 + len; p2 = e0;
+          if (e0 <= found.s || s0 >= found.e) continue;
+          const a = Math.max(found.s, s0) - s0, b = Math.min(found.e, e0) - s0;
+          let mid = node;
+          if (a > 0) mid = mid.splitText(a);
+          if (b - a < mid.nodeValue.length) mid.splitText(b - a);
+          if (!inserted) { mid.parentNode.insertBefore(span, mid); inserted = true; }
+          span.appendChild(mid);
+        }
+        if (!inserted) break;
+      }
+    }
   }
 
   $("printGuideBtn").addEventListener("click", () => window.print());
