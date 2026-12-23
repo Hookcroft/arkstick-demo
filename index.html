@@ -719,7 +719,7 @@
   @media print {
     body, html { background: #fff !important; color: #000 !important; height: auto !important; }
     .app { height: auto !important; max-width: none !important; }
-    header, .lib-sidebar, .lib-back, .reader-actions, #view-chat, #view-visuals, #view-wiki, #view-tools, .morse-overlay { display: none !important; }
+    header, .lib-sidebar, .lib-back, .reader-actions, #view-chat, #view-visuals, #view-wiki, #view-tools, #view-plan, #view-maps, .hub-bar, .morse-overlay { display: none !important; }
     #view-library { display: block !important; }
     .lib-shell { display: block !important; }
     .lib-reader { display: block !important; padding: 0 !important; overflow: visible !important; }
@@ -773,13 +773,13 @@
   @media print {
     /* Print sheets live inside .app, so keep .app but hide everything except the chosen sheet */
     body.print-family .app, body.print-wallet .app { display: block !important; height: auto !important; overflow: visible !important; }
-    body.print-family .app > *:not(#view-tools):not(.main-col), body.print-wallet .app > *:not(#view-tools):not(.main-col) { display: none !important; }
-    body.print-family #view-tools, body.print-wallet #view-tools { display: block !important; height: auto !important; overflow: visible !important; }
-    body.print-family #view-tools .tools-wrap, body.print-wallet #view-tools .tools-wrap,
-    body.print-family #view-tools .tools-inner, body.print-wallet #view-tools .tools-inner { display: block !important; height: auto !important; overflow: visible !important; max-width: none !important; padding: 0 !important; margin: 0 !important; }
-    body.print-family #view-tools .tool-card, body.print-wallet #view-tools .tool-card,
+    body.print-family .app > *:not(#view-plan):not(.main-col), body.print-wallet .app > *:not(#view-plan):not(.main-col) { display: none !important; }
+    body.print-family #view-plan, body.print-wallet #view-plan { display: block !important; height: auto !important; overflow: visible !important; }
+    body.print-family #view-plan .tools-wrap, body.print-wallet #view-plan .tools-wrap,
+    body.print-family #view-plan .tools-inner, body.print-wallet #view-plan .tools-inner { display: block !important; height: auto !important; overflow: visible !important; max-width: none !important; padding: 0 !important; margin: 0 !important; }
+    body.print-family #view-plan .tool-card, body.print-wallet #view-plan .tool-card,
     body.print-family .morse-overlay, body.print-wallet .morse-overlay { display: none !important; }
-    body.print-family #view-tools #printablesCard, body.print-wallet #view-tools #printablesCard { display: block !important; background: #fff !important; border: none !important; padding: 0 !important; }
+    body.print-family #view-plan #printablesCard, body.print-wallet #view-plan #printablesCard { display: block !important; background: #fff !important; border: none !important; padding: 0 !important; }
     body.print-family #printablesCard > *:not(.ps-preview), body.print-wallet #printablesCard > *:not(.ps-preview) { display: none !important; }
     body.print-family .ps-preview, body.print-wallet .ps-preview { display: block !important; background: #fff !important; padding: 0 !important; overflow: visible !important; }
     body.print-family .print-sheet, body.print-wallet .print-sheet { display: none !important; }
@@ -1078,7 +1078,7 @@
     .tb-wiki .nv-txt { display: none; }
     .main-col { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
     .bottom-nav {
-      display: grid; grid-template-columns: repeat(6, 1fr);
+      display: grid; grid-template-columns: repeat(5, 1fr);
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
       background: rgba(13,17,24,0.96); backdrop-filter: blur(12px);
       border-top: 1px solid var(--border-2);
@@ -1164,7 +1164,7 @@
   @media print {
     /* Flagship layout: views live inside .main-col, so keep it (and only the Tools view) when printing sheets */
     body.print-family .app > .main-col, body.print-wallet .app > .main-col { display: block !important; height: auto !important; overflow: visible !important; padding: 0 !important; }
-    body.print-family .main-col > *:not(#view-tools), body.print-wallet .main-col > *:not(#view-tools),
+    body.print-family .main-col > *:not(#view-plan), body.print-wallet .main-col > *:not(#view-plan),
     body.print-family .app > .rail, body.print-wallet .app > .rail,
     body.print-family .app > .bottom-nav, body.print-wallet .app > .bottom-nav { display: none !important; }
   }
@@ -1478,6 +1478,52 @@
   body.night-vision .rmap-tile { filter: grayscale(1) sepia(1) hue-rotate(-50deg) saturate(6) brightness(0.7); }
   body.night-vision .rmap-tiles { background: #000; }
 
+  /* ===== ACE-35: 5-tab layout (Home, Guides, Maps, Plan, Tools) ===== */
+  .ql-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  @media (max-width: 720px) { .ql-grid { grid-template-columns: repeat(2, 1fr); } }
+  .ql-btn { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left; cursor: pointer; font: inherit; color: var(--text);
+    padding: 14px 14px 12px; border-radius: 14px; border: 1px solid var(--border-2, var(--border)); background: var(--surface, #11161f); transition: border-color .15s, transform .1s; }
+  .ql-btn:hover { border-color: var(--accent); }
+  .ql-btn:active { transform: scale(0.98); }
+  .ql-ico { font-size: 24px; line-height: 1; }
+  .ql-name { font-weight: 800; font-size: 15px; }
+  .ql-sub { font-size: 11.5px; color: var(--muted); line-height: 1.3; }
+  #view-guides { flex-direction: column; min-height: 0; overflow: hidden; }
+  #view-guides.active { display: flex; }
+  .hub-bar { flex: 0 0 auto; display: flex; flex-direction: column; gap: 8px; padding: 10px 12px 8px; border-bottom: 1px solid var(--border); background: var(--bg); }
+  .plan-bar { border: 1px solid var(--border-2, var(--border)); border-radius: 14px; background: var(--surface, #11161f); padding: 8px; }
+  .seg { display: inline-flex; gap: 4px; padding: 4px; border-radius: 12px; background: var(--surface-2, rgba(255,255,255,0.04)); border: 1px solid var(--border); align-self: flex-start; max-width: 100%; flex-wrap: wrap; }
+  .seg-btn { font: inherit; font-size: 13px; font-weight: 700; padding: 7px 14px; border-radius: 9px; border: none; background: transparent; color: var(--muted); cursor: pointer; white-space: nowrap; }
+  .seg-btn.active { background: var(--accent); color: #0b0f16; }
+  .cat-pills { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+  .cat-pills[hidden] { display: none; }
+  .cat-pill { flex: 0 0 auto; font: inherit; font-size: 12px; font-weight: 700; padding: 5px 11px; border-radius: 999px; cursor: pointer;
+    border: 1px solid var(--border-2, var(--border)); background: var(--surface, #11161f); color: var(--text); white-space: nowrap; }
+  .cat-pill.active { background: rgba(249,115,22,0.18); border-color: var(--accent); color: var(--accent-2, var(--accent)); }
+  .gpanel { display: none; flex: 1; min-height: 0; flex-direction: column; }
+  .gpanel.active { display: flex; }
+  #view-visuals.gpanel.active, #view-wiki.gpanel.active { overflow-y: auto; }
+  #view-library.gpanel.active .lib-shell { flex: 1; min-height: 0; }
+  .gcat-empty { padding: 14px; color: var(--muted); font-size: 13px; }
+  .chat-back-row { padding: 8px 12px 0; }
+  .tools-link-grid { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 10px; }
+  .radio-freq-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
+  .radio-freq-grid > div { border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; display: flex; flex-direction: column; gap: 2px; background: var(--surface-2, rgba(255,255,255,0.03)); }
+  .radio-freq-grid b { color: var(--accent); font-size: 13px; }
+  .radio-freq-grid span { font-size: 12px; color: var(--muted); }
+  .conv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; margin-top: 8px; }
+  .conv-item { border: 1px solid var(--border); border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 6px; }
+  .conv-item label { font-size: 12.5px; font-weight: 700; }
+  .conv-row { display: flex; align-items: center; gap: 6px; }
+  .conv-row input { flex: 1; min-width: 0; font: inherit; font-size: 14px; padding: 7px 9px; border-radius: 8px; border: 1px solid var(--border-2, var(--border)); background: var(--bg); color: var(--text); }
+  .conv-row span { font-size: 12px; color: var(--muted); min-width: 64px; }
+  body.night-vision .ql-btn, body.night-vision .cat-pill, body.night-vision .plan-bar { background: #050101; border-color: #3a0b0b; }
+  body.night-vision .seg { background: #0a0202; border-color: #3a0b0b; }
+  body.night-vision .seg-btn.active { background: #ff2a2a; color: #000; }
+  body.night-vision .cat-pill.active { background: rgba(255,42,42,0.15); border-color: #7f1d1d; color: #ff4d4d; }
+  body.night-vision .radio-freq-grid b { color: #ff4d4d; }
+  @media print { .hub-bar, .chat-back-row, .ql-grid { display: none !important; } }
+
 </style>
 </head>
 <body>
@@ -1497,12 +1543,10 @@
     <div class="rail-label">Command</div>
     <nav class="rail-nav" aria-label="Main">
       <button class="tab-btn active" data-tab="home"><svg class="rail-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-6h4v6"/></svg><span>Home</span></button>
-      <button class="tab-btn" data-tab="chat"><svg class="rail-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4A2.5 2.5 0 0 1 4 13.5z"/><path d="M8 8h8M8 11.5h5"/></svg><span>AI Chat</span></button>
-      <button class="tab-btn" data-tab="library"><svg class="rail-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H11v17H5.5A1.5 1.5 0 0 0 4 21.5z"/><path d="M20 4.5A1.5 1.5 0 0 0 18.5 3H13v17h5.5a1.5 1.5 0 0 1 1.5 1.5z"/></svg><span>Library</span><span class="nav-count">26</span></button>
-      <button class="tab-btn" data-tab="visuals"><svg class="rail-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-8 8"/></svg><span>Visuals</span><span class="nav-count">18</span></button>
-      <button class="tab-btn" data-tab="wiki"><svg class="rail-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg><span>Wiki</span></button>
+      <button class="tab-btn" data-tab="guides"><svg class="rail-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H11v17H5.5A1.5 1.5 0 0 0 4 21.5z"/><path d="M20 4.5A1.5 1.5 0 0 0 18.5 3H13v17h5.5a1.5 1.5 0 0 1 1.5 1.5z"/></svg><span>Guides</span></button>
       <button class="tab-btn" data-tab="maps"><svg class="rail-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6z"/><path d="M9 4v14M15 6v14"/></svg><span>Maps</span></button>
-    <button class="tab-btn" data-tab="tools"><svg class="rail-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0-5.3 5L3.5 17.2a1.8 1.8 0 0 0 2.5 2.5l5.7-5.7a4 4 0 0 0 5-5.3l-2.6 2.6-2.3-.6-.6-2.3z"/></svg><span>Tools</span></button>
+      <button class="tab-btn" data-tab="plan"><svg class="rail-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.8h6V4"/><path d="m8.5 11 1.6 1.6L13 9.7"/><path d="M8.5 16.5h7"/></svg><span>Plan</span></button>
+      <button class="tab-btn" data-tab="tools"><svg class="rail-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0-5.3 5L3.5 17.2a1.8 1.8 0 0 0 2.5 2.5l5.7-5.7a4 4 0 0 0 5-5.3l-2.6 2.6-2.3-.6-.6-2.3z"/></svg><span>Tools</span></button>
     </nav>
     <div class="rail-foot">
       <button class="nv-btn rail-nv" data-nv-toggle aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span>Night Vision</span></button>
@@ -1532,7 +1576,7 @@
         <span class="sp-long">100% OFFLINE • </span><span class="sp-short">OFFLINE • </span><span id="statusText">LOCAL AI…</span>
         <span class="sp-sub" id="statusCounts"></span>
       </div>
-      <button class="tb-wiki tab-btn" data-tab="wiki" aria-label="Offline Wikipedia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg><span class="nv-txt">Wiki</span></button>
+      <button class="tb-wiki tab-btn" data-tab="guides" data-guides-panel="wiki" aria-label="Offline Wikipedia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg><span class="nv-txt">Wiki</span></button>
       <button class="nv-btn" data-nv-toggle aria-pressed="false" title="Red Night-Vision Mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span class="nv-txt">Night Vision</span></button>
     </div>
   </header>
@@ -1558,23 +1602,12 @@
         <div class="mode-row" id="homeModes"><span class="mode-lbl">Mode</span><button type="button" class="mode-pill active" data-mode="survival" data-modegroup="home">Survival Expert</button><button type="button" class="mode-pill" data-mode="medical" data-modegroup="home">Medical &amp; First Aid</button><button type="button" class="mode-pill" data-mode="hacks" data-modegroup="home">Field Hacks</button><button type="button" class="mode-pill" data-mode="general" data-modegroup="home">General</button></div>
       </div>
 
-      <button type="button" class="home-fp-btn" id="homeFamilyPlanBtn" data-tile="familyplan" aria-label="Family Plan — start creating your family emergency plan">
-        <span class="hfp-ico" aria-hidden="true">👨‍👩‍👧‍👦</span>
-        <span class="hfp-main"><span class="hfp-title">Family Plan</span><span class="hfp-sub">Start creating your family emergency plan: contacts, rally points &amp; go-bag checklists</span></span>
-        <span class="hfp-go" aria-hidden="true">›</span>
-      </button>
-
-      <div class="home-sec-h"><h2>Command Center</h2><span id="homeCounts">27 guides • 1,716 passages • 18 diagrams</span></div>
-      <div class="tile-grid" id="tileGrid">
-        <button class="tile" data-tile="chat"><span class="tile-ico "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4A2.5 2.5 0 0 1 4 13.5z"/><path d="M8 8h8M8 11.5h5"/></svg></span><span class="tile-name">AI Survival Assistant</span><span class="tile-sub">Offline Qwen 2.5 • Cited answers</span><span class="tile-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span></button>
-        <button class="tile" data-tile="library"><span class="tile-ico "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H11v17H5.5A1.5 1.5 0 0 0 4 21.5z"/><path d="M20 4.5A1.5 1.5 0 0 0 18.5 3H13v17h5.5a1.5 1.5 0 0 1 1.5 1.5z"/></svg></span><span class="tile-name">Survival Library</span><span class="tile-sub">27 guides • 1,716 passages</span><span class="tile-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span></button>
-        <button class="tile" data-tile="visuals"><span class="tile-ico blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-8 8"/></svg></span><span class="tile-name">Visual Diagrams</span><span class="tile-sub">18 step-by-step guides + CPR video</span><span class="tile-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span></button>
-        <button class="tile" data-tile="wiki"><span class="tile-ico green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg></span><span class="tile-name">Offline Wikipedia</span><span class="tile-sub">Simple English + WikiMed</span><span class="tile-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span></button>
-        <button class="tile" data-tile="hacks"><span class="tile-ico "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg></span><span class="tile-name">Survival Hacks &amp; Myths</span><span class="tile-sub">Improvised tricks + safety warnings</span><span class="tile-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span></button>
-        <button class="tile" data-tile="print"><span class="tile-ico green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8V3h10v5"/><rect x="3" y="8" width="18" height="9" rx="2"/><path d="M7 14h10v7H7z"/></svg></span><span class="tile-name">Printable Sheets</span><span class="tile-sub">Family plan + 6 wallet cheat cards</span><span class="tile-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span></button>
-        <button class="tile" data-tile="morse"><span class="tile-ico blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M4.9 4.9a10 10 0 0 0 0 14.2M19.1 4.9a10 10 0 0 1 0 14.2"/></svg></span><span class="tile-name">Morse &amp; Radio Comms</span><span class="tile-sub">Translator, flasher &amp; frequencies</span><span class="tile-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span></button>
-        <button class="tile" data-tile="maps"><span class="tile-ico "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6z"/><path d="M9 4v14M15 6v14"/><circle cx="12" cy="10.5" r="1.8"/></svg></span><span class="tile-name">Regional Maps &amp; Pins</span><span class="tile-sub">Offline US map • mark bug-out spots</span><span class="tile-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span></button>
-        <button class="tile" data-tile="shutoff"><span class="tile-ico red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16v-4l2-5h12l2 5v4"/><path d="M3 16h18v3H3z"/><circle cx="7" cy="19" r="1.3"/><circle cx="17" cy="19" r="1.3"/></svg></span><span class="tile-name">Home &amp; Vehicle Basics</span><span class="tile-sub">Shut-offs, jump-start &amp; winter kit</span><span class="tile-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span></button>
+      <div class="home-sec-h"><h2>Quick Launch</h2><span id="homeCounts">27 guides • 1,716 passages • 18 diagrams</span></div>
+      <div class="ql-grid" id="quickLaunch">
+        <button type="button" class="ql-btn" id="homeFamilyPlanBtn" data-tile="familyplan"><span class="ql-ico">👨‍👩‍👧‍👦</span><span class="ql-name">Family Plan</span><span class="ql-sub">Contacts, rally points &amp; go-bag lists</span></button>
+        <button type="button" class="ql-btn" data-tile="checklists"><span class="ql-ico">✅</span><span class="ql-name">Checklists</span><span class="ql-sub">Interactive go-bag, home &amp; vehicle kits</span></button>
+        <button type="button" class="ql-btn" data-tile="maps"><span class="ql-ico">🗺️</span><span class="ql-name">Maps</span><span class="ql-sub">Offline US map, roads, topo, trails &amp; pins</span></button>
+        <button type="button" class="ql-btn" data-tile="quickref"><span class="ql-ico">🚑</span><span class="ql-name">Emergency Quick-Ref</span><span class="ql-sub">Quick Field Reference &amp; First Aid</span></button>
       </div>
 
       <div class="home-foot">
@@ -1585,6 +1618,7 @@
   </section>
 
   <section class="view" id="view-chat">
+    <div class="chat-back-row"><button type="button" class="btn-ghost" id="chatBackHome">← Back to Home</button></div>
     <div class="chat-modes mode-row" id="chatModes"><span class="mode-lbl">Mode</span><button type="button" class="mode-pill active" data-mode="survival" data-modegroup="chat">Survival Expert</button><button type="button" class="mode-pill" data-mode="medical" data-modegroup="chat">Medical &amp; First Aid</button><button type="button" class="mode-pill" data-mode="hacks" data-modegroup="chat">Field Hacks</button><button type="button" class="mode-pill" data-mode="general" data-modegroup="chat">General</button></div>
     <div class="toolbar">
       <label class="toggle-wrap">
@@ -1615,7 +1649,28 @@
     </div>
   </section>
 
-  <section class="view" id="view-library">
+  <section class="view" id="view-guides">
+    <div class="hub-bar" id="guidesHubBar">
+      <div class="seg" role="tablist" aria-label="Guides sections">
+        <button type="button" class="seg-btn active" data-gpanel-btn="library" role="tab" aria-selected="true">📚 All Guides</button>
+        <button type="button" class="seg-btn" data-gpanel-btn="visuals" role="tab" aria-selected="false">🖼️ Visuals</button>
+        <button type="button" class="seg-btn" data-gpanel-btn="wiki" role="tab" aria-selected="false">🌐 Wiki</button>
+      </div>
+      <div class="cat-pills" id="guideCatPills" role="group" aria-label="Guide categories">
+        <button type="button" class="cat-pill active" data-gcat="all">All</button>
+        <button type="button" class="cat-pill" data-gcat="firstaid">🩹 First Aid</button>
+        <button type="button" class="cat-pill" data-gcat="shelters">⛺ Shelters</button>
+        <button type="button" class="cat-pill" data-gcat="water">💧 Water &amp; Food</button>
+        <button type="button" class="cat-pill" data-gcat="hacks">💡 Survival Hacks</button>
+        <button type="button" class="cat-pill" data-gcat="nav">🧭 Navigation</button>
+        <button type="button" class="cat-pill" data-gcat="comms">📻 Comms &amp; Power</button>
+        <button type="button" class="cat-pill" data-gcat="weather">⛈️ Weather &amp; Hazards</button>
+        <button type="button" class="cat-pill" data-gcat="security">🛡️ Security</button>
+        <button type="button" class="cat-pill" data-gcat="checklists">✅ Checklists</button>
+        <button type="button" class="cat-pill" data-gcat="pdf">📄 Official PDFs</button>
+      </div>
+    </div>
+  <section class="gpanel active" id="view-library" data-gpanel="library">
     <div class="lib-shell" id="libShell">
       <aside class="lib-sidebar">
         <div class="lib-search">
@@ -1634,7 +1689,7 @@
     </div>
   </section>
 
-  <section class="view" id="view-visuals">
+  <section class="gpanel" id="view-visuals" data-gpanel="visuals">
     <div class="vis-wrap" id="visWrap">
       <div class="vis-inner">
         <div>
@@ -1652,7 +1707,7 @@
       </div>
     </div>
   </section>
-  <section class="view" id="view-wiki">
+  <section class="gpanel" id="view-wiki" data-gpanel="wiki">
     <div class="wiki-wrap">
       <div class="wiki-bar">
         <div class="status-row">
@@ -1691,6 +1746,7 @@
       </div>
     </div>
   </section>
+  </section>
 
   <section class="view" id="view-tools">
     <div class="tools-wrap">
@@ -1726,7 +1782,131 @@
           <div class="morse-chart" id="morseChart"></div>
         </div>
 
+        <div class="tool-card" id="radioCommsCard">
+          <h2>📻 Radio &amp; Comms</h2>
+          <div class="tool-sub">Quick links to the offline radio and signaling references, plus Morse signaling above.</div>
+          <div class="tools-link-grid">
+            <button type="button" class="wiki-btn" data-open-guide="radio-comms-cheat-sheet">📻 Emergency Radio &amp; Comms Cheat Sheet</button>
+            <button type="button" class="wiki-btn" data-open-guide="comms-signals-knots">📡 Comms, Signals &amp; Survival Knots</button>
+            <button type="button" class="wiki-btn" data-open-guide="printable-wallet-cards">🪪 Wallet Cheat-Sheet Cards (printable)</button>
+          </div>
+          <div class="radio-freq-grid">
+            <div><b>162.400–162.550 MHz</b><span>NOAA Weather Radio (7 channels)</span></div>
+            <div><b>Channel 1 · 462.5625 MHz</b><span>FRS / GMRS calling &amp; family channel (typical)</span></div>
+            <div><b>Channel 9 · 27.065 MHz</b><span>CB emergency channel</span></div>
+            <div><b>121.5 MHz · 156.8 MHz (Ch 16)</b><span>Aviation &amp; marine VHF distress</span></div>
+            <div><b>146.520 / 446.000 MHz</b><span>Ham 2 m / 70 cm national simplex calling</span></div>
+            <div><b>· · · — — — · · ·</b><span>SOS in Morse: 3 dots, 3 dashes, 3 dots</span></div>
+          </div>
+        </div>
 
+        <div class="tool-card" id="conversionsCard">
+          <h2>🔁 Unit &amp; Survival Conversions</h2>
+          <div class="tool-sub">Type a value to convert instantly. Works fully offline.</div>
+          <div class="conv-grid" id="convGrid"></div>
+        </div>
+
+        <div class="tool-card" id="pdfShelfCard">
+          <h2>📄 PDF Shelf: Official Manuals</h2>
+          <div class="tool-sub">Bundled official government PDFs. Tap a card to open it.</div>
+          <div class="pdf-shelf" id="toolsPdfShelf"></div>
+        </div>
+
+        <div class="tool-card" id="nightVisionCard">
+          <h2>🌙 Night Vision Mode</h2>
+          <div class="tool-sub">Switches the whole app to a red-on-black display that protects night vision. Also available from the header and sidebar.</div>
+          <button type="button" class="wiki-btn primary" data-nv-toggle aria-pressed="false">🔴 Turn Night Vision On / Off</button>
+        </div>
+
+
+
+      </div>
+    </div>
+
+    <div class="morse-overlay" id="morseOverlay">
+      <button class="wiki-btn primary" id="morseOverlayStop" style="font-size:16px;padding:12px 24px;">Stop Flashing</button>
+    </div>
+  </section>
+
+  <section class="view" id="view-maps">
+    <div class="tools-wrap">
+      <div class="tools-inner">
+        <div class="tool-card" id="mapPlannerCard">
+          <h2>🗺️ Regional Maps &amp; Pin Planner</h2>
+          <div class="tool-sub">100% offline US map: all 50 states + DC, major Interstate highways, and major cities. Drop labeled pins for bug-out spots, hideouts, water, rally points, caches and more. Your pins are saved on this device only.</div>
+          <div class="rmap-styles" id="rmapStyles" role="group" aria-label="Map style">
+            <span class="rmap-styles-lbl">Map Style:</span>
+            <button type="button" class="rmap-style active" data-style="vector" aria-pressed="true">🗺️ Offline Vector</button>
+            <button type="button" class="rmap-style" data-style="roads" aria-pressed="false">🛣️ All Roads</button>
+            <button type="button" class="rmap-style" data-style="topo" aria-pressed="false">⛰️ Topo</button>
+            <button type="button" class="rmap-style" data-style="sat" aria-pressed="false">🛰️ Satellite</button>
+            <button type="button" class="rmap-style" data-style="trails" aria-pressed="false">🥾 Trails</button>
+            <button type="button" class="rmap-overlay-toggle" id="rmapOverlayToggle" aria-pressed="true" hidden>🏷️ Roads &amp; Labels: On</button>
+            <button type="button" class="rmap-overlay-toggle rmap-trails-toggle" id="rmapTrailsToggle" aria-pressed="false" hidden>🥾 Hiking Trails: Off</button>
+            <span class="rmap-styles-note" id="rmapStyleNote">100% offline</span>
+          </div>
+          <div class="rmap-regions" id="rmapRegions" aria-label="Regional quick zoom"></div>
+          <div class="rmap-toolbar">
+            <div class="rmap-actions" style="margin-top:0">
+              <button type="button" class="rmap-tbtn rmap-drop" id="rmapDropBtn" aria-pressed="false">📍 + Drop Pin Mode</button>
+              <button type="button" class="rmap-tbtn" id="rmapAddCoordBtn">🎯 Add Pin by GPS Coordinates</button>
+            </div>
+            <div class="rmap-actions" style="margin-top:0">
+              <button type="button" class="rmap-tbtn" id="rmapZoomIn" aria-label="Zoom in">＋ Zoom In</button>
+              <button type="button" class="rmap-tbtn" id="rmapZoomOut" aria-label="Zoom out">－ Zoom Out</button>
+              <span class="rmap-zoomlvl" id="rmapZoomLvl">1.0×</span>
+              <button type="button" class="rmap-tbtn" id="rmapReset">⟲ Reset</button>
+            </div>
+          </div>
+          <div class="rmap-layers" aria-label="Map layers">
+            <span>Layers:</span>
+            <label><input type="checkbox" data-rmap-layer="states" checked> States &amp; Labels</label>
+            <label><input type="checkbox" data-rmap-layer="roads" checked> Major Interstates</label>
+            <label><input type="checkbox" data-rmap-layer="cities" checked> Major Cities</label>
+            <label><input type="checkbox" data-rmap-layer="pins" checked> Custom Pins</label>
+          </div>
+          <div class="rmap-stage">
+            <svg id="rmapSvg" viewBox="0 0 960 600" role="img" aria-label="Offline US regional map"></svg>
+            <div class="rmap-readout" id="rmapCoords"></div>
+            <div class="rmap-loading" id="rmapLoading">Loading offline US map…</div>
+            <div class="rmap-tiles" id="rmapTiles" hidden aria-label="Topo / Satellite tile map">
+              <div class="rmap-tilelayer" id="rmapTileLayer"></div>
+              <div class="rmap-tilelayer rmap-overlaylayer" id="rmapOverlayLayer"></div>
+              <div class="rmap-tilelayer rmap-overlaylayer rmap-traillayer" id="rmapTrailLayer"></div>
+              <div class="rmap-tilepins" id="rmapTilePins"></div>
+              <div class="rmap-offline-banner" id="rmapOfflineBanner" hidden role="status">Offline — switch to Offline Vector <button type="button" id="rmapOfflineGoVector">Offline Vector</button></div>
+              <div class="rmap-attrib" id="rmapAttrib"></div>
+            </div>
+          </div>
+          <div class="rmap-status" id="rmapStatus" role="status"></div>
+          <div class="rmap-hint">Drag to pan • scroll or pinch to zoom • double-tap to zoom in • turn on Drop Pin Mode, then tap the map to mark a spot • tap a pin to edit it.</div>
+          <div class="rmap-actions">
+            <button type="button" class="wiki-btn" id="rmapExportBtn">⬇️ Export Pins (JSON)</button>
+            <button type="button" class="wiki-btn" id="rmapImportBtn">⬆️ Import Pins (JSON)</button>
+            <input type="file" id="rmapImportFile" accept="application/json,.json" style="display:none">
+          </div>
+          <div class="rmap-hint">Back up or move your pins: export the JSON file and save it in your USB drive's <code>personal-vault/</code> folder. Each person can keep their own pins.</div>
+
+          <div class="rmap-list-head">
+            <h3>📌 My Pins <span id="rmapPinCount" style="color:var(--muted);font-weight:600;font-size:12.5px"></span></h3>
+            <label style="font-size:12.5px;color:var(--muted)">Filter <select id="rmapFilter"><option value="">All categories</option><option value="bugout">🏕️ Bug-Out / Hideout</option><option value="water">💧 Water Source</option><option value="rally">🚩 Rally Point</option><option value="cache">📦 Supply Cache</option><option value="shelter">🏠 Shelter</option><option value="hazard">⚠️ Hazard / Avoid</option><option value="medical">➕ Medical</option><option value="custom">📍 Custom</option></select></label>
+          </div>
+          <div class="rmap-legend"><span><i style="background:#f97316"></i>Bug-Out / Hideout</span><span><i style="background:#38bdf8"></i>Water Source</span><span><i style="background:#a78bfa"></i>Rally Point</span><span><i style="background:#facc15"></i>Supply Cache</span><span><i style="background:#4ade80"></i>Shelter</span><span><i style="background:#ef4444"></i>Hazard / Avoid</span><span><i style="background:#f472b6"></i>Medical</span><span><i style="background:#e2e8f0"></i>Custom</span></div>
+          <div id="rmapPinList"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="view-plan">
+    <div class="tools-wrap">
+      <div class="tools-inner">
+        <div class="hub-bar plan-bar" id="planHubBar">
+          <div class="seg" role="tablist" aria-label="Plan sections">
+            <button type="button" class="seg-btn active" data-plan-btn="family" role="tab" aria-selected="true">📋 Family Emergency Plan</button>
+            <button type="button" class="seg-btn" data-plan-btn="checklists" role="tab" aria-selected="false">✅ Interactive Checklists</button>
+          </div>
+        </div>
         <div class="tool-card" id="printablesCard">
           <h2>🖨️ Printable Sheets: Family Emergency Plan &amp; Wallet Cards</h2>
           <div class="tool-sub">Fill in the blanks on screen (optional), then click Print. Print on US Letter paper. Wallet cards print 6 to a page (3.5 x 2.5 in each) with dashed cut lines — cut out and laminate. Works fully offline.</div>
@@ -1953,79 +2133,6 @@
         </div>
       </div>
     </div>
-    <div class="morse-overlay" id="morseOverlay">
-      <button class="wiki-btn primary" id="morseOverlayStop" style="font-size:16px;padding:12px 24px;">Stop Flashing</button>
-    </div>
-  </section>
-
-  <section class="view" id="view-maps">
-    <div class="tools-wrap">
-      <div class="tools-inner">
-        <div class="tool-card" id="mapPlannerCard">
-          <h2>🗺️ Regional Maps &amp; Pin Planner</h2>
-          <div class="tool-sub">100% offline US map: all 50 states + DC, major Interstate highways, and major cities. Drop labeled pins for bug-out spots, hideouts, water, rally points, caches and more. Your pins are saved on this device only.</div>
-          <div class="rmap-styles" id="rmapStyles" role="group" aria-label="Map style">
-            <span class="rmap-styles-lbl">Map Style:</span>
-            <button type="button" class="rmap-style active" data-style="vector" aria-pressed="true">🗺️ Offline Vector</button>
-            <button type="button" class="rmap-style" data-style="roads" aria-pressed="false">🛣️ All Roads</button>
-            <button type="button" class="rmap-style" data-style="topo" aria-pressed="false">⛰️ Topo</button>
-            <button type="button" class="rmap-style" data-style="sat" aria-pressed="false">🛰️ Satellite</button>
-            <button type="button" class="rmap-style" data-style="trails" aria-pressed="false">🥾 Trails</button>
-            <button type="button" class="rmap-overlay-toggle" id="rmapOverlayToggle" aria-pressed="true" hidden>🏷️ Roads &amp; Labels: On</button>
-            <button type="button" class="rmap-overlay-toggle rmap-trails-toggle" id="rmapTrailsToggle" aria-pressed="false" hidden>🥾 Hiking Trails: Off</button>
-            <span class="rmap-styles-note" id="rmapStyleNote">100% offline</span>
-          </div>
-          <div class="rmap-regions" id="rmapRegions" aria-label="Regional quick zoom"></div>
-          <div class="rmap-toolbar">
-            <div class="rmap-actions" style="margin-top:0">
-              <button type="button" class="rmap-tbtn rmap-drop" id="rmapDropBtn" aria-pressed="false">📍 + Drop Pin Mode</button>
-              <button type="button" class="rmap-tbtn" id="rmapAddCoordBtn">🎯 Add Pin by GPS Coordinates</button>
-            </div>
-            <div class="rmap-actions" style="margin-top:0">
-              <button type="button" class="rmap-tbtn" id="rmapZoomIn" aria-label="Zoom in">＋ Zoom In</button>
-              <button type="button" class="rmap-tbtn" id="rmapZoomOut" aria-label="Zoom out">－ Zoom Out</button>
-              <span class="rmap-zoomlvl" id="rmapZoomLvl">1.0×</span>
-              <button type="button" class="rmap-tbtn" id="rmapReset">⟲ Reset</button>
-            </div>
-          </div>
-          <div class="rmap-layers" aria-label="Map layers">
-            <span>Layers:</span>
-            <label><input type="checkbox" data-rmap-layer="states" checked> States &amp; Labels</label>
-            <label><input type="checkbox" data-rmap-layer="roads" checked> Major Interstates</label>
-            <label><input type="checkbox" data-rmap-layer="cities" checked> Major Cities</label>
-            <label><input type="checkbox" data-rmap-layer="pins" checked> Custom Pins</label>
-          </div>
-          <div class="rmap-stage">
-            <svg id="rmapSvg" viewBox="0 0 960 600" role="img" aria-label="Offline US regional map"></svg>
-            <div class="rmap-readout" id="rmapCoords"></div>
-            <div class="rmap-loading" id="rmapLoading">Loading offline US map…</div>
-            <div class="rmap-tiles" id="rmapTiles" hidden aria-label="Topo / Satellite tile map">
-              <div class="rmap-tilelayer" id="rmapTileLayer"></div>
-              <div class="rmap-tilelayer rmap-overlaylayer" id="rmapOverlayLayer"></div>
-              <div class="rmap-tilelayer rmap-overlaylayer rmap-traillayer" id="rmapTrailLayer"></div>
-              <div class="rmap-tilepins" id="rmapTilePins"></div>
-              <div class="rmap-offline-banner" id="rmapOfflineBanner" hidden role="status">Offline — switch to Offline Vector <button type="button" id="rmapOfflineGoVector">Offline Vector</button></div>
-              <div class="rmap-attrib" id="rmapAttrib"></div>
-            </div>
-          </div>
-          <div class="rmap-status" id="rmapStatus" role="status"></div>
-          <div class="rmap-hint">Drag to pan • scroll or pinch to zoom • double-tap to zoom in • turn on Drop Pin Mode, then tap the map to mark a spot • tap a pin to edit it.</div>
-          <div class="rmap-actions">
-            <button type="button" class="wiki-btn" id="rmapExportBtn">⬇️ Export Pins (JSON)</button>
-            <button type="button" class="wiki-btn" id="rmapImportBtn">⬆️ Import Pins (JSON)</button>
-            <input type="file" id="rmapImportFile" accept="application/json,.json" style="display:none">
-          </div>
-          <div class="rmap-hint">Back up or move your pins: export the JSON file and save it in your USB drive's <code>personal-vault/</code> folder. Each person can keep their own pins.</div>
-
-          <div class="rmap-list-head">
-            <h3>📌 My Pins <span id="rmapPinCount" style="color:var(--muted);font-weight:600;font-size:12.5px"></span></h3>
-            <label style="font-size:12.5px;color:var(--muted)">Filter <select id="rmapFilter"><option value="">All categories</option><option value="bugout">🏕️ Bug-Out / Hideout</option><option value="water">💧 Water Source</option><option value="rally">🚩 Rally Point</option><option value="cache">📦 Supply Cache</option><option value="shelter">🏠 Shelter</option><option value="hazard">⚠️ Hazard / Avoid</option><option value="medical">➕ Medical</option><option value="custom">📍 Custom</option></select></label>
-          </div>
-          <div class="rmap-legend"><span><i style="background:#f97316"></i>Bug-Out / Hideout</span><span><i style="background:#38bdf8"></i>Water Source</span><span><i style="background:#a78bfa"></i>Rally Point</span><span><i style="background:#facc15"></i>Supply Cache</span><span><i style="background:#4ade80"></i>Shelter</span><span><i style="background:#ef4444"></i>Hazard / Avoid</span><span><i style="background:#f472b6"></i>Medical</span><span><i style="background:#e2e8f0"></i>Custom</span></div>
-          <div id="rmapPinList"></div>
-        </div>
-      </div>
-    </div>
   </section>
 
   </div><!-- /main-col -->
@@ -2055,10 +2162,9 @@
 
   <nav class="bottom-nav" aria-label="Main">
     <button class="tab-btn active" data-tab="home"><svg class="rail-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-6h4v6"/></svg><span>Home</span></button>
-    <button class="tab-btn" data-tab="chat"><svg class="rail-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4A2.5 2.5 0 0 1 4 13.5z"/><path d="M8 8h8M8 11.5h5"/></svg><span>Chat</span></button>
-    <button class="tab-btn" data-tab="library"><svg class="rail-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H11v17H5.5A1.5 1.5 0 0 0 4 21.5z"/><path d="M20 4.5A1.5 1.5 0 0 0 18.5 3H13v17h5.5a1.5 1.5 0 0 1 1.5 1.5z"/></svg><span>Library</span></button>
-    <button class="tab-btn" data-tab="visuals"><svg class="rail-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-8 8"/></svg><span>Visuals</span></button>
+    <button class="tab-btn" data-tab="guides"><svg class="rail-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H11v17H5.5A1.5 1.5 0 0 0 4 21.5z"/><path d="M20 4.5A1.5 1.5 0 0 0 18.5 3H13v17h5.5a1.5 1.5 0 0 1 1.5 1.5z"/></svg><span>Guides</span></button>
     <button class="tab-btn" data-tab="maps"><svg class="rail-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6z"/><path d="M9 4v14M15 6v14"/></svg><span>Maps</span></button>
+    <button class="tab-btn" data-tab="plan"><svg class="rail-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.8h6V4"/><path d="m8.5 11 1.6 1.6L13 9.7"/><path d="M8.5 16.5h7"/></svg><span>Plan</span></button>
     <button class="tab-btn" data-tab="tools"><svg class="rail-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0-5.3 5L3.5 17.2a1.8 1.8 0 0 0 2.5 2.5l5.7-5.7a4 4 0 0 0 5-5.3l-2.6 2.6-2.3-.6-.6-2.3z"/></svg><span>Tools</span></button>
   </nav>
 
@@ -2573,6 +2679,7 @@
       bm25 = buildBM25(KB.chunks);
       $("ragStats").textContent = "(" + KB.guideCount + " guides, " + KB.chunkCount + " passages)";
       try { updateFlagshipCounts(); } catch (e) {}
+      window.ArkKB = KB;
       renderLibraryList("");
       // Populate Library welcome PDF shelf
       const pdfGuides = KB.guides.filter(g => g.pdfFile);
@@ -4202,7 +4309,9 @@ function logs(x, y) {
     library: ["Survival Library", "27 guides • 1,716 searchable passages • official PDFs"],
     visuals: ["Visual Diagrams & Videos", "18 step-by-step diagrams • English CPR video"],
     wiki: ["Offline Wikipedia", "Simple English Wikipedia + Wikipedia Medicine (Kiwix)"],
-    tools: ["Field Tools", "Morse translator, flasher • printable family plan & wallet cards"],
+    tools: ["Field Tools", "Morse code • radio & comms • conversions • PDF shelf • night vision"],
+    guides: ["Guides", "All Guides • Visuals • Wiki — one place"],
+    plan: ["Plan", "Family Emergency Plan & Interactive Checklists"],
     maps: ["Maps & Pin Planner", "Offline Vector US map • All Roads, Topo & Satellite views (need internet) • pins"]
   };
   const _switchTabFlagship = switchTab;
@@ -4247,6 +4356,7 @@ function logs(x, y) {
     renderLibraryList("");
     openSection(guideId, sectionId, "");
   }
+  window.ArkOpenLibGuide = (id) => openLibGuide(id);
   function openLibGuide(guideId) {
     const g = KB && KB.guides.find(x => x.id === guideId);
     if (!g || !g.sections.length) { switchTab("library"); return; }
@@ -4269,6 +4379,15 @@ function logs(x, y) {
     }, 120);
   }
   function openTools(which) {
+    if (which === "print" || which === "wallet") {
+      switchTab("plan");
+      if (window.arkShowPlanSection) window.arkShowPlanSection("family");
+      setTimeout(() => {
+        const b = $(which === "wallet" ? "psShowWallet" : "psShowFamily"); if (b) b.click();
+        const el = $("printablesCard"); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 60);
+      return;
+    }
     switchTab("tools");
     setTimeout(() => {
       let el = null;
@@ -4309,12 +4428,103 @@ function logs(x, y) {
     wiki: () => switchTab("wiki"),
     hacks: () => openLibGuide("survival-hacks-myths"),
     print: () => openTools("print"),
-    familyplan: () => openTools("print"),
+    familyplan: () => { if (window.arkOpenPlan) window.arkOpenPlan("family"); else openTools("print"); },
+    checklists: () => { if (window.arkOpenPlan) window.arkOpenPlan("checklists"); },
+    quickref: () => openLibGuide("quick-field-reference"),
     morse: () => openTools("morse"),
     maps: () => { switchTab("maps"); if (window.arkstickOpenMaps) window.arkstickOpenMaps(); },
     shutoff: () => openLibGuide("home-shutoff-vehicle-basics")
   };
   document.querySelectorAll("[data-tile]").forEach(b => b.addEventListener("click", () => { const f = TILES[b.dataset.tile]; if (f) f(); }));
+
+  /* ===== ACE-35: 5-tab routing (Home, Guides, Maps, Plan, Tools) ===== */
+  (function () {
+    const PANEL_OF = { library: "library", visuals: "visuals", wiki: "wiki" };
+    let guidesPanel = "library";
+    window.arkShowGuidesPanel = function (panel) {
+      if (!PANEL_OF[panel]) panel = "library";
+      guidesPanel = panel;
+      document.querySelectorAll("#view-guides .gpanel").forEach(p => p.classList.toggle("active", p.dataset.gpanel === panel));
+      document.querySelectorAll("[data-gpanel-btn]").forEach(b => { const on = b.dataset.gpanelBtn === panel; b.classList.toggle("active", on); b.setAttribute("aria-selected", on ? "true" : "false"); });
+      const pills = document.getElementById("guideCatPills"); if (pills) pills.hidden = panel !== "library";
+      if (panel === "visuals") { try { window.dispatchEvent(new Event("resize")); } catch (e) {} }
+    };
+    let planSection = "family";
+    window.arkShowPlanSection = function (which) {
+      planSection = which === "checklists" ? "checklists" : "family";
+      const pc = document.getElementById("printablesCard"), ck = document.getElementById("checklistsCard");
+      if (pc) pc.style.display = planSection === "family" ? "" : "none";
+      if (ck) ck.style.display = planSection === "checklists" ? "" : "none";
+      document.querySelectorAll("[data-plan-btn]").forEach(b => { const on = b.dataset.planBtn === planSection; b.classList.toggle("active", on); b.setAttribute("aria-selected", on ? "true" : "false"); });
+    };
+    const prevSwitch = switchTab;
+    switchTab = function (name) {
+      let target = name, panel = null;
+      if (PANEL_OF[name]) { panel = name; target = "guides"; }
+      else if (name === "guides") { panel = guidesPanel; }
+      prevSwitch(target);
+      if (target === "guides" && panel) window.arkShowGuidesPanel(panel);
+      document.querySelectorAll('.tab-btn[data-tab="home"]').forEach(b => { if (target === "chat") b.classList.add("active"); });
+      if (target === "plan") window.arkShowPlanSection(planSection);
+      if (target === "maps" && window.arkstickOpenMaps) { /* map sizes itself on tab click */ }
+    };
+    document.querySelectorAll("[data-gpanel-btn]").forEach(b => b.addEventListener("click", () => window.arkShowGuidesPanel(b.dataset.gpanelBtn)));
+    document.querySelectorAll("[data-plan-btn]").forEach(b => b.addEventListener("click", () => { window.arkShowPlanSection(b.dataset.planBtn); try { window.scrollTo(0, 0); } catch (e) {} }));
+    const back = document.getElementById("chatBackHome"); if (back) back.addEventListener("click", () => switchTab("home"));
+    // header Wiki shortcut opens Guides → Wiki
+    document.querySelectorAll('[data-guides-panel]').forEach(b => b.addEventListener("click", () => window.arkShowGuidesPanel(b.dataset.guidesPanel)));
+
+    /* Category filter pills for All Guides */
+    const CATS = {
+      firstaid: g => /medical|first aid|dental|quick reference/i.test((g.category || "") + " " + g.title),
+      shelters: g => /shelter/i.test((g.category || "") + " " + g.title) || g.id === "us-army-fm21-76" || g.id === "securing-dwellings-perimeter",
+      water: g => /water|food|plant|canning/i.test((g.category || "") + " " + g.title),
+      hacks: g => /hack/i.test((g.category || "") + " " + g.title),
+      nav: g => /navigation/i.test((g.category || "") + " " + g.title) || g.id === "us-army-fm21-76",
+      comms: g => /comms|radio|power|sanitation/i.test((g.category || "") + " " + g.title),
+      weather: g => /weather|hazard|cbrn/i.test((g.category || "") + " " + g.title),
+      security: g => /security|defense/i.test((g.category || "") + " " + g.title),
+      checklists: g => /checklist|printable/i.test((g.category || "") + " " + g.title),
+      pdf: g => !!g.pdfFile
+    };
+    let curCat = "all";
+    function applyCat() {
+      const list = document.getElementById("libList"); if (!list || !KB) return;
+      const cards = list.querySelectorAll(".guide-group.gcard");
+      if (!cards.length) return;
+      const fn = CATS[curCat];
+      let shown = 0;
+      cards.forEach(c => {
+        const g = KB.guides.find(x => x.id === c.dataset.guideId);
+        const ok = !fn || (g && fn(g));
+        c.style.display = ok ? "" : "none";
+        if (ok) shown++;
+      });
+      let empty = list.querySelector(".gcat-empty");
+      if (!shown) { if (!empty) { empty = document.createElement("div"); empty.className = "gcat-empty"; list.appendChild(empty); } empty.textContent = "No guides in this category."; }
+      else if (empty) empty.remove();
+    }
+    document.querySelectorAll("[data-gcat]").forEach(b => b.addEventListener("click", () => {
+      curCat = b.dataset.gcat;
+      document.querySelectorAll("[data-gcat]").forEach(x => x.classList.toggle("active", x === b));
+      const s = document.getElementById("libSearch");
+      if (s && s.value) { s.value = ""; renderLibraryList(""); }
+      window.arkShowGuidesPanel("library");
+      applyCat();
+    }));
+    const libList = document.getElementById("libList");
+    if (libList) new MutationObserver(() => { if (curCat !== "all") setTimeout(applyCat, 0); }).observe(libList, { childList: true });
+    window.arkApplyGuideCat = applyCat;
+
+    /* Plan routing helpers */
+    window.arkOpenPlan = function (which) {
+      switchTab("plan");
+      window.arkShowPlanSection(which);
+      if (which !== "checklists") { const b = document.getElementById("psShowFamily"); if (b) b.click(); }
+      try { window.scrollTo(0, 0); } catch (e) {}
+    };
+  })();
+
 
   /* Visuals gallery cards */
   function renderDiagGallery() {
@@ -6640,8 +6850,9 @@ function logs(x, y) {
 
     function openWalkthrough(guideId) {
       closeLightbox();
-      const tab = document.querySelector('.tab-btn[data-tab="visuals"]');
+      const tab = document.querySelector('.tab-btn[data-tab="guides"]');
       if (tab) tab.click();
+      if (window.arkShowGuidesPanel) window.arkShowGuidesPanel("visuals");
       const card = document.querySelector('#diagGallery .diag-card[data-guide="' + guideId + '"]');
       if (card) card.click();
       else { const gc = document.getElementById("guideCard"); if (gc) gc.scrollIntoView({ behavior: "smooth", block: "start" }); }
@@ -6694,6 +6905,46 @@ function logs(x, y) {
     window.ArkFieldDiagrams = { insert, topicsFor, diagramsFor, open: openLightbox, close: closeLightbox, ids: () => Object.keys(DIAGRAMS), svg: id => DIAGRAMS[id] ? DIAGRAMS[id].draw() : "" };
   })();
 
+
+  /* ===== ACE-35: Tools extras (conversions, PDF shelf, guide links) ===== */
+  (function () {
+    const KB = window.ArkKB;
+    const openLibGuide = window.ArkOpenLibGuide;
+    document.querySelectorAll("[data-open-guide]").forEach(b => b.addEventListener("click", () => openLibGuide(b.dataset.openGuide)));
+    const grid = document.getElementById("convGrid");
+    if (grid) {
+      const pairs = [
+        ["Temperature", "°F", "°C", f => (f - 32) * 5 / 9, c => c * 9 / 5 + 32],
+        ["Distance", "miles", "km", m => m * 1.609344, k => k / 1.609344],
+        ["Short distance", "feet", "meters", f => f * 0.3048, m => m / 0.3048],
+        ["Water / volume", "gallons (US)", "liters", g => g * 3.785412, l => l / 3.785412],
+        ["Small volume", "fl oz (US)", "mL", o => o * 29.5735, m => m / 29.5735],
+        ["Weight", "lb", "kg", p => p * 0.453592, k => k / 0.453592],
+        ["Cooking weight", "oz", "grams", o => o * 28.3495, g => g / 28.3495],
+        ["Pressure (canning)", "PSI", "kPa", p => p * 6.89476, k => k / 6.89476]
+      ];
+      const fmt = v => !isFinite(v) ? "" : String(Math.round(v * 1000) / 1000);
+      grid.innerHTML = pairs.map((p, i) => '<div class="conv-item"><label>' + p[0] + '</label>' +
+        '<div class="conv-row"><input type="number" inputmode="decimal" step="any" data-conv="' + i + '" data-side="a" aria-label="' + p[1] + '"><span>' + p[1] + '</span></div>' +
+        '<div class="conv-row"><input type="number" inputmode="decimal" step="any" data-conv="' + i + '" data-side="b" aria-label="' + p[2] + '"><span>' + p[2] + '</span></div></div>').join("");
+      grid.addEventListener("input", e => {
+        const inp = e.target; if (!inp.matches("input[data-conv]")) return;
+        const i = +inp.dataset.conv, side = inp.dataset.side, p = pairs[i];
+        const other = grid.querySelector('input[data-conv="' + i + '"][data-side="' + (side === "a" ? "b" : "a") + '"]');
+        const v = parseFloat(inp.value);
+        other.value = isFinite(v) ? fmt(side === "a" ? p[3](v) : p[4](v)) : "";
+      });
+    }
+    const escHtml = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const shelf = document.getElementById("toolsPdfShelf");
+    function fillShelf() {
+      const KB = window.ArkKB; if (!shelf || !KB) return false;
+      const pdfs = KB.guides.filter(g => g.pdfFile);
+      shelf.innerHTML = pdfs.map(g => '<a class="pdf-card" href="' + escHtml(g.pdfFile) + '" target="_blank" rel="noopener"><div class="pdf-card-title">📄 ' + escHtml(g.title) + '</div><div class="pdf-card-meta">' + escHtml(g.category || "") + (g.pageCount ? ' • ' + g.pageCount + ' pp' : '') + '</div></a>').join("") || '<div class="tool-sub">No PDFs bundled.</div>';
+      return true;
+    }
+    if (!fillShelf()) { let n = 0; const t = setInterval(() => { if (fillShelf() || ++n > 40) clearInterval(t); }, 250); }
+  })();
 </script>
 </body>
 </html>
