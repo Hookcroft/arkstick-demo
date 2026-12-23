@@ -1536,6 +1536,54 @@
   .reader-body mark .acr-letter, .reader-body .acr-letter mark { color: inherit; }
   body.night-vision .reader-body .acr-letter { color: #ff5a5a; font-weight: 800; }
 
+  /* ===== ACE-39: Emergency POIs on the Maps tab ===== */
+  .rmap-pois { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 6px 0 8px; padding: 8px 10px; border: 1px solid var(--border-2, var(--border)); border-radius: 12px; background: var(--surface, rgba(255,255,255,0.02)); }
+  .rmap-pois-lbl { font-size: 12.5px; font-weight: 800; color: var(--muted); margin-right: 2px; }
+  .rmap-poi-pill { font: inherit; font-size: 12.5px; font-weight: 700; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--border-2, var(--border)); background: var(--surface-2, rgba(255,255,255,0.04)); color: var(--muted); cursor: pointer; opacity: .7; }
+  .rmap-poi-pill.active { opacity: 1; color: var(--text); border-color: var(--poi-c, var(--accent)); box-shadow: inset 0 0 0 1px var(--poi-c, var(--accent)); background: color-mix(in srgb, var(--poi-c, #f97316) 16%, transparent); }
+  .rmap-poi-pill[data-poi="hospital"] { --poi-c: #f472b6; }
+  .rmap-poi-pill[data-poi="fire"] { --poi-c: #ef4444; }
+  .rmap-poi-pill[data-poi="water"] { --poi-c: #38bdf8; }
+  .rmap-poi-pill[data-poi="shelter"] { --poi-c: #4ade80; }
+  .rmap-poi-load { font: inherit; font-size: 12.5px; font-weight: 800; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--accent); background: var(--accent); color: #111; cursor: pointer; }
+  .rmap-poi-load:disabled { opacity: .6; cursor: progress; }
+  .rmap-poi-count { font-size: 12px; font-weight: 700; color: var(--muted); padding: 3px 8px; border-radius: 999px; background: rgba(255,255,255,0.05); border: 1px solid var(--border); white-space: nowrap; }
+  .rmap-poi-clear { font: inherit; font-size: 12px; font-weight: 700; padding: 4px 9px; border-radius: 999px; border: 1px solid var(--border-2, var(--border)); background: transparent; color: var(--muted); cursor: pointer; }
+  .rmap-poi-clear:hover { color: #f87171; border-color: #f87171; }
+  .rmap-poi-clear[hidden] { display: none; }
+  .rmap-poi-msg { flex-basis: 100%; font-size: 12.5px; font-weight: 600; color: #fbbf24; padding-top: 2px; }
+  .rmap-poi-msg.ok { color: #4ade80; }
+  .rmap-poi-msg[hidden] { display: none; }
+  .rmap-poi-layer { position: absolute; inset: 0; pointer-events: none; z-index: 3; overflow: hidden; }
+  .rmap-epoi { position: absolute; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; line-height: 1; background: #0f141d; border: 2.5px solid var(--poi-c, #fff); box-shadow: 0 2px 6px rgba(0,0,0,.55); pointer-events: auto; cursor: pointer; padding: 0; }
+  .rmap-epoi.sel { box-shadow: 0 0 0 3px #fff, 0 2px 6px rgba(0,0,0,.55); }
+  .rmap-epoi[data-poi="hospital"] { --poi-c: #f472b6; }
+  .rmap-epoi[data-poi="fire"] { --poi-c: #ef4444; }
+  .rmap-epoi[data-poi="water"] { --poi-c: #38bdf8; }
+  .rmap-epoi[data-poi="shelter"] { --poi-c: #4ade80; }
+  .rmap-poi-pop { position: absolute; z-index: 6; width: 230px; max-width: calc(100% - 16px); background: #121722; color: var(--text); border: 1px solid var(--border-2, #334155); border-radius: 12px; padding: 10px 12px; box-shadow: 0 12px 30px rgba(0,0,0,.55); font-size: 12.5px; }
+  .rmap-poi-pop[hidden] { display: none; }
+  .rmap-poi-pop .pp-top { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; }
+  .rmap-poi-pop .pp-name { font-weight: 800; font-size: 14px; line-height: 1.3; }
+  .rmap-poi-pop .pp-x { border: none; background: transparent; color: var(--muted); font-size: 18px; line-height: 1; cursor: pointer; padding: 0 2px; }
+  .rmap-poi-pop .pp-cat { display: inline-block; margin-top: 5px; font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; border: 1.5px solid var(--poi-c, #fff); }
+  .rmap-poi-pop .pp-cat[data-poi="hospital"] { --poi-c: #f472b6; }
+  .rmap-poi-pop .pp-cat[data-poi="fire"] { --poi-c: #ef4444; }
+  .rmap-poi-pop .pp-cat[data-poi="water"] { --poi-c: #38bdf8; }
+  .rmap-poi-pop .pp-cat[data-poi="shelter"] { --poi-c: #4ade80; }
+  .rmap-poi-pop .pp-ll { margin-top: 6px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .rmap-poi-pop .pp-save { margin-top: 9px; width: 100%; font: inherit; font-size: 12.5px; font-weight: 800; padding: 7px 10px; border-radius: 9px; border: 1px solid var(--accent); background: var(--accent); color: #111; cursor: pointer; }
+  .rmap-poi-pop .pp-save:disabled { background: transparent; color: #4ade80; border-color: #4ade80; cursor: default; }
+  body.night-vision .rmap-pois { border-color: #3a0b0b; }
+  body.night-vision .rmap-poi-pill.active { color: #ff6b6b; border-color: #b91c1c; box-shadow: inset 0 0 0 1px #b91c1c; background: rgba(185,28,28,.18); }
+  body.night-vision .rmap-poi-load { background: #b91c1c; border-color: #ef4444; color: #fff; }
+  body.night-vision .rmap-epoi { background: #000; border-color: #ff4d4d; filter: grayscale(1) sepia(1) hue-rotate(-50deg) saturate(6); }
+  body.night-vision .rmap-epoi.sel { box-shadow: 0 0 0 3px #ff8080, 0 2px 6px rgba(0,0,0,.55); }
+  body.night-vision .rmap-poi-pop { background: #0a0101; border-color: #7f1d1d; color: #ff6b6b; }
+  body.night-vision .rmap-poi-pop .pp-cat { border-color: #b91c1c; }
+  body.night-vision .rmap-poi-pop .pp-save { background: #b91c1c; border-color: #ef4444; color: #fff; }
+  body.night-vision .rmap-poi-msg { color: #fca5a5; }
+
 </style>
 </head>
 <body>
@@ -1857,6 +1905,17 @@
             <button type="button" class="rmap-overlay-toggle rmap-trails-toggle" id="rmapTrailsToggle" aria-pressed="false" hidden>🥾 Hiking Trails: Off</button>
             <span class="rmap-styles-note" id="rmapStyleNote">100% offline</span>
           </div>
+          <div class="rmap-pois" id="rmapPoiBar" aria-label="Emergency POIs">
+            <span class="rmap-pois-lbl">Emergency POIs:</span>
+            <button type="button" class="rmap-poi-pill active" data-poi="hospital" aria-pressed="true">🏥 Hospitals</button>
+            <button type="button" class="rmap-poi-pill active" data-poi="fire" aria-pressed="true">🚒 Fire Stations</button>
+            <button type="button" class="rmap-poi-pill active" data-poi="water" aria-pressed="true">💧 Water Sources</button>
+            <button type="button" class="rmap-poi-pill active" data-poi="shelter" aria-pressed="true">⛺ Shelters</button>
+            <button type="button" class="rmap-poi-load" id="rmapPoiLoad">📍 Load Area POIs</button>
+            <span class="rmap-poi-count" id="rmapPoiCount">0 saved offline</span>
+            <button type="button" class="rmap-poi-clear" id="rmapPoiClear" hidden>Clear</button>
+            <div class="rmap-poi-msg" id="rmapPoiMsg" role="status" hidden></div>
+          </div>
           <div class="rmap-regions" id="rmapRegions" aria-label="Regional quick zoom"></div>
           <div class="rmap-toolbar">
             <div class="rmap-actions" style="margin-top:0">
@@ -1889,6 +1948,8 @@
               <div class="rmap-offline-banner" id="rmapOfflineBanner" hidden role="status">Offline — switch to Offline Vector <button type="button" id="rmapOfflineGoVector">Offline Vector</button></div>
               <div class="rmap-attrib" id="rmapAttrib"></div>
             </div>
+            <div class="rmap-poi-layer" id="rmapPoiLayer" aria-hidden="false"></div>
+            <div class="rmap-poi-pop" id="rmapPoiPop" role="dialog" aria-label="Emergency POI details" hidden></div>
           </div>
           <div class="rmap-status" id="rmapStatus" role="status"></div>
           <div class="rmap-hint">Drag to pan • scroll or pinch to zoom • double-tap to zoom in • turn on Drop Pin Mode, then tap the map to mark a spot • tap a pin to edit it.</div>
@@ -4858,6 +4919,7 @@ function logs(x, y) {
           }
         }
       }
+      if (typeof POI !== "undefined" && POI) setTimeout(POI.redraw, 0);
       if (layers.pins) {
         const g = el("g", { class: "rmap-pins" }, svg);
         for (const p of visiblePins()) {
@@ -4943,6 +5005,7 @@ function logs(x, y) {
       pointers.delete(e.pointerId);
       if (pointers.size < 2) pinch = null;
       if (drag && !moved && e.type === "pointerup") {
+        if (drag.target && drag.target.closest && drag.target.closest(".rmap-epoi, .rmap-poi-pop")) { drag = null; return; }
         const pinEl = drag.target && drag.target.closest ? drag.target.closest(".rmap-pin") : null;
         if (pinEl) { const pin = pins.find(q => q.id === pinEl.dataset.id); if (pin) { selectedId = pin.id; render(); renderList(); setTimeout(() => openModal(pin), 0); } }
         else if (dropMode) { const ax = p[0], ay = p[1]; setTimeout(() => placeAt(ax, ay), 0); }
@@ -5304,6 +5367,7 @@ function logs(x, y) {
         drawOverlay();
         drawTrails();
         drawPins();
+        if (typeof POI !== "undefined" && POI) POI.redraw();
         const ro = $id("rmapZoomLvl"); if (ro) ro.textContent = "z" + z.toFixed(1);
       }
       function drawPins() {
@@ -5406,6 +5470,7 @@ function logs(x, y) {
         const p = lp(e); ptrs.delete(e.pointerId);
         if (ptrs.size < 2) pn = null;
         if (dg && !mv && e.type === "pointerup") {
+          if (tgt && tgt.closest && tgt.closest(".rmap-epoi, .rmap-poi-pop")) { dg = null; return; }
           const pinEl = tgt && tgt.closest ? tgt.closest(".rmap-tpin") : null;
           if (pinEl) { const pin = pins.find(q => q.id === pinEl.dataset.id); if (pin) { selectedId = pin.id; draw(); renderList(); setTimeout(() => openModal(pin), 0); } }
           else if (dropMode) { const u = toLL(p[0], p[1]); setTimeout(() => openModal(null, { lat: +u.lat.toFixed(5), lon: +u.lon.toFixed(5), state: "" }), 0); }
@@ -5442,9 +5507,227 @@ function logs(x, y) {
         zoom: (f) => { if (style !== "vector") zoomByT(Math.log2(f)); },
         focusPin: (p) => { if (style !== "vector") focusPinT(p); },
         dropChanged: () => box.classList.toggle("drop", dropMode),
+        zoomLevel: () => z,
+        sizePx: () => { size(); return [TW, TH]; },
+        bounds: () => { const nw = toLL(0, 0), se = toLL(TW, TH); return { west: nw.lon, north: nw.lat, east: se.lon, south: se.lat }; },
+        toScreen: (lon, lat) => toScreen(lon, lat),
+        stageOffset: () => { const a = box.getBoundingClientRect(), b = box.parentNode.getBoundingClientRect(); return [a.left - b.left, a.top - b.top]; },
         resize: () => { if (style !== "vector") { size(); draw(); } },
         setStyle
       };
+    })();
+
+
+    /* ===== ACE-39: Emergency POIs (Overpass lookup + offline cache) ===== */
+    let POI = null;
+    POI = (function () {
+      const KEY = "arkstick_emergency_pois_v1";
+      const PREF_KEY = "arkstick_emergency_pois_filters_v1";
+      const MAX_RESULTS = 200;
+      // Primary: overpass-api.de (as specified). Public Overpass mirrors are tried in order if the primary can't be reached.
+      const ENDPOINTS = ["https://overpass-api.de/api/interpreter", "https://maps.mail.ru/osm/tools/overpass/api/interpreter", "https://overpass.private.coffee/api/interpreter"];
+      const PCATS = {
+        hospital: { name: "Hospital / Clinic", icon: "🏥", pin: "medical" },
+        fire:     { name: "Fire Station",      icon: "🚒", pin: "custom" },
+        water:    { name: "Water Source",      icon: "💧", pin: "water" },
+        shelter:  { name: "Shelter / Assembly Point", icon: "⛺", pin: "shelter" }
+      };
+      const stage = document.querySelector("#mapPlannerCard .rmap-stage");
+      const layer = $id("rmapPoiLayer"), pop = $id("rmapPoiPop"), msgEl = $id("rmapPoiMsg");
+      const loadBtn = $id("rmapPoiLoad"), countEl = $id("rmapPoiCount"), clearBtn = $id("rmapPoiClear");
+      if (!stage || !layer || !loadBtn) return null;
+      let pois = [];
+      let on = { hospital: true, fire: true, water: true, shelter: true };
+      let selId = null, loading = false;
+
+      function load() {
+        try { const a = JSON.parse(localStorage.getItem(KEY) || "[]"); const arr = Array.isArray(a) ? a : (a && Array.isArray(a.pois) ? a.pois : []); pois = arr.filter(p => p && PCATS[p.cat] && isFinite(+p.lat) && isFinite(+p.lon)); } catch (e) { pois = []; }
+        try { const f = JSON.parse(localStorage.getItem(PREF_KEY) || "null"); if (f && typeof f === "object") for (const k in on) if (typeof f[k] === "boolean") on[k] = f[k]; } catch (e) {}
+      }
+      function save() { try { localStorage.setItem(KEY, JSON.stringify(pois)); } catch (e) { msg("Could not cache POIs on this device (storage full or blocked)."); } }
+      function savePrefs() { try { localStorage.setItem(PREF_KEY, JSON.stringify(on)); } catch (e) {} }
+      function msg(text, ok) { if (!msgEl) return; msgEl.textContent = text || ""; msgEl.hidden = !text; msgEl.classList.toggle("ok", !!ok); }
+      function updateBar() {
+        document.querySelectorAll(".rmap-poi-pill").forEach(b => { const k = b.dataset.poi; b.classList.toggle("active", !!on[k]); b.setAttribute("aria-pressed", on[k] ? "true" : "false"); });
+        const n = pois.length;
+        countEl.textContent = n + " saved offline";
+        clearBtn.hidden = n === 0;
+      }
+      function stageSize() { const r = stage.getBoundingClientRect(); return [r.width, r.height]; }
+      function projectLL(lon, lat) {
+        if (T.isTile()) { const q = T.toScreen(lon, lat); const o = T.stageOffset(); return [q[0] + o[0], q[1] + o[1]]; }
+        if (!DATA) return null;
+        const q = project(lon, lat); return [sx(q), sy(q)];
+      }
+      function visible() { return pois.filter(p => on[p.cat]); }
+      function redraw() {
+        const [SW, SH] = stageSize();
+        layer.innerHTML = visible().map(p => {
+          const q = projectLL(p.lon, p.lat);
+          if (!q || q[0] < -20 || q[1] < -20 || q[0] > SW + 20 || q[1] > SH + 20) return "";
+          const c = PCATS[p.cat];
+          return '<button type="button" class="rmap-epoi' + (p.id === selId ? " sel" : "") + '" data-poi="' + p.cat + '" data-id="' + esc(p.id) + '" style="left:' + q[0].toFixed(1) + 'px;top:' + q[1].toFixed(1) + 'px" title="' + esc(p.name + " — " + c.name) + '" aria-label="' + esc(p.name + " — " + c.name) + '">' + c.icon + '</button>';
+        }).join("");
+        if (selId) positionPop();
+      }
+      function find(id) { return pois.find(p => p.id === id); }
+      function isSaved(p) { return pins.some(q => q.poiId && q.poiId === p.id); }
+      function openPop(p) {
+        selId = p.id;
+        const c = PCATS[p.cat];
+        const saved = isSaved(p);
+        pop.innerHTML = '<div class="pp-top"><div class="pp-name">' + c.icon + " " + esc(p.name) + '</div><button type="button" class="pp-x" aria-label="Close">×</button></div>' +
+          '<div class="pp-cat" data-poi="' + p.cat + '">' + esc(c.name) + '</div>' +
+          '<div class="pp-ll">📍 ' + esc(fmtLL(p.lat, p.lon)) + '<br><span style="font-size:11px">' + (+p.lat).toFixed(5) + ", " + (+p.lon).toFixed(5) + '</span></div>' +
+          '<button type="button" class="pp-save"' + (saved ? " disabled" : "") + '>' + (saved ? "✓ Saved to My Pins" : "📌 Save to My Pins") + '</button>';
+        pop.hidden = false;
+        positionPop();
+        redraw();
+      }
+      function closePop() { selId = null; pop.hidden = true; redraw(); }
+      function positionPop() {
+        const p = selId && find(selId); if (!p || pop.hidden) return;
+        const q = projectLL(p.lon, p.lat); if (!q) return;
+        const [SW, SH] = stageSize();
+        if (q[0] < -20 || q[1] < -20 || q[0] > SW + 20 || q[1] > SH + 20) { pop.style.visibility = "hidden"; return; }
+        pop.style.visibility = "";
+        const pw = pop.offsetWidth || 230, ph = pop.offsetHeight || 130;
+        let left = q[0] - pw / 2, top = q[1] - ph - 20;
+        if (top < 6) top = q[1] + 20;
+        left = Math.max(6, Math.min(SW - pw - 6, left));
+        top = Math.max(6, Math.min(SH - ph - 6, top));
+        pop.style.left = left.toFixed(0) + "px"; pop.style.top = top.toFixed(0) + "px";
+      }
+      function saveToPins(p) {
+        if (isSaved(p)) return;
+        const c = PCATS[p.cat];
+        const now = new Date().toISOString();
+        const pin = normPin({ label: p.name, category: c.pin, notes: "Emergency POI: " + c.name + " (OpenStreetMap " + p.id + ")", lat: p.lat, lon: p.lon, created: now });
+        pin.poiId = p.id;
+        pins.push(pin); selectedId = pin.id;
+        savePins(); render(); renderList();
+        status("Saved to My Pins: " + p.name);
+        openPop(p);
+      }
+
+      function classify(t) {
+        t = t || {};
+        if (t.amenity && /(^|;)(hospital|clinic)(;|$)/.test(t.amenity)) return "hospital";
+        if (t.amenity === "fire_station") return "fire";
+        if (t.amenity === "drinking_water" || t.natural === "spring" || t.man_made === "water_well") return "water";
+        if (t.amenity === "shelter" || t.emergency === "assembly_point") return "shelter";
+        return null;
+      }
+      function defaultName(cat, t) {
+        t = t || {};
+        if (cat === "water") return t.natural === "spring" ? "Spring" : t.man_made === "water_well" ? "Water Well" : "Drinking Water";
+        if (cat === "shelter") return t.emergency === "assembly_point" && t.amenity !== "shelter" ? "Assembly Point" : "Shelter";
+        return cat === "hospital" ? (t.amenity === "clinic" ? "Clinic" : "Hospital") : "Fire Station";
+      }
+      function buildQuery(b) {
+        const bb = "(" + b.south.toFixed(5) + "," + b.west.toFixed(5) + "," + b.north.toFixed(5) + "," + b.east.toFixed(5) + ")";
+        return "[out:json][timeout:25];(" +
+          'nwr["amenity"~"hospital|clinic"]' + bb + ";" +
+          'nwr["amenity"="fire_station"]' + bb + ";" +
+          'nwr["amenity"="drinking_water"]' + bb + ";" +
+          'nwr["natural"="spring"]' + bb + ";" +
+          'nwr["man_made"="water_well"]' + bb + ";" +
+          'nwr["amenity"="shelter"]' + bb + ";" +
+          'nwr["emergency"="assembly_point"]' + bb + ";" +
+          ");out center " + MAX_RESULTS + ";";
+      }
+      async function loadArea() {
+        if (loading) return;
+        closePop();
+        if (!T.isTile()) {
+          msg("Switch to All Roads, Topo, Trails, or Satellite and zoom into your county or city, then tap Load Area POIs.");
+          return;
+        }
+        const zl = T.zoomLevel();
+        if (zl < 9) { msg("Zoom in closer to your city or county, then tap Load Area POIs"); return; }
+        if (navigator.onLine === false) { msg("Offline — showing " + pois.length + " cached POIs"); redraw(); return; }
+        T.sizePx();
+        const b = T.bounds();
+        if (b.west > b.east) { msg("Pan so the view is over one area, then tap Load Area POIs."); return; }
+        loading = true; loadBtn.disabled = true; loadBtn.textContent = "⏳ Loading POIs…";
+        msg("Looking up hospitals, fire stations, water sources and shelters in this area…", true);
+        const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+        const timer = setTimeout(() => { if (ctrl) ctrl.abort(); }, 30000);
+        try {
+          let data = null, lastErr = null;
+          for (const ep of ENDPOINTS) {
+            try {
+              const res = await fetch(ep, { method: "POST", body: "data=" + encodeURIComponent(buildQuery(b)), headers: { "Content-Type": "application/x-www-form-urlencoded" }, signal: ctrl ? ctrl.signal : undefined });
+              if (!res.ok) throw new Error("HTTP " + res.status);
+              const j = await res.json();
+              if (!j || !Array.isArray(j.elements)) throw new Error("bad response");
+              data = j; break;
+            } catch (e1) {
+              lastErr = e1;
+              if (e1 && e1.name === "AbortError") break;
+              if (navigator.onLine === false) break;
+            }
+          }
+          if (!data) throw lastErr || new Error("no response");
+          const els = Array.isArray(data.elements) ? data.elements : [];
+          const byId = new Map(pois.map(p => [p.id, p]));
+          let added = 0, updated = 0;
+          for (const e of els) {
+            const cat = classify(e.tags); if (!cat) continue;
+            const lat = e.lat != null ? e.lat : (e.center && e.center.lat);
+            const lon = e.lon != null ? e.lon : (e.center && e.center.lon);
+            if (!isFinite(+lat) || !isFinite(+lon)) continue;
+            const id = e.type + "/" + e.id;
+            const nm = (e.tags && (e.tags.name || e.tags["name:en"])) || defaultName(cat, e.tags);
+            const rec = { id, name: String(nm).slice(0, 80), cat, lat: +(+lat).toFixed(5), lon: +(+lon).toFixed(5) };
+            if (byId.has(id)) { Object.assign(byId.get(id), rec); updated++; }
+            else { byId.set(id, rec); pois.push(rec); added++; }
+          }
+          save(); updateBar(); redraw();
+          const found = added + updated;
+          msg(found ? "Loaded " + found + " POIs for this area (" + added + " new). " + pois.length + " saved offline." + (els.length >= MAX_RESULTS ? " Results capped at " + MAX_RESULTS + " — zoom in for more detail." : "") : "No emergency POIs found in this view. Try zooming or panning.", true);
+        } catch (err) {
+          if (navigator.onLine === false || err instanceof TypeError) msg("Offline — showing " + pois.length + " cached POIs");
+          else msg("Could not load POIs right now (" + (err && err.name === "AbortError" ? "timed out" : (err && err.message) || "error") + "). Showing " + pois.length + " cached POIs.");
+          redraw();
+        } finally {
+          clearTimeout(timer);
+          loading = false; loadBtn.disabled = false; loadBtn.textContent = "📍 Load Area POIs";
+        }
+      }
+
+      /* events */
+      document.querySelectorAll(".rmap-poi-pill").forEach(b => b.addEventListener("click", () => {
+        const k = b.dataset.poi; on[k] = !on[k]; savePrefs(); updateBar();
+        const s = selId && find(selId); if (s && !on[s.cat]) { selId = null; pop.hidden = true; }
+        redraw();
+      }));
+      loadBtn.addEventListener("click", loadArea);
+      clearBtn.addEventListener("click", () => {
+        if (!pois.length) return;
+        if (!confirm("Clear all " + pois.length + " cached emergency POIs? Pins you saved to My Pins are kept.")) return;
+        pois = []; save(); selId = null; pop.hidden = true; updateBar(); redraw(); msg("Cached emergency POIs cleared.");
+      });
+      layer.addEventListener("click", (e) => {
+        const m = e.target.closest && e.target.closest(".rmap-epoi"); if (!m) return;
+        e.stopPropagation();
+        const p = find(m.dataset.id); if (p) openPop(p);
+      });
+      layer.addEventListener("pointerdown", (e) => e.stopPropagation());
+      layer.addEventListener("pointerup", (e) => e.stopPropagation());
+      pop.addEventListener("pointerdown", (e) => e.stopPropagation());
+      pop.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (e.target.closest(".pp-x")) { closePop(); return; }
+        if (e.target.closest(".pp-save")) { const p = selId && find(selId); if (p) saveToPins(p); }
+      });
+      // tap on empty map closes the popup
+      stage.addEventListener("click", (e) => { if (selId && !(e.target.closest && e.target.closest(".rmap-epoi, .rmap-poi-pop"))) { selId = null; pop.hidden = true; redraw(); } });
+      document.querySelectorAll(".rmap-style").forEach(b => b.addEventListener("click", () => setTimeout(() => { if (selId) positionPop(); redraw(); }, 30)));
+
+      load(); updateBar();
+      window.ArkEmergencyPOIs = { all: () => pois.slice(), redraw, loadArea };
+      return { redraw };
     })();
 
     /* --- load data --- */
@@ -5457,6 +5740,7 @@ function logs(x, y) {
         buildGeometry();
         const ld = $id("rmapLoading"); if (ld) ld.style.display = "none";
         showRegion("us");
+        if (POI) POI.redraw();
         status("Offline map loaded: " + DATA.states.features.length + " states + DC • " + DATA.interstates.length + " interstates • " + DATA.cities.length + " cities.");
       }).catch(err => {
         loadErr = err;
