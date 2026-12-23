@@ -1266,6 +1266,125 @@
     .rmap-item-actions { width: 100%; }
     #rmapSvg { height: 420px; }
   }
+
+  /* ===== ACE-30: Multi-color highlights + interactive checklists ===== */
+  .hl-bar { display: none; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 12px; padding: 8px 10px; background: var(--surface); border: 1px solid var(--border-2, var(--border)); border-radius: 10px; }
+  .hl-bar.show { display: flex; }
+  #wikiHlBar { margin: 0 0 10px; }
+  .hl-toggle { background: var(--surface-2); color: var(--text); border: 1px solid var(--border-2, var(--border)); border-radius: 8px; padding: 6px 11px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+  .hl-toggle[aria-pressed="true"] { background: var(--accent); color: #111; border-color: var(--accent); }
+  .hl-swatches { display: inline-flex; gap: 6px; align-items: center; }
+  .hl-sw { width: 26px; height: 26px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.25); cursor: pointer; padding: 0; position: relative; }
+  .hl-sw[aria-pressed="true"] { border-color: #fff; box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px #fff; }
+  .hl-sw[data-color="orange"] { background: #f97316; }
+  .hl-sw[data-color="yellow"] { background: #eab308; }
+  .hl-sw[data-color="red"] { background: #ef4444; }
+  .hl-sw[data-color="green"] { background: #22c55e; }
+  .hl-sw[data-color="blue"] { background: #3b82f6; }
+  .hl-active { font-size: 12px; color: var(--muted); display: inline-flex; align-items: center; gap: 5px; }
+  .hl-active i { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+  .hl-btn { background: var(--surface-2); color: var(--text); border: 1px solid var(--border-2, var(--border)); border-radius: 8px; padding: 6px 10px; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+  .hl-btn.primary { background: var(--accent); color: #111; border-color: var(--accent); }
+  .hl-btn:disabled { opacity: .5; cursor: default; }
+  .hl-status { font-size: 12px; color: var(--accent); flex-basis: 100%; }
+  .hl-status:empty { display: none; }
+  .hl-hint { font-size: 11.5px; color: var(--muted); flex-basis: 100%; }
+  .hl-mode-on .hl-block { cursor: pointer; border-radius: 5px; }
+  .hl-mode-on .hl-block:hover { outline: 1px dashed var(--accent); }
+  .hl-mode-on .reader-body, .hl-mode-on .wiki-content { -webkit-user-select: text; }
+  .reader-body .hl-block { white-space: pre-wrap; margin: 0 0 0.55em; padding: 2px 6px; border-left: 4px solid transparent; border-radius: 5px; }
+  .wiki-content .hl-block { border-left: 4px solid transparent; border-radius: 4px; padding-left: 6px; transition: background .1s; }
+  .hl-block[data-hl] { color: inherit; }
+  .hl-block[data-hl="orange"] { background: rgba(249,115,22,.24); border-left-color: #f97316; }
+  .hl-block[data-hl="yellow"] { background: rgba(234,179,8,.24); border-left-color: #eab308; }
+  .hl-block[data-hl="red"] { background: rgba(239,68,68,.24); border-left-color: #ef4444; }
+  .hl-block[data-hl="green"] { background: rgba(34,197,94,.22); border-left-color: #22c55e; }
+  .hl-block[data-hl="blue"] { background: rgba(59,130,246,.24); border-left-color: #3b82f6; }
+  mark.hl-text { color: #fff; padding: 0 1px; border-radius: 3px; }
+  mark.hl-text[data-hl="orange"] { background: rgba(249,115,22,.5); box-shadow: inset 0 -2px 0 #f97316; }
+  mark.hl-text[data-hl="yellow"] { background: rgba(234,179,8,.45); box-shadow: inset 0 -2px 0 #eab308; }
+  mark.hl-text[data-hl="red"] { background: rgba(239,68,68,.48); box-shadow: inset 0 -2px 0 #ef4444; }
+  mark.hl-text[data-hl="green"] { background: rgba(34,197,94,.42); box-shadow: inset 0 -2px 0 #22c55e; }
+  mark.hl-text[data-hl="blue"] { background: rgba(59,130,246,.48); box-shadow: inset 0 -2px 0 #3b82f6; }
+  mark.hl-text.hl-sent::after, .hl-block.hl-sent::after { content: " ★"; font-size: 10px; opacity: .85; }
+  .hl-pop { position: fixed; z-index: 10050; display: none; align-items: center; gap: 6px; padding: 6px 8px; background: #0f141c; border: 1px solid var(--accent); border-radius: 10px; box-shadow: 0 6px 22px rgba(0,0,0,.55); max-width: calc(100vw - 12px); flex-wrap: wrap; }
+  .hl-pop.show { display: flex; }
+  .hl-pop .hl-sw { width: 28px; height: 28px; }
+  .hl-pop button.hl-pop-send { background: var(--accent); color: #111; border: none; border-radius: 7px; padding: 6px 9px; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .hl-pop button.hl-pop-clear { background: transparent; color: var(--muted); border: 1px solid var(--border-2, var(--border)); border-radius: 7px; padding: 5px 8px; font-size: 12px; cursor: pointer; }
+  /* Night vision: keep everything red, tell colors apart by pattern */
+  body.night-vision .hl-sw { filter: grayscale(1) sepia(1) hue-rotate(-50deg) saturate(7) brightness(.8); }
+  body.night-vision .hl-active, body.night-vision .hl-status { color: #ff4d4d; }
+  body.night-vision .hl-toggle[aria-pressed="true"], body.night-vision .hl-btn.primary, body.night-vision .hl-pop button.hl-pop-send { background: #b91c1c; color: #000; border-color: #b91c1c; }
+  body.night-vision .hl-pop { background: #0a0202; border-color: #7f1d1d; }
+  body.night-vision .hl-block[data-hl] { background: rgba(255,42,42,.14); border-left-color: #ff3b3b; }
+  body.night-vision .hl-block[data-hl="yellow"] { border-left-style: dashed; }
+  body.night-vision .hl-block[data-hl="red"] { border-left-style: double; border-left-width: 6px; }
+  body.night-vision .hl-block[data-hl="green"] { border-left-style: dotted; }
+  body.night-vision .hl-block[data-hl="blue"] { border-left-style: solid; box-shadow: inset 0 -2px 0 #ff3b3b; }
+  body.night-vision mark.hl-text { background: #3a0b0b !important; color: #ff7b7b !important; box-shadow: inset 0 -2px 0 #ff3b3b; }
+  body.night-vision mark.hl-text[data-hl="yellow"] { text-decoration: underline dashed #ff5a5a; }
+  body.night-vision mark.hl-text[data-hl="red"] { text-decoration: underline wavy #ff5a5a; }
+  body.night-vision mark.hl-text[data-hl="green"] { text-decoration: underline dotted #ff5a5a; }
+  body.night-vision mark.hl-text[data-hl="blue"] { text-decoration: underline double #ff5a5a; }
+  /* Saved highlights inside the (white) Family Plan sheet */
+  .fp-hl-sec { margin-top: 12px; }
+  .fp-hl-empty { font-size: 9.5pt; color: #555; font-style: italic; }
+  .fp-hl-item { display: flex; gap: 8px; align-items: flex-start; border: 1px solid #ccc; border-left: 7px solid #999; border-radius: 5px; padding: 5px 8px; margin: 5px 0; background: #fafafa; page-break-inside: avoid; break-inside: avoid; }
+  .fp-hl-item[data-color="orange"] { border-left-color: #f97316; background: #fff4ea; }
+  .fp-hl-item[data-color="yellow"] { border-left-color: #eab308; background: #fefbe8; }
+  .fp-hl-item[data-color="red"] { border-left-color: #ef4444; background: #fef0f0; }
+  .fp-hl-item[data-color="green"] { border-left-color: #22c55e; background: #effcf3; }
+  .fp-hl-item[data-color="blue"] { border-left-color: #3b82f6; background: #eff5ff; }
+  .fp-hl-body { flex: 1; min-width: 0; }
+  .fp-hl-src { font-size: 8.5pt; font-weight: 700; color: #333; }
+  .fp-hl-text { font-size: 9.5pt; color: #111; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .fp-hl-remove { border: 1px solid #999; background: #fff; color: #333; border-radius: 5px; font-size: 8.5pt; padding: 2px 7px; cursor: pointer; }
+  /* Interactive checklists */
+  .ck-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 12px; }
+  .ck-tab { background: var(--surface-2); color: var(--text); border: 1px solid var(--border-2, var(--border)); border-radius: 999px; padding: 6px 12px; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+  .ck-tab.active { background: var(--accent); color: #111; border-color: var(--accent); }
+  .ck-tab .ck-tab-prog { opacity: .8; font-weight: 500; margin-left: 4px; }
+  .ck-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; justify-content: space-between; }
+  .ck-title { font-size: 16px; font-weight: 700; color: var(--text); }
+  .ck-progress { font-size: 13px; font-weight: 700; color: var(--accent); }
+  .ck-meter { height: 7px; background: var(--surface-2); border-radius: 99px; overflow: hidden; margin: 6px 0 10px; }
+  .ck-meter > i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .2s; }
+  .ck-actions { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 10px; }
+  .ck-items { list-style: none; margin: 0; padding: 0; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+  .ck-item { display: flex; align-items: flex-start; gap: 10px; padding: 9px 12px; border-bottom: 1px solid var(--border); background: var(--surface); }
+  .ck-item:last-child { border-bottom: none; }
+  .ck-item label { display: flex; gap: 10px; align-items: flex-start; flex: 1; cursor: pointer; font-size: 14px; color: var(--text); }
+  .ck-item input[type="checkbox"] { width: 20px; height: 20px; margin-top: 1px; accent-color: var(--accent); flex: none; cursor: pointer; }
+  .ck-item.done label span { text-decoration: line-through; color: var(--muted); }
+  .ck-item.done { background: var(--accent-dim, rgba(249,115,22,.12)); }
+  .ck-item input[type="checkbox"] { -webkit-appearance: none; appearance: none; border: 2px solid #64748b; border-radius: 5px; background: var(--bg); display: inline-grid; place-content: center; }
+  .ck-item input[type="checkbox"]::before { content: ""; width: 11px; height: 11px; transform: scale(0); clip-path: polygon(14% 44%, 0 65%, 40% 100%, 100% 16%, 80% 0%, 38% 62%); background: #111; }
+  .ck-item input[type="checkbox"]:checked { background: var(--accent); border-color: var(--accent); }
+  .ck-item input[type="checkbox"]:checked::before { transform: scale(1); }
+  body.night-vision .ck-item input[type="checkbox"] { border-color: #7f1d1d; background: #000; }
+  body.night-vision .ck-item input[type="checkbox"]:checked { background: #b91c1c; border-color: #b91c1c; }
+  body.night-vision .hl-active i { filter: grayscale(1) sepia(1) hue-rotate(-50deg) saturate(7) brightness(.8); }
+  .ck-del-item { background: transparent; border: none; color: var(--muted); cursor: pointer; font-size: 14px; padding: 0 4px; }
+  .ck-inline { display: none; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+  .ck-inline.show { display: flex; }
+  .ck-inline input { flex: 1 1 200px; min-width: 0; background: var(--bg); color: var(--text); border: 1px solid var(--border-2, var(--border)); border-radius: 8px; padding: 7px 10px; font-size: 14px; }
+  .ck-msg { font-size: 12.5px; color: var(--accent); min-height: 16px; margin-top: 6px; }
+  body.night-vision .ck-tab.active { background: #b91c1c; color: #000; border-color: #b91c1c; }
+  body.night-vision .ck-progress, body.night-vision .ck-msg { color: #ff4d4d; }
+  body.night-vision .ck-meter > i { background: #b91c1c; }
+  body.night-vision .ck-item input[type="checkbox"] { accent-color: #b91c1c; }
+  body.night-vision .ck-item.done { background: rgba(255,42,42,.08); }
+  @media (max-width: 600px) {
+    .hl-bar { gap: 6px; padding: 7px 8px; }
+    .hl-sw { width: 30px; height: 30px; }
+  }
+  @media print {
+    .hl-bar, .hl-pop, .fp-hl-remove, #checklistsCard { display: none !important; }
+    .reader-body .hl-block { border-left-color: transparent; }
+    mark.hl-text { color: #000 !important; }
+    .fp-hl-item { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
 </style>
 </head>
 <body>
@@ -2056,6 +2175,7 @@
 
     $("libShell").classList.add("reading");
     $("libReader").scrollTop = 0;
+    try { if (window.ArkHighlights) window.ArkHighlights.libOpened(g, s); } catch (e) { console.warn(e); }
   }
 
   $("printGuideBtn").addEventListener("click", () => window.print());
@@ -3610,6 +3730,7 @@ function logs(x, y) {
         srcName + ' · <a href="' + wikiEsc(url) + '" target="_blank" rel="noopener noreferrer">Open on Wikipedia ↗</a></div>' +
         '<div class="wiki-content">' + body + "</div></div>";
       a.scrollTop = 0;
+      try { if (window.ArkHighlights) window.ArkHighlights.wikiOpened(realTitle, wikiWeb.src); } catch (e2) { console.warn(e2); }
     } catch (e) {
       if (my !== wikiWeb.seq) return;
       wikiArticleMsg("Could not load this article. Check your internet connection and try again.");
@@ -4642,7 +4763,7 @@ function logs(x, y) {
       } catch (e) { return false; }
     }
     document.getElementById("fpShareBtn").addEventListener("click", async () => {
-      const text = planText();
+      const text = window.ArkHighlights ? window.ArkHighlights.planText(planText()) : planText();
       if (navigator.share) {
         try { await navigator.share({ title: "Family Emergency Plan", text }); msg("Shared."); return; }
         catch (e) { if (e && e.name === "AbortError") return; }
@@ -4651,7 +4772,7 @@ function logs(x, y) {
       msg(ok ? "Sharing isn't available here, so the plan was copied as text — paste it into a text, email, or AirDrop note." : "Could not share or copy automatically. Use Copy Plan as Text.");
     });
     document.getElementById("fpCopyBtn").addEventListener("click", async () => {
-      const ok = await copyText(planText());
+      const ok = await copyText(window.ArkHighlights ? window.ArkHighlights.planText(planText()) : planText());
       msg(ok ? "Family Plan copied as text." : "Copy failed — your browser blocked clipboard access.");
     });
     function snapshot() { return fields().map(i => i.value); }
@@ -4662,7 +4783,7 @@ function logs(x, y) {
     document.getElementById("fpExportBtn").addEventListener("click", () => {
       const vals = snapshot();
       const labs = fields().map(labelFor);
-      const data = { app: "ArkStick", type: "arkstick-family-plan", version: 1, exported: new Date().toISOString(), fields: vals.map((v, i) => ({ label: labs[i], value: v })) };
+      const data = { app: "ArkStick", type: "arkstick-family-plan", version: 1, exported: new Date().toISOString(), fields: vals.map((v, i) => ({ label: labs[i], value: v })), highlights: window.ArkHighlights ? window.ArkHighlights.familyHighlights() : [] };
       const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a"); a.href = url; a.download = "arkstick-family-plan.json"; document.body.appendChild(a); a.click();
@@ -4683,13 +4804,654 @@ function logs(x, y) {
           arr.forEach((item, i) => { if (!fs[i]) return; const v = (item && typeof item === "object") ? item.value : item; if (typeof v === "string" || typeof v === "number") { fs[i].value = String(v); if (String(v).trim()) n++; } });
           fs.forEach(i => { if (i.id && i.id.indexOf("calc") === 0) i.dispatchEvent(new Event("input")); });
           saveLocal();
+          let hn = 0;
+          try { if (window.ArkHighlights && j && Array.isArray(j.highlights)) hn = window.ArkHighlights.importFamilyHighlights(j.highlights); } catch (e3) {}
           const b = document.getElementById("psShowFamily"); if (b) b.click();
-          msg("Imported Family Plan (" + n + " filled field" + (n === 1 ? "" : "s") + ").");
+          msg("Imported Family Plan (" + n + " filled field" + (n === 1 ? "" : "s") + (hn ? ", " + hn + " highlight" + (hn === 1 ? "" : "s") : "") + ").");
         } catch (err) { msg("That file isn't a valid ArkStick Family Plan JSON file."); }
         e.target.value = "";
       };
       rd.readAsText(f);
     });
+  })();
+
+
+  /* ===================== ACE-30: Multi-Color Highlights + Send to Family Plan ===================== */
+  (function () {
+    const HL_KEY = "arkstick_highlights_v1";
+    const COLORS = {
+      orange: { hex: "#f97316", label: "General / Key Step" },
+      yellow: { hex: "#eab308", label: "Important" },
+      red: { hex: "#ef4444", label: "Emergency / Warning" },
+      green: { hex: "#22c55e", label: "Gear / Supplies" },
+      blue: { hex: "#3b82f6", label: "Water / Medical" }
+    };
+    const COLOR_ORDER = ["orange", "yellow", "red", "green", "blue"];
+    const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+
+    let store = { version: 1, activeColor: "orange", mode: { lib: false, wiki: false }, items: [] };
+    try {
+      const raw = JSON.parse(localStorage.getItem(HL_KEY) || "null");
+      if (raw && typeof raw === "object") {
+        if (Array.isArray(raw.items)) store.items = raw.items.filter(h => h && h.id && h.doc && typeof h.text === "string");
+        if (COLORS[raw.activeColor]) store.activeColor = raw.activeColor;
+      }
+    } catch (e) {}
+    store.items.forEach(h => { if (!COLORS[h.color]) h.color = "orange"; h.family = !!h.family; });
+    function save() { try { localStorage.setItem(HL_KEY, JSON.stringify({ version: 1, activeColor: store.activeColor, items: store.items })); } catch (e) {} }
+
+    const readers = {
+      lib: { name: "lib", doc: null, title: "", root: () => document.querySelector("#readerContent .reader-body[data-hl-doc]"), bar: null },
+      wiki: { name: "wiki", doc: null, title: "", root: () => { const a = document.getElementById("wikiWebArticle"); return a ? a.querySelector(".wiki-content") : null; }, bar: null }
+    };
+
+    /* ---------- text offsets ---------- */
+    function textNodes(root) {
+      const out = []; let off = 0;
+      const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+      let n; while ((n = w.nextNode())) { const len = n.nodeValue.length; out.push({ n, s: off, e: off + len }); off += len; }
+      return { list: out, len: off };
+    }
+    function pointOffset(root, node, offset) {
+      if (!node || !root.contains(node)) return null;
+      if (node.nodeType === 3) {
+        const t = textNodes(root).list.find(x => x.n === node);
+        return t ? t.s + Math.min(offset, node.nodeValue.length) : null;
+      }
+      // element node: offset is a child index
+      const r = document.createRange();
+      try { r.setStart(node, offset); } catch (e) { return null; }
+      r.setEnd(root, root.childNodes.length);
+      return textNodes(root).len - r.toString().length;
+    }
+    function unwrapMarks(root) {
+      root.querySelectorAll("mark.hl-text").forEach(m => { const p = m.parentNode; while (m.firstChild) p.insertBefore(m.firstChild, m); p.removeChild(m); });
+      root.normalize();
+      root.querySelectorAll(".hl-block[data-hl]").forEach(b => { b.removeAttribute("data-hl"); b.classList.remove("hl-sent"); b.removeAttribute("data-hl-id"); });
+    }
+    function wrapOffsets(root, s, e, h) {
+      const { list } = textNodes(root);
+      for (const t of list) {
+        if (t.e <= s || t.s >= e) continue;
+        const a = Math.max(s, t.s) - t.s, b = Math.min(e, t.e) - t.s;
+        if (b <= a) continue;
+        let node = t.n;
+        if (a > 0) node = node.splitText(a);
+        if (b - a < node.nodeValue.length) node.splitText(b - a);
+        if (!node.nodeValue.trim()) continue;
+        const m = document.createElement("mark");
+        m.className = "hl-text" + (h.family ? " hl-sent" : "");
+        m.dataset.hl = h.color; m.dataset.hlId = h.id;
+        m.title = COLORS[h.color].label + (h.family ? " • in Family Plan" : "");
+        node.parentNode.insertBefore(m, node); m.appendChild(node);
+      }
+    }
+    function blockRange(root, block) {
+      const { list } = textNodes(root);
+      let s = null, e = null;
+      for (const t of list) if (block.contains(t.n)) { if (s === null) s = t.s; e = t.e; }
+      if (s === null) return null;
+      const full = root.textContent;
+      while (s < e && /\s/.test(full[s])) s++;
+      while (e > s && /\s/.test(full[e - 1])) e--;
+      return e > s ? { s, e } : null;
+    }
+    function blockForHighlight(root, h) {
+      if (h.kind !== "block") return null;
+      const blocks = Array.from(root.querySelectorAll(".hl-block"));
+      for (const b of blocks) { const r = blockRange(root, b); if (r && r.s === h.start && r.e === h.end) return b; }
+      const idx = blocks[+h.block];
+      if (idx && (idx.textContent || "").replace(/\s+/g, " ").trim() === h.text.replace(/\s+/g, " ").trim()) return idx;
+      return null;
+    }
+
+    /* ---------- paragraph blocks for Library (plain pre-wrapped text) ---------- */
+    function buildLibBlocks(body) {
+      if (!body || body.dataset.hlBlocks === "1") return;
+      const nodes = Array.from(body.childNodes);
+      const frag = document.createDocumentFragment();
+      let cur = null, blanks = 0;
+      const newBlock = () => { cur = document.createElement("div"); cur.className = "hl-block"; frag.appendChild(cur); blanks = 0; };
+      const flushBlanksInto = () => { for (let i = 0; i < blanks; i++) cur.appendChild(document.createTextNode("\n")); blanks = 0; };
+      for (const node of nodes) {
+        if (node.nodeType === 3) {
+          const parts = node.nodeValue.split(/(\n+)/);
+          for (const p of parts) {
+            if (!p) continue;
+            if (/^\n+$/.test(p)) {
+              if (p.length >= 2 && cur && cur.textContent.trim()) { cur = null; blanks = 0; frag.appendChild(document.createTextNode("\n\n")); }
+              else blanks += p.length;
+              continue;
+            }
+            if (!cur) { newBlock(); } else flushBlanksInto();
+            cur.appendChild(document.createTextNode(p));
+          }
+        } else {
+          if (!cur) newBlock(); else flushBlanksInto();
+          cur.appendChild(node);
+        }
+      }
+      if (blanks && cur) flushBlanksInto();
+      // drop empty blocks
+      Array.from(frag.querySelectorAll(".hl-block")).forEach(b => { if (!b.textContent.trim()) { b.replaceWith(document.createTextNode(b.textContent)); } });
+      body.innerHTML = ""; body.appendChild(frag);
+      body.dataset.hlBlocks = "1";
+      Array.from(body.querySelectorAll(".hl-block")).forEach((b, i) => b.dataset.block = i);
+    }
+    function markWikiBlocks(root) {
+      if (!root) return;
+      const sel = "p, li, h1, h2, h3, h4, h5, h6, dd, dt, blockquote, td, th, figcaption, caption, pre";
+      let i = 0;
+      root.querySelectorAll(sel).forEach(el => {
+        if (el.querySelector(sel)) return;
+        if (!(el.textContent || "").trim()) return;
+        el.classList.add("hl-block"); el.dataset.block = i++;
+      });
+    }
+
+    /* ---------- rendering ---------- */
+    function docItems(doc) { return store.items.filter(h => h.doc === doc); }
+    function renderReader(name) {
+      const R = readers[name]; const root = R.root();
+      if (!root || !R.doc) { updateBar(name); return; }
+      unwrapMarks(root);
+      const items = docItems(R.doc).slice().sort((a, b) => a.start - b.start);
+      const full = root.textContent;
+      for (const h of items) {
+        if (h.kind === "block") {
+          const b = blockForHighlight(root, h);
+          if (b) { b.dataset.hl = h.color; b.dataset.hlId = h.id; if (h.family) b.classList.add("hl-sent"); const r = blockRange(root, b); if (r) { h.start = r.s; h.end = r.e; } continue; }
+        }
+        let s = h.start, e = h.end;
+        if (full.slice(s, e) !== h.text) {
+          const probe = h.text.slice(0, 80);
+          let idx = -1, best = Infinity, from = 0;
+          while (probe) { const f = full.indexOf(probe, from); if (f < 0) break; if (Math.abs(f - h.start) < best) { best = Math.abs(f - h.start); idx = f; } from = f + 1; }
+          if (idx < 0) { h.missing = true; continue; }
+          s = idx; e = idx + h.text.length;
+        }
+        h.missing = false;
+        wrapOffsets(root, s, e, h);
+      }
+      updateBar(name);
+    }
+    function renderAll() { renderReader("lib"); renderReader("wiki"); renderFamily(); }
+
+    /* ---------- toolbar bars ---------- */
+    function swatchHtml(cls) {
+      return COLOR_ORDER.map(c => '<button type="button" class="hl-sw ' + (cls || "") + '" data-color="' + c + '" title="' + esc(c[0].toUpperCase() + c.slice(1) + " — " + COLORS[c].label) + '" aria-label="' + esc(c + ": " + COLORS[c].label) + '" aria-pressed="false"></button>').join("");
+    }
+    function makeBar(name) {
+      const bar = document.createElement("div");
+      bar.className = "hl-bar"; bar.id = name + "HlBar"; bar.setAttribute("role", "toolbar"); bar.setAttribute("aria-label", "Highlight tools");
+      bar.innerHTML = '<button type="button" class="hl-toggle" aria-pressed="false">🖍️ Highlight Mode: OFF</button>' +
+        '<span class="hl-swatches">' + swatchHtml() + "</span>" +
+        '<span class="hl-active">Active Color: <i></i><b></b></span>' +
+        '<button type="button" class="hl-btn primary hl-send">📤 Send Selected to Family Plan</button>' +
+        '<button type="button" class="hl-btn hl-clear">Clear Highlights Here</button>' +
+        '<span class="hl-status" role="status"></span>' +
+        '<span class="hl-hint">Tip: turn Highlight Mode ON and tap paragraphs to color them (tap again with the same color to remove). Or select any text to get the color toolbar.</span>';
+      bar.querySelector(".hl-toggle").addEventListener("click", () => { store.mode[name] = !store.mode[name]; applyMode(name); });
+      bar.querySelectorAll(".hl-sw").forEach(b => b.addEventListener("click", () => setColor(b.dataset.color)));
+      bar.querySelector(".hl-send").addEventListener("click", () => sendSelected(name));
+      bar.querySelector(".hl-clear").addEventListener("click", () => {
+        const R = readers[name]; if (!R.doc) return;
+        const n = docItems(R.doc).length; if (!n) { status(name, "No highlights in this " + (name === "lib" ? "guide" : "article") + "."); return; }
+        if (!window.confirm("Remove all " + n + " highlight(s) from this " + (name === "lib" ? "guide" : "article") + "? Highlights already sent to the Family Plan will be removed from it too.")) return;
+        store.items = store.items.filter(h => h.doc !== R.doc); save(); renderAll(); status(name, "Highlights cleared.");
+      });
+      return bar;
+    }
+    function status(name, t) {
+      const bar = readers[name].bar; if (!bar) return;
+      const el = bar.querySelector(".hl-status"); el.textContent = t || "";
+      clearTimeout(status[name]); status[name] = setTimeout(() => { el.textContent = ""; }, 5000);
+    }
+    function setColor(c) { if (!COLORS[c]) return; store.activeColor = c; save(); updateBars(); updatePop(); }
+    function applyMode(name) {
+      const R = readers[name]; const root = R.root();
+      const on = !!store.mode[name];
+      if (R.bar) { const t = R.bar.querySelector(".hl-toggle"); t.setAttribute("aria-pressed", on ? "true" : "false"); t.textContent = "🖍️ Highlight Mode: " + (on ? "ON" : "OFF"); }
+      const host = name === "lib" ? document.getElementById("readerContent") : document.getElementById("wikiWebArticle");
+      if (host) host.classList.toggle("hl-mode-on", on);
+      if (root) root.classList.toggle("hl-mode-on", on);
+    }
+    function updateBar(name) {
+      const R = readers[name]; if (!R.bar) return;
+      const show = !!R.doc && !!R.root();
+      R.bar.classList.toggle("show", show);
+      const n = R.doc ? docItems(R.doc).length : 0;
+      R.bar.querySelector(".hl-clear").style.display = n ? "" : "none";
+      applyMode(name);
+    }
+    function updateBars() {
+      ["lib", "wiki"].forEach(name => {
+        const bar = readers[name].bar; if (!bar) return;
+        bar.querySelectorAll(".hl-sw").forEach(b => b.setAttribute("aria-pressed", b.dataset.color === store.activeColor ? "true" : "false"));
+        const c = store.activeColor;
+        bar.querySelector(".hl-active i").style.background = COLORS[c].hex;
+        bar.querySelector(".hl-active b").textContent = c[0].toUpperCase() + c.slice(1) + " (" + COLORS[c].label + ")";
+        updateBar(name);
+      });
+    }
+
+    /* ---------- highlight actions ---------- */
+    function overlaps(h, s, e) { return h.start < e && s < h.end; }
+    function toggleBlock(name, block) {
+      const R = readers[name]; const root = R.root(); if (!root || !R.doc) return;
+      const r = blockRange(root, block); if (!r) return;
+      const c = store.activeColor;
+      const exact = docItems(R.doc).find(h => h.kind === "block" && h.start === r.s && h.end === r.e);
+      if (exact) {
+        if (exact.color === c) { store.items = store.items.filter(h => h !== exact); status(name, "Highlight removed."); }
+        else { exact.color = c; status(name, "Changed to " + c + "."); }
+      } else {
+        // replace any text-range highlights inside this paragraph
+        store.items = store.items.filter(h => !(h.doc === R.doc && h.kind !== "block" && h.start >= r.s && h.end <= r.e));
+        store.items.push({ id: uid(), doc: R.doc, title: R.title, kind: "block", block: +block.dataset.block || 0, start: r.s, end: r.e, text: root.textContent.slice(r.s, r.e), color: c, family: false, created: Date.now() });
+        status(name, "Paragraph highlighted " + c + ".");
+      }
+      save(); renderReader(name); renderFamily();
+    }
+    function readerForNode(node) {
+      if (!node) return null;
+      const el = node.nodeType === 3 ? node.parentNode : node;
+      if (!el || !el.closest) return null;
+      if (readers.lib.root() && readers.lib.root().contains(el) && readers.lib.doc) return "lib";
+      if (readers.wiki.root() && readers.wiki.root().contains(el) && readers.wiki.doc) return "wiki";
+      return null;
+    }
+    function currentSelection() {
+      const sel = window.getSelection && window.getSelection();
+      if (!sel || sel.rangeCount === 0 || sel.isCollapsed) return null;
+      const name = readerForNode(sel.anchorNode);
+      if (!name || readerForNode(sel.focusNode) !== name) return null;
+      const root = readers[name].root();
+      const range = sel.getRangeAt(0);
+      let s = pointOffset(root, range.startContainer, range.startOffset);
+      let e = pointOffset(root, range.endContainer, range.endOffset);
+      if (s === null || e === null) return null;
+      if (e < s) { const t = s; s = e; e = t; }
+      const full = root.textContent;
+      while (s < e && /\s/.test(full[s])) s++;
+      while (e > s && /\s/.test(full[e - 1])) e--;
+      if (e - s < 1) return null;
+      return { name, s, e, text: full.slice(s, e), rect: range.getBoundingClientRect() };
+    }
+    function addRange(selInfo, color, toFamily) {
+      const R = readers[selInfo.name];
+      const { s, e } = selInfo;
+      const same = docItems(R.doc).find(h => h.start === s && h.end === e);
+      let item;
+      if (same) { same.color = color; item = same; if (toFamily) same.family = true; }
+      else {
+        // a new selection replaces overlapping highlights (new color wins)
+        store.items = store.items.filter(h => !(h.doc === R.doc && overlaps(h, s, e) && h.start >= s && h.end <= e));
+        item = { id: uid(), doc: R.doc, title: R.title, kind: "range", start: s, end: e, text: selInfo.text, color, family: !!toFamily, created: Date.now() };
+        store.items.push(item);
+      }
+      save(); renderReader(selInfo.name); renderFamily();
+      return item;
+    }
+    function clearSelection() { try { const s = window.getSelection(); if (s) s.removeAllRanges(); } catch (e) {} }
+
+    /* ---------- floating selection toolbar ---------- */
+    const pop = document.createElement("div");
+    pop.className = "hl-pop"; pop.id = "hlSelPop"; pop.setAttribute("role", "toolbar"); pop.setAttribute("aria-label", "Highlight selection");
+    pop.innerHTML = swatchHtml("pop-sw") + '<button type="button" class="hl-pop-send">📤 Send to Family Plan</button><button type="button" class="hl-pop-clear" title="Remove highlight from selection">✕</button>';
+    document.body.appendChild(pop);
+    let popSel = null;
+    function updatePop() { pop.querySelectorAll(".hl-sw").forEach(b => b.setAttribute("aria-pressed", b.dataset.color === store.activeColor ? "true" : "false")); }
+    function hidePop() { pop.classList.remove("show"); popSel = null; }
+    function showPop() {
+      const info = currentSelection();
+      if (!info) { hidePop(); return; }
+      popSel = info; updatePop();
+      pop.classList.add("show");
+      const pw = pop.offsetWidth, ph = pop.offsetHeight;
+      let left = info.rect.left + info.rect.width / 2 - pw / 2;
+      left = Math.max(6, Math.min(left, window.innerWidth - pw - 6));
+      let top = info.rect.top - ph - 10;
+      if (top < 6) top = Math.min(window.innerHeight - ph - 6, info.rect.bottom + 10);
+      pop.style.left = left + "px"; pop.style.top = top + "px";
+    }
+    pop.addEventListener("mousedown", (e) => e.preventDefault());
+    pop.addEventListener("pointerdown", (e) => { if (e.pointerType !== "touch") e.preventDefault(); });
+    pop.querySelectorAll(".hl-sw").forEach(b => b.addEventListener("click", (e) => {
+      e.preventDefault();
+      const info = currentSelection() || popSel; if (!info) { hidePop(); return; }
+      const c = b.dataset.color; setColor(c);
+      const R = readers[info.name];
+      const same = docItems(R.doc).find(h => h.start === info.s && h.end === info.e && h.color === c);
+      if (same) { store.items = store.items.filter(h => h !== same); save(); renderReader(info.name); renderFamily(); status(info.name, "Highlight removed."); }
+      else { addRange(info, c, false); status(info.name, "Text highlighted " + c + "."); }
+      clearSelection(); hidePop();
+    }));
+    pop.querySelector(".hl-pop-send").addEventListener("click", (e) => {
+      e.preventDefault();
+      const info = currentSelection() || popSel; if (!info) { hidePop(); return; }
+      const item = addRange(info, store.activeColor, true);
+      item.family = true; save(); renderReader(info.name); renderFamily();
+      status(info.name, "Sent to Family Plan → Tools → Printable Sheets → Saved Highlights & Notes.");
+      clearSelection(); hidePop();
+    });
+    pop.querySelector(".hl-pop-clear").addEventListener("click", (e) => {
+      e.preventDefault();
+      const info = currentSelection() || popSel; if (!info) { hidePop(); return; }
+      const R = readers[info.name];
+      const before = store.items.length;
+      store.items = store.items.filter(h => !(h.doc === R.doc && overlaps(h, info.s, info.e)));
+      save(); renderReader(info.name); renderFamily();
+      status(info.name, before === store.items.length ? "No highlight there." : "Highlight removed.");
+      clearSelection(); hidePop();
+    });
+    let popTimer = null;
+    function schedulePop(delay) { clearTimeout(popTimer); popTimer = setTimeout(showPop, delay || 10); }
+    document.addEventListener("mouseup", (e) => { if (pop.contains(e.target)) return; schedulePop(10); });
+    document.addEventListener("touchend", (e) => { if (pop.contains(e.target)) return; schedulePop(350); });
+    document.addEventListener("keyup", (e) => { if (e.shiftKey || (e.key && e.key.indexOf("Arrow") === 0)) schedulePop(10); });
+    document.addEventListener("selectionchange", () => {
+      const sel = window.getSelection && window.getSelection();
+      if (!sel || sel.isCollapsed) { if (popSel) hidePop(); return; }
+      if ("ontouchstart" in window) schedulePop(600);
+    });
+    document.addEventListener("scroll", () => { if (popSel) hidePop(); }, true);
+    window.addEventListener("resize", () => hidePop());
+
+    /* ---------- tap paragraph (Highlight Mode) ---------- */
+    let downPt = null;
+    document.addEventListener("pointerdown", (e) => { downPt = [e.clientX, e.clientY]; }, true);
+    document.addEventListener("click", (e) => {
+      if (pop.contains(e.target)) return;
+      const name = readerForNode(e.target);
+      if (!name || !store.mode[name]) return;
+      if (downPt && Math.hypot(e.clientX - downPt[0], e.clientY - downPt[1]) > 8) return;
+      const sel = window.getSelection && window.getSelection();
+      if (sel && !sel.isCollapsed && String(sel).trim()) return;
+      const t = e.target.nodeType === 3 ? e.target.parentNode : e.target;
+      const block = t.closest && t.closest(".hl-block");
+      if (!block) return;
+      const a = t.closest("a");
+      if (a) e.preventDefault();
+      toggleBlock(name, block);
+    }, true);
+
+    /* ---------- Send Selected to Family Plan (bar button) ---------- */
+    function sendSelected(name) {
+      const R = readers[name]; if (!R.doc) return;
+      const info = currentSelection();
+      let n = 0;
+      if (info && info.name === name) {
+        const item = addRange(info, store.activeColor, true); item.family = true; n = 1; clearSelection(); hidePop();
+      } else {
+        docItems(R.doc).forEach(h => { if (!h.family) { h.family = true; n++; } });
+      }
+      save(); renderReader(name); renderFamily();
+      const total = docItems(R.doc).filter(h => h.family).length;
+      if (!n && !total) status(name, "Nothing to send yet — highlight a paragraph or select some text first.");
+      else if (!n) status(name, "All " + total + " highlight(s) here are already in the Family Plan (Tools → Printable Sheets).");
+      else status(name, "Sent " + n + " highlight(s) to the Family Plan (Tools → Printable Sheets → Saved Highlights & Notes).");
+    }
+
+    /* ---------- Family Plan: Saved Highlights & Notes ---------- */
+    function familyItems() { return store.items.filter(h => h.family); }
+    function ensureFamilySection() {
+      const sheet = document.getElementById("printFamily"); if (!sheet) return null;
+      let sec = document.getElementById("fpHighlights");
+      if (!sec) {
+        sec = document.createElement("div"); sec.id = "fpHighlights"; sec.className = "fp-hl-sec";
+        sec.innerHTML = '<h3>Saved Highlights &amp; Notes</h3><div class="ps-sub">Highlighted passages from Library guides and Wiki articles. ★ marks highlights sent to this Family Plan. Colors: Orange = General / Key Step, Yellow = Important, Red = Emergency / Warning, Green = Gear / Supplies, Blue = Water / Medical.</div><div id="fpHighlightsList"></div>';
+        sheet.appendChild(sec);
+      }
+      return sec;
+    }
+    function renderFamily() {
+      const sec = ensureFamilySection(); if (!sec) return;
+      const list = document.getElementById("fpHighlightsList");
+      const items = familyItems();
+      if (!items.length) { list.innerHTML = '<div class="fp-hl-empty">No saved highlights yet. Highlight text in a Library guide or Wiki article, then tap “Send Selected to Family Plan”.</div>'; return; }
+      list.innerHTML = items.map(h => '<div class="fp-hl-item" data-color="' + esc(h.color) + '" data-id="' + esc(h.id) + '"><div class="fp-hl-body"><div class="fp-hl-src">' + esc(h.title || "ArkStick") + " • " + esc(h.color[0].toUpperCase() + h.color.slice(1) + " — " + COLORS[h.color].label) + '</div><div class="fp-hl-text">' + esc(h.text) + '</div></div><button type="button" class="fp-hl-remove" data-id="' + esc(h.id) + '">Remove</button></div>').join("");
+    }
+    document.addEventListener("click", (e) => {
+      const b = e.target.closest && e.target.closest(".fp-hl-remove"); if (!b) return;
+      const h = store.items.find(x => x.id === b.dataset.id); if (!h) return;
+      h.family = false; save(); renderAll();
+    });
+    function highlightsText() {
+      const items = familyItems(); if (!items.length) return "";
+      const lines = ["", "== SAVED HIGHLIGHTS & NOTES =="];
+      items.forEach((h, i) => { lines.push((i + 1) + ". [" + h.color.toUpperCase() + " – " + COLORS[h.color].label + "] " + (h.title || "ArkStick")); lines.push("   “" + h.text.replace(/\s*\n\s*/g, " ") + "”"); });
+      return lines.join("\n");
+    }
+    function withHighlights(text) {
+      const extra = highlightsText(); if (!extra) return text;
+      const marker = "\nShared from ArkStick";
+      const i = text.lastIndexOf(marker);
+      return i >= 0 ? text.slice(0, i) + "\n" + extra + "\n" + text.slice(i) : text + "\n" + extra;
+    }
+
+    /* ---------- public hooks ---------- */
+    window.ArkHighlights = {
+      libOpened(guide, section) {
+        const R = readers.lib;
+        R.doc = guide && section ? "lib:" + guide.id + "/" + section.id : null;
+        R.title = guide && section ? guide.title + " — " + section.title : "";
+        const body = document.querySelector("#readerContent .reader-body");
+        if (body && R.doc) { body.dataset.hlDoc = R.doc; buildLibBlocks(body); }
+        renderReader("lib"); updateBars();
+      },
+      wikiOpened(title, src) {
+        const R = readers.wiki;
+        R.doc = title ? "wiki:" + (src || "simple") + ":" + title : null;
+        R.title = title ? "Wikipedia: " + title : "";
+        const root = R.root();
+        if (root && R.doc) markWikiBlocks(root);
+        renderReader("wiki"); updateBars();
+      },
+      wikiCleared() { readers.wiki.doc = null; updateBar("wiki"); },
+      planText: withHighlights,
+      familyHighlights: () => familyItems().map(h => ({ title: h.title, text: h.text, color: h.color, colorLabel: COLORS[h.color].label, source: h.doc })),
+      importFamilyHighlights(arr) {
+        if (!Array.isArray(arr)) return 0;
+        let n = 0;
+        arr.forEach(x => {
+          if (!x || typeof x.text !== "string") return;
+          const doc = x.source || x.doc || "";
+          const ex = store.items.find(h => h.doc === doc && h.text === x.text);
+          if (ex) { if (!ex.family) { ex.family = true; n++; } if (COLORS[x.color]) ex.color = x.color; return; }
+          store.items.push({ id: uid(), doc, title: x.title || "", kind: "range", start: -1, end: -1, text: x.text, color: COLORS[x.color] ? x.color : "orange", family: true, created: Date.now() }); n++;
+        });
+        save(); renderAll(); return n;
+      },
+      refresh: renderAll
+    };
+
+    /* ---------- setup ---------- */
+    const libActions = document.querySelector("#view-library .reader-actions");
+    if (libActions) { readers.lib.bar = makeBar("lib"); libActions.insertAdjacentElement("afterend", readers.lib.bar); }
+    const wikiArt = document.getElementById("wikiWebArticle");
+    if (wikiArt) { readers.wiki.bar = makeBar("wiki"); const wb = wikiArt.closest(".wiki-web-body") || wikiArt; wb.parentNode.insertBefore(readers.wiki.bar, wb); readers.wiki.bar.style.margin = "8px 12px"; }
+    // Library reader re-renders (welcome shelf, sections): keep blocks + bar in sync
+    const rc = document.getElementById("readerContent");
+    if (rc) new MutationObserver(() => {
+      const body = rc.querySelector(".reader-body");
+      if (body && !body.dataset.hlDoc && readers.lib.doc) { readers.lib.doc = null; }
+      updateBar("lib");
+    }).observe(rc, { childList: true });
+    if (wikiArt) new MutationObserver(() => {
+      if (!wikiArt.querySelector(".wiki-content") && readers.wiki.doc) { readers.wiki.doc = null; }
+      if (wikiArt.querySelector(".wiki-content") && !readers.wiki.doc) { /* opened elsewhere */ }
+      updateBar("wiki");
+    }).observe(wikiArt, { childList: true });
+    updateBars(); renderFamily();
+    window.addEventListener("storage", (e) => { if (e.key === HL_KEY) { try { const raw = JSON.parse(e.newValue || "null"); if (raw && Array.isArray(raw.items)) { store.items = raw.items; renderAll(); } } catch (err) {} } });
+  })();
+
+
+  /* ===================== ACE-30: Duplicatable Interactive Checklists ===================== */
+  (function () {
+    const CK_KEY = "arkstick_checklists_v1";
+    const anchor = document.getElementById("printablesCard");
+    if (!anchor) return;
+    const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const uid = () => "ck" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+    const BUILTIN = [
+      { id: "builtin-gobag", name: "72-Hour Bug-Out / Go-Bag Checklist", items: [
+        "2–3 liters of water per person", "Water filter + purification tablets", "Metal cup/pot for boiling",
+        "3 days no-cook food (2,000+ kcal/person/day)", "Manual can opener, spoon", "Tarp or emergency bivy, paracord, stakes",
+        "2 Mylar blankets + compact sleeping bag", "Foam sleeping pad", "Change of clothes, poncho, hat, gloves",
+        "2 lighters, waterproof matches, ferro rod, tinder", "LED headlamp + spare batteries",
+        "First aid kit: tourniquet, pressure bandage, gauze", "7+ days prescription medications", "Spare glasses, copies of prescriptions",
+        "Hygiene: soap, wipes, toothbrush, toilet paper", "Knife/multi-tool, duct tape, work gloves, N95 masks", "Whistle + signal mirror",
+        "NOAA / hand-crank radio", "Phone + power bank + cables", "Compass + paper maps", "ArkStick USB drive",
+        "Copies of IDs, insurance, medical info", "Cash in small bills", "Family contact sheet + ICE cards", "Spare house/car keys"] },
+      { id: "builtin-home", name: "Home Emergency Kit", items: [
+        "Water: 1 gallon per person per day for 14 days", "WaterBOB bathtub liner", "Gravity water filter + unscented household bleach",
+        "14 days of shelf-stable food", "Manual can opener (2x)", "Battery/crank NOAA weather radio", "FRS/GMRS two-way radios",
+        "LED lanterns, flashlights + headlamps", "Extra AA/AAA/D batteries", "Battery-powered carbon monoxide detector",
+        "Full household first aid kit", "30-day supply of critical prescriptions", "Wrench or pliers to turn off utilities",
+        "Plastic sheeting, scissors and duct tape (shelter in place)", "5-gallon bucket with snap-on toilet lid + heavy-duty trash bags",
+        "Kitty litter/sawdust, toilet paper, bleach wipes", "Soap, hand sanitizer, moist towelettes", "Dust masks (N95)",
+        "Warm sleeping bags / wool blankets", "ABC fire extinguisher", "Cash in small bills", "Copies of vital documents", "ArkStick USB drive"] },
+      { id: "builtin-vehicle", name: "Vehicle / Car Kit", items: [
+        "Jumper cables or lithium jump-starter pack", "Tire inflator / plug kit, lug wrench, jack", "Tow strap",
+        "Reflective warning triangles or LED road flares", "High-visibility vest", "Glass breaker / seatbelt cutter (within driver's reach)",
+        "2 liters of water + water filter", "High-calorie bars / snacks", "Wool blanket or emergency bivy",
+        "Weather-appropriate jacket, rain poncho, warm hat, work gloves", "Comfortable walking shoes + wool socks",
+        "Headlamp / flashlight + spare batteries", "Lighter + pocket knife", "Whistle", "Paper local road map + compass",
+        "Phone charger / power bank", "Basic first aid kit", "Ice scraper, small folding shovel, traction mats (winter)",
+        "ABC fire extinguisher", "Duct tape, zip ties, basic tool set", "Small cash", "Copies of insurance & emergency contacts"] }
+    ];
+    const mkItems = (arr) => arr.map(t => ({ id: uid(), text: t, done: false }));
+    let data = { lists: [], active: null };
+    try { const raw = JSON.parse(localStorage.getItem(CK_KEY) || "null"); if (raw && Array.isArray(raw.lists)) data = raw; } catch (e) {}
+    data.lists = (data.lists || []).filter(l => l && l.id && Array.isArray(l.items));
+    BUILTIN.forEach((b, i) => {
+      if (!data.lists.some(l => l.id === b.id)) data.lists.splice(i, 0, { id: b.id, name: b.name, builtin: true, items: mkItems(b.items) });
+    });
+    data.lists.forEach(l => { l.items = l.items.filter(it => it && typeof it.text === "string").map(it => ({ id: it.id || uid(), text: it.text, done: !!it.done, custom: !!it.custom })); });
+    if (!data.lists.some(l => l.id === data.active)) data.active = data.lists[0].id;
+    function save() { try { localStorage.setItem(CK_KEY, JSON.stringify({ lists: data.lists, active: data.active })); } catch (e) {} }
+    save();
+
+    const card = document.createElement("div");
+    card.className = "tool-card"; card.id = "checklistsCard";
+    card.innerHTML = '<h2>✅ Interactive Checklists</h2>' +
+      '<div class="tool-sub">Tap the boxes as you pack. Duplicate any list to make separate copies (e.g. “David\'s Go-Bag”, “Son\'s Bug-Out Bag”, “Truck Kit”), add your own gear, and copy or share a list with anyone. Everything is saved on this device.</div>' +
+      '<div class="ck-tabs" id="ckTabs" role="tablist" aria-label="Checklists"></div>' +
+      '<div class="ck-head"><div class="ck-title" id="ckTitle"></div><div class="ck-progress" id="ckProgress"></div></div>' +
+      '<div class="ck-meter"><i id="ckMeter"></i></div>' +
+      '<div class="ck-actions">' +
+        '<button type="button" class="wiki-btn" id="ckDupBtn">⧉ Duplicate</button>' +
+        '<button type="button" class="wiki-btn" id="ckAddBtn">＋ Add Item</button>' +
+        '<button type="button" class="wiki-btn" id="ckRenameBtn">✏️ Rename</button>' +
+        '<button type="button" class="wiki-btn" id="ckUncheckBtn">↺ Uncheck All</button>' +
+        '<button type="button" class="wiki-btn" id="ckDeleteBtn">🗑 Delete Copy</button>' +
+        '<button type="button" class="wiki-btn primary" id="ckShareBtn">📤 Share Checklist</button>' +
+        '<button type="button" class="wiki-btn" id="ckCopyBtn">📋 Copy Checklist</button>' +
+      '</div>' +
+      '<div class="ck-inline" id="ckNameRow"><input type="text" id="ckNameInput" maxlength="80" placeholder="Name for the copy"><button type="button" class="wiki-btn primary" id="ckNameOk">Save</button><button type="button" class="wiki-btn" id="ckNameCancel">Cancel</button></div>' +
+      '<div class="ck-inline" id="ckAddRow"><input type="text" id="ckAddInput" maxlength="200" placeholder="Add gear or task (e.g. Dog food)"><button type="button" class="wiki-btn primary" id="ckAddOk">Add</button><button type="button" class="wiki-btn" id="ckAddCancel">Cancel</button></div>' +
+      '<ul class="ck-items" id="ckItems"></ul>' +
+      '<div class="ck-msg" id="ckMsg" role="status"></div>';
+    anchor.parentNode.insertBefore(card, anchor);
+
+    const $c = (id) => document.getElementById(id);
+    const active = () => data.lists.find(l => l.id === data.active) || data.lists[0];
+    function msg(t) { $c("ckMsg").textContent = t || ""; clearTimeout(msg._t); msg._t = setTimeout(() => { $c("ckMsg").textContent = ""; }, 6000); }
+    function prog(l) { return l.items.filter(i => i.done).length + " / " + l.items.length + " ready"; }
+    function render() {
+      const l = active();
+      $c("ckTabs").innerHTML = data.lists.map(x => '<button type="button" class="ck-tab' + (x.id === l.id ? " active" : "") + '" role="tab" aria-selected="' + (x.id === l.id) + '" data-id="' + esc(x.id) + '">' + esc(x.name) + '<span class="ck-tab-prog">' + x.items.filter(i => i.done).length + "/" + x.items.length + "</span></button>").join("");
+      $c("ckTitle").textContent = l.name;
+      const d = l.items.filter(i => i.done).length;
+      $c("ckProgress").textContent = prog(l);
+      $c("ckMeter").style.width = (l.items.length ? Math.round(d / l.items.length * 100) : 0) + "%";
+      $c("ckDeleteBtn").style.display = l.builtin ? "none" : "";
+      $c("ckRenameBtn").style.display = l.builtin ? "none" : "";
+      $c("ckItems").innerHTML = l.items.length ? l.items.map(it => '<li class="ck-item' + (it.done ? " done" : "") + '" data-id="' + esc(it.id) + '"><label><input type="checkbox" data-id="' + esc(it.id) + '"' + (it.done ? " checked" : "") + '><span>' + esc(it.text) + "</span></label>" + (it.custom ? '<button type="button" class="ck-del-item" data-del="' + esc(it.id) + '" title="Remove this item" aria-label="Remove item">✕</button>' : "") + "</li>").join("") : '<li class="ck-item"><span style="color:var(--muted)">No items yet. Use Add Item.</span></li>';
+    }
+    function listText(l) {
+      const lines = [l.name, prog(l), ""];
+      l.items.forEach(it => lines.push((it.done ? "[✓] " : "[ ] ") + it.text));
+      lines.push("", "Shared from ArkStick — offline survival USB");
+      return lines.join("\n");
+    }
+    async function copyText(t) {
+      try { if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(t); return true; } } catch (e) {}
+      try {
+        const ta = document.createElement("textarea"); ta.value = t; ta.setAttribute("readonly", "");
+        ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, t.length);
+        const ok = document.execCommand("copy"); ta.remove(); return ok;
+      } catch (e) { return false; }
+    }
+    let nameMode = null;
+    function openName(mode) {
+      nameMode = mode; const l = active();
+      $c("ckAddRow").classList.remove("show");
+      $c("ckNameRow").classList.add("show");
+      const inp = $c("ckNameInput");
+      inp.value = mode === "dup" ? l.name.replace(/ \(copy\)$/, "") + " (copy)" : l.name;
+      inp.placeholder = mode === "dup" ? 'Name for the copy (e.g. "Son\'s Bug-Out Bag")' : "New name";
+      $c("ckNameOk").textContent = mode === "dup" ? "Create Copy" : "Rename";
+      inp.focus(); inp.select();
+    }
+    function closeName() { $c("ckNameRow").classList.remove("show"); nameMode = null; }
+    function submitName() {
+      const v = ($c("ckNameInput").value || "").trim();
+      if (!v) { msg("Please type a name."); return; }
+      const l = active();
+      if (nameMode === "dup") {
+        const copy = { id: uid(), name: v, builtin: false, source: l.id, items: l.items.map(it => ({ id: uid(), text: it.text, done: false, custom: !!it.custom })) };
+        data.lists.splice(data.lists.indexOf(l) + 1, 0, copy); data.active = copy.id;
+        msg("Created “" + v + "” with its own checkboxes.");
+      } else { l.name = v; msg("Renamed to “" + v + "”."); }
+      closeName(); save(); render();
+    }
+
+    $c("ckTabs").addEventListener("click", (e) => { const b = e.target.closest(".ck-tab"); if (!b) return; data.active = b.dataset.id; closeName(); $c("ckAddRow").classList.remove("show"); save(); render(); });
+    $c("ckItems").addEventListener("change", (e) => {
+      const cb = e.target; if (!cb.matches('input[type="checkbox"]')) return;
+      const l = active(); const it = l.items.find(i => i.id === cb.dataset.id); if (!it) return;
+      it.done = cb.checked; save(); render();
+    });
+    $c("ckItems").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-del]"); if (!b) return;
+      const l = active(); l.items = l.items.filter(i => i.id !== b.dataset.del); save(); render();
+    });
+    $c("ckDupBtn").addEventListener("click", () => openName("dup"));
+    $c("ckRenameBtn").addEventListener("click", () => openName("rename"));
+    $c("ckNameOk").addEventListener("click", submitName);
+    $c("ckNameCancel").addEventListener("click", closeName);
+    $c("ckNameInput").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); submitName(); } if (e.key === "Escape") closeName(); });
+    $c("ckAddBtn").addEventListener("click", () => { closeName(); $c("ckAddRow").classList.add("show"); $c("ckAddInput").value = ""; $c("ckAddInput").focus(); });
+    function submitAdd() {
+      const v = ($c("ckAddInput").value || "").trim(); if (!v) { msg("Type an item to add."); return; }
+      active().items.push({ id: uid(), text: v, done: false, custom: true }); save(); render();
+      $c("ckAddInput").value = ""; $c("ckAddInput").focus(); msg("Added “" + v + "”.");
+    }
+    $c("ckAddOk").addEventListener("click", submitAdd);
+    $c("ckAddCancel").addEventListener("click", () => $c("ckAddRow").classList.remove("show"));
+    $c("ckAddInput").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); submitAdd(); } if (e.key === "Escape") $c("ckAddRow").classList.remove("show"); });
+    $c("ckUncheckBtn").addEventListener("click", () => { active().items.forEach(i => i.done = false); save(); render(); msg("All items unchecked."); });
+    $c("ckDeleteBtn").addEventListener("click", () => {
+      const l = active(); if (l.builtin) return;
+      if (!window.confirm("Delete the checklist “" + l.name + "”?")) return;
+      data.lists = data.lists.filter(x => x !== l); data.active = data.lists[0].id; save(); render(); msg("Deleted “" + l.name + "”.");
+    });
+    $c("ckCopyBtn").addEventListener("click", async () => { const ok = await copyText(listText(active())); msg(ok ? "Checklist copied — paste it into a text, email, or note." : "Copy failed — your browser blocked clipboard access."); });
+    $c("ckShareBtn").addEventListener("click", async () => {
+      const l = active(); const text = listText(l);
+      if (navigator.share) {
+        try { await navigator.share({ title: l.name, text }); msg("Shared."); return; }
+        catch (e) { if (e && e.name === "AbortError") return; }
+      }
+      const ok = await copyText(text);
+      msg(ok ? "Sharing isn't available here, so the checklist was copied — paste it into a text, email, or AirDrop note." : "Could not share or copy automatically. Use Copy Checklist.");
+    });
+    window.ArkChecklists = { text: () => listText(active()), data: () => data };
+    render();
   })();
 
 })();
