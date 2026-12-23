@@ -1078,7 +1078,7 @@
     .tb-wiki .nv-txt { display: none; }
     .main-col { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
     .bottom-nav {
-      display: grid; grid-template-columns: repeat(5, 1fr);
+      display: grid; grid-template-columns: repeat(6, 1fr);
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
       background: rgba(13,17,24,0.96); backdrop-filter: blur(12px);
       border-top: 1px solid var(--border-2);
@@ -1431,6 +1431,44 @@
   body.night-vision .ifd-lightbox { background: rgba(0,0,0,.97); }
   body.night-vision .ifd-svg { filter: grayscale(1) sepia(1) hue-rotate(-50deg) saturate(7) brightness(0.7) contrast(1.15); }
   @media print { .ifd-card { break-inside: avoid; } .ifd-open, .ifd-walk, .ifd-lightbox { display: none !important; } .ifd-fig { background: #fff; } }
+  /* Home: Family Plan quick action */
+  .home-fp-btn { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; cursor: pointer;
+    padding: 13px 16px; border-radius: 14px; border: 1px solid rgba(249,115,22,0.55);
+    background: linear-gradient(135deg, rgba(249,115,22,0.22), rgba(249,115,22,0.08)); color: var(--text); font: inherit; }
+  .home-fp-btn:hover { border-color: var(--accent); background: linear-gradient(135deg, rgba(249,115,22,0.32), rgba(249,115,22,0.12)); }
+  .home-fp-btn .hfp-ico { font-size: 24px; line-height: 1; }
+  .home-fp-btn .hfp-main { display: flex; flex-direction: column; gap: 2px; flex: 1; }
+  .home-fp-btn .hfp-title { font-weight: 800; font-size: 15px; }
+  .home-fp-btn .hfp-sub { font-size: 12px; color: var(--muted); }
+  .home-fp-btn .hfp-go { font-weight: 800; color: var(--accent-2, var(--accent)); font-size: 18px; }
+  body.night-vision .home-fp-btn { background: #140303; border-color: #7f1d1d; }
+
+  /* Map style switcher + slippy tile viewer */
+  .rmap-styles { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 8px 0 6px; }
+  .rmap-styles-lbl { font-size: 12.5px; color: var(--muted); font-weight: 700; margin-right: 2px; }
+  .rmap-style { font: inherit; font-size: 12.5px; font-weight: 700; padding: 6px 11px; border-radius: 999px; cursor: pointer;
+    border: 1px solid var(--border-2, var(--border)); background: var(--surface-2, var(--surface)); color: var(--text); }
+  .rmap-style.active { background: var(--accent); border-color: var(--accent); color: #0b0f16; }
+  .rmap-styles-note { font-size: 11.5px; color: var(--muted); margin-left: 4px; }
+  .rmap-tiles { position: absolute; inset: 0; overflow: hidden; background: #0a0f17; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+  .rmap-tiles.drop { cursor: crosshair; }
+  .rmap-tiles[hidden] { display: none; }
+  .rmap-tilelayer { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+  .rmap-tile { position: absolute; width: 256px; height: 256px; pointer-events: none; -webkit-user-drag: none; background: #111827; }
+  .rmap-tilepins { position: absolute; inset: 0; pointer-events: none; }
+  .rmap-tpin { position: absolute; width: 0; height: 0; pointer-events: auto; cursor: pointer; }
+  .rmap-tpin svg { position: absolute; left: -9px; top: -25px; width: 18px; height: 25px; overflow: visible; filter: drop-shadow(0 1px 1px rgba(0,0,0,.6)); }
+  .rmap-tpin.sel svg { filter: drop-shadow(0 0 3px #fff); }
+  .rmap-tpin .rmap-tpin-label { position: absolute; left: 11px; top: -22px; white-space: nowrap; font-size: 11.5px; font-weight: 800; color: #fff;
+    text-shadow: 0 0 3px #000, 0 0 3px #000, 1px 1px 0 #000, -1px -1px 0 #000; pointer-events: none; }
+  .rmap-offline-banner { position: absolute; left: 50%; top: 10px; transform: translateX(-50%); z-index: 5; display: flex; align-items: center; gap: 8px;
+    background: rgba(30, 20, 10, 0.88); color: #fde68a; border: 1px solid rgba(251, 191, 36, 0.6); border-radius: 999px; padding: 5px 8px 5px 12px; font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+  .rmap-offline-banner[hidden] { display: none; }
+  .rmap-offline-banner button { font: inherit; font-size: 12px; border-radius: 999px; border: 1px solid #fbbf24; background: #fbbf24; color: #1a1205; padding: 2px 9px; cursor: pointer; }
+  .rmap-attrib { position: absolute; right: 4px; bottom: 3px; z-index: 4; font-size: 10px; color: #111; background: rgba(255,255,255,0.75); padding: 1px 5px; border-radius: 4px; pointer-events: none; }
+  body.night-vision .rmap-tile { filter: grayscale(1) sepia(1) hue-rotate(-50deg) saturate(6) brightness(0.7); }
+  body.night-vision .rmap-tiles { background: #000; }
+
 </style>
 </head>
 <body>
@@ -1454,7 +1492,8 @@
       <button class="tab-btn" data-tab="library"><svg class="rail-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H11v17H5.5A1.5 1.5 0 0 0 4 21.5z"/><path d="M20 4.5A1.5 1.5 0 0 0 18.5 3H13v17h5.5a1.5 1.5 0 0 1 1.5 1.5z"/></svg><span>Library</span><span class="nav-count">26</span></button>
       <button class="tab-btn" data-tab="visuals"><svg class="rail-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-8 8"/></svg><span>Visuals</span><span class="nav-count">18</span></button>
       <button class="tab-btn" data-tab="wiki"><svg class="rail-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg><span>Wiki</span></button>
-      <button class="tab-btn" data-tab="tools"><svg class="rail-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0-5.3 5L3.5 17.2a1.8 1.8 0 0 0 2.5 2.5l5.7-5.7a4 4 0 0 0 5-5.3l-2.6 2.6-2.3-.6-.6-2.3z"/></svg><span>Tools</span></button>
+      <button class="tab-btn" data-tab="maps"><svg class="rail-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6z"/><path d="M9 4v14M15 6v14"/></svg><span>Maps</span></button>
+    <button class="tab-btn" data-tab="tools"><svg class="rail-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0-5.3 5L3.5 17.2a1.8 1.8 0 0 0 2.5 2.5l5.7-5.7a4 4 0 0 0 5-5.3l-2.6 2.6-2.3-.6-.6-2.3z"/></svg><span>Tools</span></button>
     </nav>
     <div class="rail-foot">
       <button class="nv-btn rail-nv" data-nv-toggle aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span>Night Vision</span></button>
@@ -1510,10 +1549,16 @@
         <div class="mode-row" id="homeModes"><span class="mode-lbl">Mode</span><button type="button" class="mode-pill active" data-mode="survival" data-modegroup="home">Survival Expert</button><button type="button" class="mode-pill" data-mode="medical" data-modegroup="home">Medical &amp; First Aid</button><button type="button" class="mode-pill" data-mode="hacks" data-modegroup="home">Field Hacks</button><button type="button" class="mode-pill" data-mode="general" data-modegroup="home">General</button></div>
       </div>
 
-      <div class="home-sec-h"><h2>Command Center</h2><span id="homeCounts">27 guides • 2,129 passages • 18 diagrams</span></div>
+      <button type="button" class="home-fp-btn" id="homeFamilyPlanBtn" data-tile="familyplan" aria-label="Family Plan — start creating your family emergency plan">
+        <span class="hfp-ico" aria-hidden="true">👨‍👩‍👧‍👦</span>
+        <span class="hfp-main"><span class="hfp-title">Family Plan</span><span class="hfp-sub">Start creating your family emergency plan: contacts, rally points &amp; go-bag checklists</span></span>
+        <span class="hfp-go" aria-hidden="true">›</span>
+      </button>
+
+      <div class="home-sec-h"><h2>Command Center</h2><span id="homeCounts">27 guides • 1,716 passages • 18 diagrams</span></div>
       <div class="tile-grid" id="tileGrid">
         <button class="tile" data-tile="chat"><span class="tile-ico "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4A2.5 2.5 0 0 1 4 13.5z"/><path d="M8 8h8M8 11.5h5"/></svg></span><span class="tile-name">AI Survival Assistant</span><span class="tile-sub">Offline Qwen 2.5 • Cited answers</span><span class="tile-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span></button>
-        <button class="tile" data-tile="library"><span class="tile-ico "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H11v17H5.5A1.5 1.5 0 0 0 4 21.5z"/><path d="M20 4.5A1.5 1.5 0 0 0 18.5 3H13v17h5.5a1.5 1.5 0 0 1 1.5 1.5z"/></svg></span><span class="tile-name">Survival Library</span><span class="tile-sub">27 guides • 2,129 passages</span><span class="tile-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span></button>
+        <button class="tile" data-tile="library"><span class="tile-ico "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H11v17H5.5A1.5 1.5 0 0 0 4 21.5z"/><path d="M20 4.5A1.5 1.5 0 0 0 18.5 3H13v17h5.5a1.5 1.5 0 0 1 1.5 1.5z"/></svg></span><span class="tile-name">Survival Library</span><span class="tile-sub">27 guides • 1,716 passages</span><span class="tile-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span></button>
         <button class="tile" data-tile="visuals"><span class="tile-ico blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-8 8"/></svg></span><span class="tile-name">Visual Diagrams</span><span class="tile-sub">18 step-by-step guides + CPR video</span><span class="tile-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span></button>
         <button class="tile" data-tile="wiki"><span class="tile-ico green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg></span><span class="tile-name">Offline Wikipedia</span><span class="tile-sub">Simple English + WikiMed</span><span class="tile-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span></button>
         <button class="tile" data-tile="hacks"><span class="tile-ico "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg></span><span class="tile-name">Survival Hacks &amp; Myths</span><span class="tile-sub">Improvised tricks + safety warnings</span><span class="tile-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span></button>
@@ -1641,50 +1686,6 @@
   <section class="view" id="view-tools">
     <div class="tools-wrap">
       <div class="tools-inner">
-        <div class="tool-card" id="mapPlannerCard">
-          <h2>🗺️ Regional Maps &amp; Pin Planner</h2>
-          <div class="tool-sub">100% offline US map: all 50 states + DC, major Interstate highways, and major cities. Drop labeled pins for bug-out spots, hideouts, water, rally points, caches and more. Your pins are saved on this device only.</div>
-          <div class="rmap-regions" id="rmapRegions" aria-label="Regional quick zoom"></div>
-          <div class="rmap-toolbar">
-            <div class="rmap-actions" style="margin-top:0">
-              <button type="button" class="rmap-tbtn rmap-drop" id="rmapDropBtn" aria-pressed="false">📍 + Drop Pin Mode</button>
-              <button type="button" class="rmap-tbtn" id="rmapAddCoordBtn">🎯 Add Pin by GPS Coordinates</button>
-            </div>
-            <div class="rmap-actions" style="margin-top:0">
-              <button type="button" class="rmap-tbtn" id="rmapZoomIn" aria-label="Zoom in">＋ Zoom In</button>
-              <button type="button" class="rmap-tbtn" id="rmapZoomOut" aria-label="Zoom out">－ Zoom Out</button>
-              <span class="rmap-zoomlvl" id="rmapZoomLvl">1.0×</span>
-              <button type="button" class="rmap-tbtn" id="rmapReset">⟲ Reset</button>
-            </div>
-          </div>
-          <div class="rmap-layers" aria-label="Map layers">
-            <span>Layers:</span>
-            <label><input type="checkbox" data-rmap-layer="states" checked> States &amp; Labels</label>
-            <label><input type="checkbox" data-rmap-layer="roads" checked> Major Interstates</label>
-            <label><input type="checkbox" data-rmap-layer="cities" checked> Major Cities</label>
-            <label><input type="checkbox" data-rmap-layer="pins" checked> Custom Pins</label>
-          </div>
-          <div class="rmap-stage">
-            <svg id="rmapSvg" viewBox="0 0 960 600" role="img" aria-label="Offline US regional map"></svg>
-            <div class="rmap-readout" id="rmapCoords"></div>
-            <div class="rmap-loading" id="rmapLoading">Loading offline US map…</div>
-          </div>
-          <div class="rmap-status" id="rmapStatus" role="status"></div>
-          <div class="rmap-hint">Drag to pan • scroll or pinch to zoom • double-tap to zoom in • turn on Drop Pin Mode, then tap the map to mark a spot • tap a pin to edit it.</div>
-          <div class="rmap-actions">
-            <button type="button" class="wiki-btn" id="rmapExportBtn">⬇️ Export Pins (JSON)</button>
-            <button type="button" class="wiki-btn" id="rmapImportBtn">⬆️ Import Pins (JSON)</button>
-            <input type="file" id="rmapImportFile" accept="application/json,.json" style="display:none">
-          </div>
-          <div class="rmap-hint">Back up or move your pins: export the JSON file and save it in your USB drive's <code>personal-vault/</code> folder. Each person can keep their own pins.</div>
-
-          <div class="rmap-list-head">
-            <h3>📌 My Pins <span id="rmapPinCount" style="color:var(--muted);font-weight:600;font-size:12.5px"></span></h3>
-            <label style="font-size:12.5px;color:var(--muted)">Filter <select id="rmapFilter"><option value="">All categories</option><option value="bugout">🏕️ Bug-Out / Hideout</option><option value="water">💧 Water Source</option><option value="rally">🚩 Rally Point</option><option value="cache">📦 Supply Cache</option><option value="shelter">🏠 Shelter</option><option value="hazard">⚠️ Hazard / Avoid</option><option value="medical">➕ Medical</option><option value="custom">📍 Custom</option></select></label>
-          </div>
-          <div class="rmap-legend"><span><i style="background:#f97316"></i>Bug-Out / Hideout</span><span><i style="background:#38bdf8"></i>Water Source</span><span><i style="background:#a78bfa"></i>Rally Point</span><span><i style="background:#facc15"></i>Supply Cache</span><span><i style="background:#4ade80"></i>Shelter</span><span><i style="background:#ef4444"></i>Hazard / Avoid</span><span><i style="background:#f472b6"></i>Medical</span><span><i style="background:#e2e8f0"></i>Custom</span></div>
-          <div id="rmapPinList"></div>
-        </div>
         <div class="tool-card">
           <h2>📡 Morse Code Translator, Audio Beeper &amp; Screen Flasher</h2>
           <div class="tool-sub">100% offline emergency signaling. Type a message or tap SOS to play an audio tone or flash your screen in the dark.</div>
@@ -1948,6 +1949,70 @@
     </div>
   </section>
 
+  <section class="view" id="view-maps">
+    <div class="tools-wrap">
+      <div class="tools-inner">
+        <div class="tool-card" id="mapPlannerCard">
+          <h2>🗺️ Regional Maps &amp; Pin Planner</h2>
+          <div class="tool-sub">100% offline US map: all 50 states + DC, major Interstate highways, and major cities. Drop labeled pins for bug-out spots, hideouts, water, rally points, caches and more. Your pins are saved on this device only.</div>
+          <div class="rmap-styles" id="rmapStyles" role="group" aria-label="Map style">
+            <span class="rmap-styles-lbl">Map Style:</span>
+            <button type="button" class="rmap-style active" data-style="vector" aria-pressed="true">🗺️ Offline Vector</button>
+            <button type="button" class="rmap-style" data-style="topo" aria-pressed="false">⛰️ Topo</button>
+            <button type="button" class="rmap-style" data-style="sat" aria-pressed="false">🛰️ Satellite</button>
+            <span class="rmap-styles-note" id="rmapStyleNote">100% offline</span>
+          </div>
+          <div class="rmap-regions" id="rmapRegions" aria-label="Regional quick zoom"></div>
+          <div class="rmap-toolbar">
+            <div class="rmap-actions" style="margin-top:0">
+              <button type="button" class="rmap-tbtn rmap-drop" id="rmapDropBtn" aria-pressed="false">📍 + Drop Pin Mode</button>
+              <button type="button" class="rmap-tbtn" id="rmapAddCoordBtn">🎯 Add Pin by GPS Coordinates</button>
+            </div>
+            <div class="rmap-actions" style="margin-top:0">
+              <button type="button" class="rmap-tbtn" id="rmapZoomIn" aria-label="Zoom in">＋ Zoom In</button>
+              <button type="button" class="rmap-tbtn" id="rmapZoomOut" aria-label="Zoom out">－ Zoom Out</button>
+              <span class="rmap-zoomlvl" id="rmapZoomLvl">1.0×</span>
+              <button type="button" class="rmap-tbtn" id="rmapReset">⟲ Reset</button>
+            </div>
+          </div>
+          <div class="rmap-layers" aria-label="Map layers">
+            <span>Layers:</span>
+            <label><input type="checkbox" data-rmap-layer="states" checked> States &amp; Labels</label>
+            <label><input type="checkbox" data-rmap-layer="roads" checked> Major Interstates</label>
+            <label><input type="checkbox" data-rmap-layer="cities" checked> Major Cities</label>
+            <label><input type="checkbox" data-rmap-layer="pins" checked> Custom Pins</label>
+          </div>
+          <div class="rmap-stage">
+            <svg id="rmapSvg" viewBox="0 0 960 600" role="img" aria-label="Offline US regional map"></svg>
+            <div class="rmap-readout" id="rmapCoords"></div>
+            <div class="rmap-loading" id="rmapLoading">Loading offline US map…</div>
+            <div class="rmap-tiles" id="rmapTiles" hidden aria-label="Topo / Satellite tile map">
+              <div class="rmap-tilelayer" id="rmapTileLayer"></div>
+              <div class="rmap-tilepins" id="rmapTilePins"></div>
+              <div class="rmap-offline-banner" id="rmapOfflineBanner" hidden role="status">Offline — switch to Offline Vector <button type="button" id="rmapOfflineGoVector">Offline Vector</button></div>
+              <div class="rmap-attrib" id="rmapAttrib"></div>
+            </div>
+          </div>
+          <div class="rmap-status" id="rmapStatus" role="status"></div>
+          <div class="rmap-hint">Drag to pan • scroll or pinch to zoom • double-tap to zoom in • turn on Drop Pin Mode, then tap the map to mark a spot • tap a pin to edit it.</div>
+          <div class="rmap-actions">
+            <button type="button" class="wiki-btn" id="rmapExportBtn">⬇️ Export Pins (JSON)</button>
+            <button type="button" class="wiki-btn" id="rmapImportBtn">⬆️ Import Pins (JSON)</button>
+            <input type="file" id="rmapImportFile" accept="application/json,.json" style="display:none">
+          </div>
+          <div class="rmap-hint">Back up or move your pins: export the JSON file and save it in your USB drive's <code>personal-vault/</code> folder. Each person can keep their own pins.</div>
+
+          <div class="rmap-list-head">
+            <h3>📌 My Pins <span id="rmapPinCount" style="color:var(--muted);font-weight:600;font-size:12.5px"></span></h3>
+            <label style="font-size:12.5px;color:var(--muted)">Filter <select id="rmapFilter"><option value="">All categories</option><option value="bugout">🏕️ Bug-Out / Hideout</option><option value="water">💧 Water Source</option><option value="rally">🚩 Rally Point</option><option value="cache">📦 Supply Cache</option><option value="shelter">🏠 Shelter</option><option value="hazard">⚠️ Hazard / Avoid</option><option value="medical">➕ Medical</option><option value="custom">📍 Custom</option></select></label>
+          </div>
+          <div class="rmap-legend"><span><i style="background:#f97316"></i>Bug-Out / Hideout</span><span><i style="background:#38bdf8"></i>Water Source</span><span><i style="background:#a78bfa"></i>Rally Point</span><span><i style="background:#facc15"></i>Supply Cache</span><span><i style="background:#4ade80"></i>Shelter</span><span><i style="background:#ef4444"></i>Hazard / Avoid</span><span><i style="background:#f472b6"></i>Medical</span><span><i style="background:#e2e8f0"></i>Custom</span></div>
+          <div id="rmapPinList"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   </div><!-- /main-col -->
 
   <div class="rmap-modal-bg" id="rmapModal" role="dialog" aria-modal="true" aria-labelledby="rmapModalTitle">
@@ -1972,11 +2037,13 @@
       </div>
     </div>
   </div>
+
   <nav class="bottom-nav" aria-label="Main">
     <button class="tab-btn active" data-tab="home"><svg class="rail-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-6h4v6"/></svg><span>Home</span></button>
     <button class="tab-btn" data-tab="chat"><svg class="rail-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4A2.5 2.5 0 0 1 4 13.5z"/><path d="M8 8h8M8 11.5h5"/></svg><span>Chat</span></button>
     <button class="tab-btn" data-tab="library"><svg class="rail-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H11v17H5.5A1.5 1.5 0 0 0 4 21.5z"/><path d="M20 4.5A1.5 1.5 0 0 0 18.5 3H13v17h5.5a1.5 1.5 0 0 1 1.5 1.5z"/></svg><span>Library</span></button>
     <button class="tab-btn" data-tab="visuals"><svg class="rail-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-8 8"/></svg><span>Visuals</span></button>
+    <button class="tab-btn" data-tab="maps"><svg class="rail-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6z"/><path d="M9 4v14M15 6v14"/></svg><span>Maps</span></button>
     <button class="tab-btn" data-tab="tools"><svg class="rail-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0-5.3 5L3.5 17.2a1.8 1.8 0 0 0 2.5 2.5l5.7-5.7a4 4 0 0 0 5-5.3l-2.6 2.6-2.3-.6-.6-2.3z"/></svg><span>Tools</span></button>
   </nav>
 
@@ -2497,7 +2564,7 @@
       if (pdfGuides.length) {
         const shelfHtml = '<div class="reader-meta">Offline ArkStick Library (' + KB.guideCount + ' guides, ' + KB.chunkCount + ' searchable passages)</div>' +
           '<h2 class="reader-title">Select a guide or open an official PDF</h2>' +
-          '<div class="reader-body">All 27 offline manuals — U.S. Army manuals (FM 21-76, FM 4-25.11, TC 3-25.26), FEMA &amp; Red Cross guides, USDA Home Canning guides, Self-Defense Fundamentals, Securing Dwellings &amp; Perimeter Alerts, Emergency Sanitation, Survival Hacks &amp; Dangerous Myths, Emergency Radio &amp; Comms Cheat Sheet, Home Shut-Off &amp; Vehicle Breakdown Basics, the Severe Weather &amp; Natural Disasters Field Guide, and the Printable Family Plan &amp; Wallet Cards — are searchable instantaneously offline.</div>' +
+          '<div class="reader-body">All 27 offline manuals — U.S. Army manuals (FM 21-76, FM 4-25.11), FEMA &amp; Red Cross guides, USDA Home Canning guides, Self-Defense Fundamentals, Securing Dwellings &amp; Perimeter Alerts, Emergency Sanitation, Survival Hacks &amp; Dangerous Myths, Emergency Radio &amp; Comms Cheat Sheet, Home Shut-Off &amp; Vehicle Breakdown Basics, the Severe Weather &amp; Natural Disasters Field Guide, and the Printable Family Plan &amp; Wallet Cards — are searchable instantaneously offline.</div>' +
           '<div class="pdf-shelf">' + pdfGuides.map(g =>
             '<a class="pdf-card" href="' + escHtml(g.pdfFile) + '" target="_blank" rel="noopener"><div class="pdf-card-title">📄 ' + escHtml(g.title) + '</div><div class="pdf-card-meta">' + escHtml(g.category) + (g.pageCount ? ' • ' + g.pageCount + ' pages' : '') + '</div></a>'
           ).join("") + '</div>';
@@ -4117,10 +4184,11 @@ function logs(x, y) {
   const VIEW_TITLES = {
     home: ["Home Command Center", "Flagship offline survival instrument • arkstick.com"],
     chat: ["AI Survival Assistant", "Offline Qwen 2.5 • answers cite the bundled library"],
-    library: ["Survival Library", "27 guides • 2,129 searchable passages • official PDFs"],
+    library: ["Survival Library", "27 guides • 1,716 searchable passages • official PDFs"],
     visuals: ["Visual Diagrams & Videos", "18 step-by-step diagrams • English CPR video"],
     wiki: ["Offline Wikipedia", "Simple English Wikipedia + Wikipedia Medicine (Kiwix)"],
-    tools: ["Field Tools", "Morse translator, flasher • printable family plan & wallet cards"]
+    tools: ["Field Tools", "Morse translator, flasher • printable family plan & wallet cards"],
+    maps: ["Maps & Pin Planner", "Offline Vector US map • Topo & Satellite views (need internet) • pins"]
   };
   const _switchTabFlagship = switchTab;
   switchTab = function(name) {
@@ -4226,8 +4294,9 @@ function logs(x, y) {
     wiki: () => switchTab("wiki"),
     hacks: () => openLibGuide("survival-hacks-myths"),
     print: () => openTools("print"),
+    familyplan: () => openTools("print"),
     morse: () => openTools("morse"),
-    maps: () => { if (window.arkstickOpenMaps) window.arkstickOpenMaps(); },
+    maps: () => { switchTab("maps"); if (window.arkstickOpenMaps) window.arkstickOpenMaps(); },
     shutoff: () => openLibGuide("home-shutoff-vehicle-basics")
   };
   document.querySelectorAll("[data-tile]").forEach(b => b.addEventListener("click", () => { const f = TILES[b.dataset.tile]; if (f) f(); }));
@@ -4444,6 +4513,7 @@ function logs(x, y) {
     /* --- rendering --- */
     function el(name, attrs, parent) { const e = document.createElementNS(SVGNS, name); for (const a in attrs) e.setAttribute(a, attrs[a]); if (parent) parent.appendChild(e); return e; }
     function render() {
+      if (typeof T !== "undefined" && T.isTile()) { T.redraw(); return; }
       if (!DATA) return;
       while (svg.firstChild) svg.removeChild(svg.firstChild);
       const z = zoomLevel();
@@ -4513,6 +4583,7 @@ function logs(x, y) {
     function visiblePins() { return pins.filter(p => !filterCat || p.category === filterCat); }
 
     function showRegion(key) {
+      if (typeof T !== "undefined") T.setRegionKey(key);
       const b = regionBoxes[key] || regionBoxes.us;
       if (!b) return;
       measure();
@@ -4529,6 +4600,7 @@ function logs(x, y) {
       render();
     }
     function focusPin(p) {
+      if (T.isTile()) { selectedId = p.id; T.focusPin(p); renderList(); return; }
       selectedId = p.id;
       const q = project(p.lon, p.lat);
       const k = Math.max(view.k, base.k * 6);
@@ -4682,15 +4754,20 @@ function logs(x, y) {
 
     /* --- toolbar --- */
     $id("rmapRegions").innerHTML = REGIONS.map(([k, name]) => '<button type="button" class="rmap-region" data-region="' + k + '">' + name + '</button>').join("");
-    $id("rmapRegions").addEventListener("click", (e) => { const b = e.target.closest(".rmap-region"); if (b && DATA) showRegion(b.dataset.region); });
-    $id("rmapZoomIn").addEventListener("click", () => zoomBy(1.5));
-    $id("rmapZoomOut").addEventListener("click", () => zoomBy(1 / 1.5));
-    $id("rmapReset").addEventListener("click", () => showRegion("us"));
+    $id("rmapRegions").addEventListener("click", (e) => {
+      const b = e.target.closest(".rmap-region"); if (!b) return;
+      if (T.isTile()) { T.region(b.dataset.region); document.querySelectorAll(".rmap-region").forEach(btn => btn.classList.toggle("active", btn === b)); if (b.dataset.region === "akh") status("Alaska & Hawaii: showing Alaska — pan south-west to reach Hawaii."); }
+      else if (DATA) showRegion(b.dataset.region);
+    });
+    $id("rmapZoomIn").addEventListener("click", () => { if (T.isTile()) T.zoom(1.5); else zoomBy(1.5); });
+    $id("rmapZoomOut").addEventListener("click", () => { if (T.isTile()) T.zoom(1 / 1.5); else zoomBy(1 / 1.5); });
+    $id("rmapReset").addEventListener("click", () => { if (T.isTile()) { T.region("us"); document.querySelectorAll(".rmap-region").forEach(btn => btn.classList.toggle("active", btn.dataset.region === "us")); } else showRegion("us"); });
     $id("rmapDropBtn").addEventListener("click", () => {
       dropMode = !dropMode;
       $id("rmapDropBtn").classList.toggle("active", dropMode);
       $id("rmapDropBtn").setAttribute("aria-pressed", dropMode ? "true" : "false");
       svg.classList.toggle("drop", dropMode);
+      T.dropChanged();
       status(dropMode ? "Drop Pin Mode ON — tap anywhere on the map to place a pin." : "Drop Pin Mode off.");
     });
     $id("rmapAddCoordBtn").addEventListener("click", () => openModal(null, null));
@@ -4733,6 +4810,223 @@ function logs(x, y) {
       rd.readAsText(f);
     });
 
+    /* --- Tile styles: Offline Vector / Topo / Satellite (shared pins, regions, drop mode) --- */
+    const T = (function () {
+      const box = $id("rmapTiles"), layer = $id("rmapTileLayer"), pinLayer = $id("rmapTilePins");
+      const banner = $id("rmapOfflineBanner"), attrib = $id("rmapAttrib");
+      const STYLES = {
+        vector: { name: "Offline Vector" },
+        topo: { name: "Topo", maxZ: 17, urls: ["https://tile.opentopomap.org/{z}/{x}/{y}.png", "https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer/tile/{z}/{y}/{x}"],
+                attrib: "© OpenTopoMap (CC-BY-SA) • © OpenStreetMap contributors • USGS" },
+        sat: { name: "Satellite", maxZ: 19, urls: ["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"],
+               attrib: "Imagery © Esri, Maxar, Earthstar Geographics" }
+      };
+      const RBOUNDS = { // [west, south, east, north]
+        us: [-125.0, 24.3, -66.8, 49.5],
+        ne: [-80.6, 38.8, -66.8, 47.5],
+        se: [-85.7, 24.4, -75.0, 39.8],
+        mw: [-104.1, 35.9, -80.5, 49.4],
+        south: [-106.7, 25.8, -81.6, 37.0],
+        mtn: [-117.3, 36.9, -102.0, 49.1],
+        sw: [-120.1, 31.3, -103.0, 42.1],
+        pnw: [-124.8, 32.5, -116.9, 49.1],
+        ak: [-170.0, 52.0, -129.9, 71.5],
+        hi: [-160.3, 18.8, -154.7, 22.3]
+      };
+      let style = "vector", TW = 600, TH = 400;
+      let c = { lon: -98.5, lat: 39.5 }, z = 4; // center + zoom (may be fractional)
+      let region = "us";
+      const cache = new Map(); // key -> img element
+      let fails = 0, oks = 0, failTimer = null;
+      const clampLat = (la) => Math.max(-85.05, Math.min(85.05, la));
+      const wx = (lon, zz) => (lon + 180) / 360 * 256 * Math.pow(2, zz);
+      const wy = (lat, zz) => { const s = Math.sin(clampLat(lat) * D2R); return (0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)) * 256 * Math.pow(2, zz); };
+      const lonOf = (x, zz) => x / (256 * Math.pow(2, zz)) * 360 - 180;
+      const latOf = (y, zz) => { const n = Math.PI - 2 * Math.PI * y / (256 * Math.pow(2, zz)); return 180 / Math.PI * Math.atan(0.5 * (Math.exp(n) - Math.exp(-n))); };
+      function size() { const r = box.getBoundingClientRect(); TW = Math.max(280, Math.round(r.width || svg.getBoundingClientRect().width || 600)); TH = Math.round(Math.max(300, Math.min(680, TW * (TW < 600 ? 0.95 : 0.62)))); box.style.height = TH + "px"; }
+      function fitBounds(b) {
+        const x0 = wx(b[0], 0), x1 = wx(b[2], 0), y0 = wy(b[3], 0), y1 = wy(b[1], 0);
+        const zz = Math.log2(Math.min((TW - 30) / Math.max(1e-6, x1 - x0), (TH - 30) / Math.max(1e-6, y1 - y0)));
+        z = Math.max(2, Math.min(STYLES[style].maxZ || 19, zz));
+        c = { lon: (b[0] + b[2]) / 2, lat: latOf((y0 + y1) / 2, 0) };
+      }
+      function origin() { return [wx(c.lon, z) - TW / 2, wy(c.lat, z) - TH / 2]; }
+      function toScreen(lon, lat) { const o = origin(); return [wx(lon, z) - o[0], wy(lat, z) - o[1]]; }
+      function toLL(px, py) { const o = origin(); let lon = lonOf(px + o[0], z); while (lon > 180) lon -= 360; while (lon < -180) lon += 360; return { lat: latOf(py + o[1], z), lon }; }
+      function tileURL(tpl, zz, x, y) { return tpl.replace("{z}", zz).replace("{x}", x).replace("{y}", y); }
+      function markFail() { fails++; clearTimeout(failTimer); failTimer = setTimeout(() => { if (style !== "vector" && oks === 0 && fails > 0) banner.hidden = false; }, 2500); }
+      function draw() {
+        if (style === "vector") return;
+        const S = STYLES[style];
+        const zi = Math.max(0, Math.min(S.maxZ, Math.round(z)));
+        const scale = Math.pow(2, z - zi);
+        const n = Math.pow(2, zi);
+        const o = origin();
+        const ox = o[0] / scale, oy = o[1] / scale; // origin in integer-zoom pixels
+        const x0 = Math.floor(ox / 256), x1 = Math.floor((ox + TW / scale) / 256);
+        const y0 = Math.floor(oy / 256), y1 = Math.floor((oy + TH / scale) / 256);
+        const keep = new Set();
+        for (let ty = y0; ty <= y1; ty++) {
+          if (ty < 0 || ty >= n) continue;
+          for (let tx = x0; tx <= x1; tx++) {
+            const wxT = ((tx % n) + n) % n;
+            for (let ui = 0; ui < S.urls.length; ui++) {
+              const key = style + "/" + ui + "/" + zi + "/" + wxT + "/" + ty;
+              keep.add(key);
+              let img = cache.get(key);
+              if (!img) {
+                img = new Image(); img.className = "rmap-tile"; img.alt = ""; img.decoding = "async"; img.draggable = false;
+                img.dataset.state = "loading";
+                img.onload = () => { img.dataset.state = "ok"; oks++; if (oks > 0) banner.hidden = true; };
+                img.onerror = () => {
+                  img.dataset.state = "err"; img.style.display = "none";
+                  if (ui + 1 < S.urls.length) { img.dataset.fallback = "1"; draw(); }
+                  else markFail();
+                };
+                img.src = tileURL(S.urls[ui], zi, wxT, ty);
+                cache.set(key, img);
+              }
+              if (img.dataset.fallback === "1" && ui + 1 < S.urls.length) continue;
+              if (!img.parentNode) layer.appendChild(img);
+              img.style.display = img.dataset.state === "err" ? "none" : "";
+              img.style.left = ((tx * 256 - ox) * scale).toFixed(1) + "px";
+              img.style.top = ((ty * 256 - oy) * scale).toFixed(1) + "px";
+              img.style.width = (256 * scale + 0.5).toFixed(2) + "px";
+              img.style.height = (256 * scale + 0.5).toFixed(2) + "px";
+              if (img.dataset.state !== "err") break;
+            }
+          }
+        }
+        [...layer.children].forEach(img => { const k = [...cache.entries()].find(e => e[1] === img); if (!k || !keep.has(k[0])) img.remove(); });
+        if (cache.size > 600) { for (const [k, img] of cache) { if (!keep.has(k)) { cache.delete(k); if (cache.size <= 400) break; } } }
+        drawPins();
+        const ro = $id("rmapZoomLvl"); if (ro) ro.textContent = "z" + z.toFixed(1);
+      }
+      function drawPins() {
+        if (!layers.pins) { pinLayer.innerHTML = ""; return; }
+        pinLayer.innerHTML = visiblePins().map(p => {
+          const q = toScreen(p.lon, p.lat);
+          if (q[0] < -40 || q[1] < -40 || q[0] > TW + 40 || q[1] > TH + 40) return "";
+          const cat = CATS[p.category] || CATS.custom;
+          return '<div class="rmap-tpin' + (p.id === selectedId ? " sel" : "") + '" data-id="' + esc(p.id) + '" style="left:' + q[0].toFixed(1) + 'px;top:' + q[1].toFixed(1) + 'px" role="button" tabindex="0" title="' + esc(p.label + " — " + cat.name) + '">' +
+            '<svg viewBox="-9 -25 18 25"><path d="M0,0 C-2,-4 -9,-9 -9,-16 A9,9 0 1,1 9,-16 C9,-9 2,-4 0,0 Z" fill="' + cat.color + '" stroke="#0a0f17" stroke-width="1.4"/><circle cx="0" cy="-16" r="4.2" fill="#0a0f17"/></svg>' +
+            '<span class="rmap-tpin-label">' + esc(p.label) + '</span></div>';
+        }).join("");
+      }
+      function setStyle(s) {
+        if (!STYLES[s]) return;
+        const prev = style; style = s;
+        document.querySelectorAll(".rmap-style").forEach(b => { const on = b.dataset.style === s; b.classList.toggle("active", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
+        const note = $id("rmapStyleNote");
+        if (s === "vector") {
+          box.hidden = true; banner.hidden = true;
+          if (note) note.textContent = "100% offline";
+          measure(); render();
+          status("Offline Vector map (100% offline).");
+        } else {
+          svg.style.visibility = "hidden";
+          box.hidden = false; size();
+          attrib.textContent = STYLES[s].attrib;
+          if (note) note.textContent = "Needs internet for map tiles";
+          fails = 0; oks = 0; banner.hidden = navigator.onLine === false ? false : true;
+          if (prev === "vector") showRegionTile(region);
+          else { z = Math.min(z, STYLES[s].maxZ); draw(); }
+          if (navigator.onLine === false) banner.hidden = false;
+          status(STYLES[s].name + " view — drag to pan, pinch or scroll to zoom. Pins and regions are shared with Offline Vector.");
+        }
+        if (s === "vector") svg.style.visibility = "";
+        box.classList.toggle("drop", dropMode);
+      }
+      function showRegionTile(key) {
+        region = key;
+        size();
+        if (key === "akh") {
+          // fit Alaska and Hawaii together is impractical; show Alaska (pan south-west for Hawaii)
+          fitBounds(RBOUNDS.ak);
+        } else fitBounds(RBOUNDS[key] || RBOUNDS.us);
+        draw();
+      }
+      function zoomByT(dz, px, py) {
+        px = px == null ? TW / 2 : px; py = py == null ? TH / 2 : py;
+        const nz = Math.max(2, Math.min(STYLES[style].maxZ || 19, z + dz));
+        if (nz === z) return;
+        const before = toLL(px, py);
+        const o = origin();
+        // keep the point under (px,py) fixed
+        const f = Math.pow(2, nz - z);
+        const wxp = (px + o[0]) * f, wyp = (py + o[1]) * f;
+        z = nz;
+        const cx = wxp - px + TW / 2, cy = wyp - py + TH / 2;
+        c = { lon: lonOf(cx, z), lat: latOf(cy, z) };
+        draw();
+      }
+      function focusPinT(p) { z = Math.max(z, 9); c = { lon: p.lon, lat: p.lat }; draw(); }
+
+      /* pointer interaction */
+      const ptrs = new Map(); let dg = null, pn = null, mv = false, tgt = null;
+      const lp = (e) => { const r = box.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+      function panBy(dx, dy) { const o = origin(); c = { lon: lonOf(o[0] - dx + TW / 2, z), lat: latOf(o[1] - dy + TH / 2, z) }; draw(); }
+      box.addEventListener("pointerdown", (e) => {
+        box.setPointerCapture && box.setPointerCapture(e.pointerId);
+        ptrs.set(e.pointerId, lp(e));
+        if (ptrs.size === 1) { const p = lp(e); dg = { x: p[0], y: p[1], lx: p[0], ly: p[1] }; mv = false; tgt = e.target; }
+        else if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pn = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), z }; dg = null; mv = true; }
+      });
+      box.addEventListener("pointermove", (e) => {
+        if (!ptrs.has(e.pointerId)) {
+          if (e.pointerType === "mouse") { const p = lp(e); const u = toLL(p[0], p[1]); const cr = $id("rmapCoords"); if (cr) cr.textContent = fmtLL(u.lat, u.lon); }
+          return;
+        }
+        ptrs.set(e.pointerId, lp(e));
+        if (ptrs.size === 2 && pn) {
+          const [a, b] = [...ptrs.values()];
+          const d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+          const cx = (a[0] + b[0]) / 2, cy = (a[1] + b[1]) / 2;
+          const dz = Math.log2(d / Math.max(1, pn.d));
+          pn.d = d;
+          zoomByT(dz, cx, cy);
+          return;
+        }
+        if (dg) {
+          const p = lp(e);
+          if (Math.hypot(p[0] - dg.x, p[1] - dg.y) > 5) mv = true;
+          if (mv) { panBy(p[0] - dg.lx, p[1] - dg.ly); dg.lx = p[0]; dg.ly = p[1]; }
+        }
+      });
+      function endP(e) {
+        if (!ptrs.has(e.pointerId)) return;
+        const p = lp(e); ptrs.delete(e.pointerId);
+        if (ptrs.size < 2) pn = null;
+        if (dg && !mv && e.type === "pointerup") {
+          const pinEl = tgt && tgt.closest ? tgt.closest(".rmap-tpin") : null;
+          if (pinEl) { const pin = pins.find(q => q.id === pinEl.dataset.id); if (pin) { selectedId = pin.id; draw(); renderList(); setTimeout(() => openModal(pin), 0); } }
+          else if (dropMode) { const u = toLL(p[0], p[1]); setTimeout(() => openModal(null, { lat: +u.lat.toFixed(5), lon: +u.lon.toFixed(5), state: "" }), 0); }
+        }
+        if (ptrs.size === 0) dg = null;
+        else if (ptrs.size === 1) { const q = [...ptrs.values()][0]; dg = { x: q[0], y: q[1], lx: q[0], ly: q[1] }; mv = true; }
+      }
+      box.addEventListener("pointerup", endP);
+      box.addEventListener("pointercancel", endP);
+      box.addEventListener("wheel", (e) => { e.preventDefault(); const p = lp(e); zoomByT(e.deltaY < 0 ? 0.5 : -0.5, p[0], p[1]); }, { passive: false });
+      box.addEventListener("dblclick", (e) => { const p = lp(e); zoomByT(1, p[0], p[1]); });
+      window.addEventListener("offline", () => { if (style !== "vector") banner.hidden = false; });
+      window.addEventListener("online", () => { if (style !== "vector") { banner.hidden = true; fails = 0; oks = 0; cache.forEach(img => { if (img.dataset.state === "err") { img.dataset.state = "loading"; img.dataset.fallback = ""; img.src = img.src; } }); draw(); } });
+      $id("rmapOfflineGoVector").addEventListener("click", () => setStyle("vector"));
+      document.querySelectorAll(".rmap-style").forEach(b => b.addEventListener("click", () => setStyle(b.dataset.style)));
+      return {
+        get style() { return style; },
+        isTile: () => style !== "vector",
+        redraw: () => { if (style !== "vector") draw(); },
+        region: (key) => { region = key; if (style !== "vector") showRegionTile(key); },
+        setRegionKey: (key) => { region = key; },
+        zoom: (f) => { if (style !== "vector") zoomByT(Math.log2(f)); },
+        focusPin: (p) => { if (style !== "vector") focusPinT(p); },
+        dropChanged: () => box.classList.toggle("drop", dropMode),
+        resize: () => { if (style !== "vector") { size(); draw(); } },
+        setStyle
+      };
+    })();
+
     /* --- load data --- */
     let started = false;
     function start() {
@@ -4750,14 +5044,14 @@ function logs(x, y) {
       });
     }
     let rsz = null;
-    window.addEventListener("resize", () => { if (!DATA) return; clearTimeout(rsz); rsz = setTimeout(() => { const oldBase = base.k; measure(); base = fitBox(regionBoxes.us); const r = base.k / oldBase; view.k *= r; view.tx *= r; view.ty *= r; render(); }, 120); });
+    window.addEventListener("resize", () => { T.resize(); if (!DATA) return; clearTimeout(rsz); rsz = setTimeout(() => { const oldBase = base.k; measure(); base = fitBox(regionBoxes.us); const r = base.k / oldBase; view.k *= r; view.tx *= r; view.ty *= r; render(); }, 120); });
     window.arkstickOpenMaps = function () {
-      switchTab("tools");
+      switchTab("maps");
       start();
-      setTimeout(() => { card.scrollIntoView({ behavior: "smooth", block: "start" }); if (DATA) { measure(); render(); } }, 80);
+      setTimeout(() => { if (DATA) { const oldBase = base.k; measure(); if (oldBase) { base = fitBox(regionBoxes.us); const r = base.k / oldBase; view.k *= r; view.tx *= r; view.ty *= r; } render(); } T.resize(); }, 80);
     };
-    // Preload when Tools tab is opened
-    document.querySelectorAll('[data-tab="tools"]').forEach(b => b.addEventListener("click", start));
+    // Preload when the Maps tab is opened
+    document.querySelectorAll('[data-tab="maps"]').forEach(b => b.addEventListener("click", () => { start(); setTimeout(() => { if (DATA) { measure(); render(); } T.resize(); }, 60); }));
   })();
 
   /* ===================== Family Plan: Share / Copy / Export / Import ===================== */
