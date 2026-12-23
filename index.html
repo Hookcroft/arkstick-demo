@@ -1449,6 +1449,12 @@
   .rmap-style { font: inherit; font-size: 12.5px; font-weight: 700; padding: 6px 11px; border-radius: 999px; cursor: pointer;
     border: 1px solid var(--border-2, var(--border)); background: var(--surface-2, var(--surface)); color: var(--text); }
   .rmap-style.active { background: var(--accent); border-color: var(--accent); color: #0b0f16; }
+  .rmap-overlay-toggle { font: inherit; font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px; cursor: pointer;
+    border: 1px dashed var(--border-2, var(--border)); background: transparent; color: var(--text); }
+  .rmap-overlay-toggle[aria-pressed="true"] { border-style: solid; border-color: #38bdf8; color: #7dd3fc; background: rgba(56,189,248,0.12); }
+  .rmap-overlay-toggle[hidden] { display: none; }
+  .rmap-overlaylayer { pointer-events: none; }
+  .rmap-tile.rmap-ov { background: transparent; }
   .rmap-styles-note { font-size: 11.5px; color: var(--muted); margin-left: 4px; }
   .rmap-tiles { position: absolute; inset: 0; overflow: hidden; background: #0a0f17; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
   .rmap-tiles.drop { cursor: crosshair; }
@@ -1958,8 +1964,10 @@
           <div class="rmap-styles" id="rmapStyles" role="group" aria-label="Map style">
             <span class="rmap-styles-lbl">Map Style:</span>
             <button type="button" class="rmap-style active" data-style="vector" aria-pressed="true">🗺️ Offline Vector</button>
+            <button type="button" class="rmap-style" data-style="roads" aria-pressed="false">🛣️ All Roads</button>
             <button type="button" class="rmap-style" data-style="topo" aria-pressed="false">⛰️ Topo</button>
             <button type="button" class="rmap-style" data-style="sat" aria-pressed="false">🛰️ Satellite</button>
+            <button type="button" class="rmap-overlay-toggle" id="rmapOverlayToggle" aria-pressed="true" hidden>🏷️ Roads &amp; Labels: On</button>
             <span class="rmap-styles-note" id="rmapStyleNote">100% offline</span>
           </div>
           <div class="rmap-regions" id="rmapRegions" aria-label="Regional quick zoom"></div>
@@ -1988,6 +1996,7 @@
             <div class="rmap-loading" id="rmapLoading">Loading offline US map…</div>
             <div class="rmap-tiles" id="rmapTiles" hidden aria-label="Topo / Satellite tile map">
               <div class="rmap-tilelayer" id="rmapTileLayer"></div>
+              <div class="rmap-tilelayer rmap-overlaylayer" id="rmapOverlayLayer"></div>
               <div class="rmap-tilepins" id="rmapTilePins"></div>
               <div class="rmap-offline-banner" id="rmapOfflineBanner" hidden role="status">Offline — switch to Offline Vector <button type="button" id="rmapOfflineGoVector">Offline Vector</button></div>
               <div class="rmap-attrib" id="rmapAttrib"></div>
@@ -4188,7 +4197,7 @@ function logs(x, y) {
     visuals: ["Visual Diagrams & Videos", "18 step-by-step diagrams • English CPR video"],
     wiki: ["Offline Wikipedia", "Simple English Wikipedia + Wikipedia Medicine (Kiwix)"],
     tools: ["Field Tools", "Morse translator, flasher • printable family plan & wallet cards"],
-    maps: ["Maps & Pin Planner", "Offline Vector US map • Topo & Satellite views (need internet) • pins"]
+    maps: ["Maps & Pin Planner", "Offline Vector US map • All Roads, Topo & Satellite views (need internet) • pins"]
   };
   const _switchTabFlagship = switchTab;
   switchTab = function(name) {
@@ -4816,9 +4825,11 @@ function logs(x, y) {
       const banner = $id("rmapOfflineBanner"), attrib = $id("rmapAttrib");
       const STYLES = {
         vector: { name: "Offline Vector" },
-        topo: { name: "Topo", maxZ: 17, urls: ["https://tile.opentopomap.org/{z}/{x}/{y}.png", "https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer/tile/{z}/{y}/{x}"],
+        roads: { name: "All Roads", maxZ: 19, tileMax: 19, urls: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"],
+                 attrib: "© OpenStreetMap contributors" },
+        topo: { name: "Topo", maxZ: 18, tileMax: 17, urls: ["https://tile.opentopomap.org/{z}/{x}/{y}.png", "https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer/tile/{z}/{y}/{x}"],
                 attrib: "© OpenTopoMap (CC-BY-SA) • © OpenStreetMap contributors • USGS" },
-        sat: { name: "Satellite", maxZ: 19, urls: ["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"],
+        sat: { name: "Satellite", maxZ: 18, tileMax: 19, urls: ["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"],
                attrib: "Imagery © Esri, Maxar, Earthstar Geographics" }
       };
       const RBOUNDS = { // [west, south, east, north]
@@ -4837,6 +4848,58 @@ function logs(x, y) {
       let c = { lon: -98.5, lat: 39.5 }, z = 4; // center + zoom (may be fractional)
       let region = "us";
       const cache = new Map(); // key -> img element
+      const OVERLAYS = ["https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}",
+                        "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}"];
+      const ovLayer = $id("rmapOverlayLayer");
+      const ovCache = new Map();
+      let overlayOn = true;
+      function overlayActive() { return style === "sat" && overlayOn; }
+      function drawOverlay(ziBase, scaleBase) {
+        if (!overlayActive()) { ovLayer.innerHTML = ""; return; }
+        const zi = Math.max(0, Math.min(19, Math.round(z)));
+        const scale = Math.pow(2, z - zi);
+        const n = Math.pow(2, zi);
+        const o = origin();
+        const ox = o[0] / scale, oy = o[1] / scale;
+        const x0 = Math.floor(ox / 256), x1 = Math.floor((ox + TW / scale) / 256);
+        const y0 = Math.floor(oy / 256), y1 = Math.floor((oy + TH / scale) / 256);
+        const keep = new Set();
+        for (let li = 0; li < OVERLAYS.length; li++) {
+          for (let ty = y0; ty <= y1; ty++) {
+            if (ty < 0 || ty >= n) continue;
+            for (let tx = x0; tx <= x1; tx++) {
+              const wxT = ((tx % n) + n) % n;
+              const key = "ov/" + li + "/" + zi + "/" + wxT + "/" + ty;
+              keep.add(key);
+              let img = ovCache.get(key);
+              if (!img) {
+                img = new Image(); img.className = "rmap-tile rmap-ov"; img.alt = ""; img.decoding = "async"; img.draggable = false;
+                img.dataset.state = "loading";
+                img.onload = () => { img.dataset.state = "ok"; };
+                img.onerror = () => { img.dataset.state = "err"; img.style.display = "none"; };
+                img.src = OVERLAYS[li].replace("{z}", zi).replace("{y}", ty).replace("{x}", wxT);
+                ovCache.set(key, img);
+              }
+              if (!img.parentNode) ovLayer.appendChild(img);
+              img.style.display = img.dataset.state === "err" ? "none" : "";
+              img.style.zIndex = String(li + 1);
+              img.style.left = ((tx * 256 - ox) * scale).toFixed(1) + "px";
+              img.style.top = ((ty * 256 - oy) * scale).toFixed(1) + "px";
+              img.style.width = (256 * scale + 0.5).toFixed(2) + "px";
+              img.style.height = (256 * scale + 0.5).toFixed(2) + "px";
+            }
+          }
+        }
+        [...ovLayer.children].forEach(img => { const k = [...ovCache.entries()].find(e => e[1] === img); if (!k || !keep.has(k[0])) img.remove(); });
+        if (ovCache.size > 600) { for (const [k, img] of ovCache) { if (!keep.has(k)) { ovCache.delete(k); if (ovCache.size <= 400) break; } } }
+      }
+      function updateOverlayToggle() {
+        const b = $id("rmapOverlayToggle"); if (!b) return;
+        b.hidden = style !== "sat";
+        b.setAttribute("aria-pressed", overlayOn ? "true" : "false");
+        b.textContent = overlayOn ? "🏷️ Roads & Labels: On" : "🏷️ Roads & Labels: Off";
+        b.classList.toggle("active", overlayOn);
+      }
       let fails = 0, oks = 0, failTimer = null;
       const clampLat = (la) => Math.max(-85.05, Math.min(85.05, la));
       const wx = (lon, zz) => (lon + 180) / 360 * 256 * Math.pow(2, zz);
@@ -4858,7 +4921,7 @@ function logs(x, y) {
       function draw() {
         if (style === "vector") return;
         const S = STYLES[style];
-        const zi = Math.max(0, Math.min(S.maxZ, Math.round(z)));
+        const zi = Math.max(0, Math.min(S.tileMax || S.maxZ, Math.round(z)));
         const scale = Math.pow(2, z - zi);
         const n = Math.pow(2, zi);
         const o = origin();
@@ -4899,6 +4962,7 @@ function logs(x, y) {
         }
         [...layer.children].forEach(img => { const k = [...cache.entries()].find(e => e[1] === img); if (!k || !keep.has(k[0])) img.remove(); });
         if (cache.size > 600) { for (const [k, img] of cache) { if (!keep.has(k)) { cache.delete(k); if (cache.size <= 400) break; } } }
+        drawOverlay();
         drawPins();
         const ro = $id("rmapZoomLvl"); if (ro) ro.textContent = "z" + z.toFixed(1);
       }
@@ -4916,6 +4980,8 @@ function logs(x, y) {
       function setStyle(s) {
         if (!STYLES[s]) return;
         const prev = style; style = s;
+        if (s === "sat" && prev !== "sat") overlayOn = true;
+        updateOverlayToggle();
         document.querySelectorAll(".rmap-style").forEach(b => { const on = b.dataset.style === s; b.classList.toggle("active", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
         const note = $id("rmapStyleNote");
         if (s === "vector") {
@@ -4926,7 +4992,7 @@ function logs(x, y) {
         } else {
           svg.style.visibility = "hidden";
           box.hidden = false; size();
-          attrib.textContent = STYLES[s].attrib;
+          attrib.textContent = STYLES[s].attrib + (overlayActive() ? " • Roads & labels © Esri" : "");
           if (note) note.textContent = "Needs internet for map tiles";
           fails = 0; oks = 0; banner.hidden = navigator.onLine === false ? false : true;
           if (prev === "vector") showRegionTile(region);
@@ -5012,6 +5078,12 @@ function logs(x, y) {
       window.addEventListener("offline", () => { if (style !== "vector") banner.hidden = false; });
       window.addEventListener("online", () => { if (style !== "vector") { banner.hidden = true; fails = 0; oks = 0; cache.forEach(img => { if (img.dataset.state === "err") { img.dataset.state = "loading"; img.dataset.fallback = ""; img.src = img.src; } }); draw(); } });
       $id("rmapOfflineGoVector").addEventListener("click", () => setStyle("vector"));
+      $id("rmapOverlayToggle").addEventListener("click", () => {
+        overlayOn = !overlayOn; updateOverlayToggle();
+        attrib.textContent = STYLES.sat.attrib + (overlayActive() ? " • Roads & labels © Esri" : "");
+        draw();
+        status(overlayOn ? "Roads & Labels overlay ON — highways, county roads and town names shown over the satellite imagery." : "Roads & Labels overlay OFF — plain satellite imagery.");
+      });
       document.querySelectorAll(".rmap-style").forEach(b => b.addEventListener("click", () => setStyle(b.dataset.style)));
       return {
         get style() { return style; },
