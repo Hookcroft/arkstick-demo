@@ -1,0 +1,34 @@
+[
+  {
+    "file": "videos/bowline-knot.mp4",
+    "title": "How to Tie a Bowline Knot",
+    "category": "Knots",
+    "duration": "0:38",
+    "desc": "Clear step-by-step bowline: make the small loop, bring the working end up through it, around the standing line and back down, then tighten.",
+    "credit": "“Palstek Bowline” by Zybukin, Wikimedia Commons, CC BY-SA 3.0. Converted to MP4."
+  },
+  {
+    "file": "videos/bowline-on-a-bight.mp4",
+    "title": "Bowline on a Bight (animated)",
+    "category": "Knots",
+    "duration": "0:10 loop",
+    "desc": "Animated diagram of the bowline on a bight, which puts a fixed loop in the middle of a rope.",
+    "credit": "“Bowline-bight-animated” by Lwan98, Wikimedia Commons, CC BY-SA 3.0. Converted from GIF to MP4."
+  },
+  {
+    "file": "videos/cpr-chest-compressions.mp4",
+    "title": "CPR Chest Compressions on a Training Dummy",
+    "category": "First Aid",
+    "duration": "0:07 loop",
+    "desc": "Hands stacked in the center of the chest, arms straight, pushing hard and fast (about 100–120 per minute).",
+    "credit": "“Chest compressions” — video by Bangkok Hospital Phuket, segment by Mikael Häggström, Wikimedia Commons, CC BY 3.0. Converted from GIF to MP4."
+  },
+  {
+    "file": "videos/cpr-how-to-save-lives-en.mp4",
+    "title": "How to Save Lives with CPR (English)",
+    "category": "First Aid",
+    "duration": "1:47",
+    "desc": "English-narrated animated overview: check response and breathing, call for help / send for an AED, perform chest compressions (100–120/min), and use an AED.",
+    "credit": "“How to save lives with CPR.webm” by Simpleshow Foundation, Wikimedia Commons, CC BY-SA 3.0. Converted to MP4."
+  }
+]
