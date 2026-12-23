@@ -1385,6 +1385,52 @@
     mark.hl-text { color: #000 !important; }
     .fp-hl-item { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   }
+
+  /* ---------- Illustrated Field Diagrams (inline in Library chapters) ---------- */
+  .ifd-card { margin: 0 0 18px; padding: 12px 12px 10px; background: var(--surface); border: 1px solid var(--border); border-top: 3px solid var(--accent); border-radius: 12px; }
+  .ifd-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin: 0 2px 10px; }
+  .ifd-title { font-size: 15px; font-weight: 800; color: var(--accent); letter-spacing: .2px; }
+  .ifd-sub { font-size: 11.5px; color: var(--muted); }
+  .ifd-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  @media (min-width: 860px) { .ifd-grid.ifd-multi { grid-template-columns: 1fr 1fr; } }
+  .ifd-fig { margin: 0; background: #0b1118; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
+  .ifd-fig-head { display: flex; align-items: center; gap: 8px; padding: 7px 10px; background: var(--surface-2); border-bottom: 1px solid var(--border); }
+  .ifd-num { flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: #111; font-weight: 800; font-size: 12px; display: inline-flex; align-items: center; justify-content: center; }
+  .ifd-fig-title { font-size: 13.5px; font-weight: 700; color: var(--text); flex: 1; min-width: 0; }
+  .ifd-open { flex: none; background: transparent; color: var(--accent); border: 1px solid var(--accent); border-radius: 7px; padding: 3px 8px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
+  .ifd-svgwrap { cursor: zoom-in; padding: 4px; -webkit-tap-highlight-color: transparent; }
+  .ifd-svgwrap:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .ifd-svg { display: block; width: 100%; height: auto; }
+  .ifd-svg text { font-family: var(--font); }
+  .ifd-cap { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding: 6px 10px 8px; font-size: 11.5px; color: var(--muted); }
+  .ifd-walk { background: var(--accent-dim); color: var(--accent); border: 1px solid var(--accent); border-radius: 8px; padding: 5px 10px; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .ifd-lightbox { position: fixed; inset: 0; z-index: 9999; background: rgba(3,6,10,.94); display: none; flex-direction: column; }
+  .ifd-lightbox.show { display: flex; }
+  .ifd-lb-bar { display: flex; align-items: center; gap: 8px; padding: 10px 12px; padding-top: max(10px, env(safe-area-inset-top)); background: #0b1118; border-bottom: 1px solid var(--border); color: var(--text); }
+  .ifd-lb-title { flex: 1; min-width: 0; font-weight: 800; font-size: 14px; color: var(--accent); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ifd-lb-btn { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 8px; min-width: 38px; height: 36px; font-size: 16px; font-weight: 800; cursor: pointer; }
+  .ifd-lb-btn.ifd-lb-close { background: var(--accent); color: #111; border-color: var(--accent); padding: 0 12px; font-size: 13px; }
+  .ifd-lb-stage { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; display: flex; align-items: center; align-items: safe center; justify-content: flex-start; padding: 8px; touch-action: pan-x pan-y pinch-zoom; }
+  .ifd-lb-inner { flex: none; margin: 0 auto; width: min(100%, 1280px); }
+  @media (max-width: 760px), (max-height: 520px) { .ifd-lb-inner { width: 820px; max-width: none; } }
+  .ifd-lb-inner.zoomed { width: min(2400px, 200vw); max-width: none; }
+  @media (max-width: 760px), (max-height: 520px) { .ifd-lb-inner.zoomed { width: 1500px; } }
+  .ifd-lb-inner .ifd-svg { background: #0b1118; border-radius: 8px; }
+  .ifd-lb-hint { text-align: center; font-size: 11.5px; color: var(--muted); padding: 6px; padding-bottom: max(6px, env(safe-area-inset-bottom)); }
+  body.ifd-lb-open { overflow: hidden; }
+  body.night-vision .ifd-card { background: #050101; border-color: #3a0b0b; border-top-color: #b91c1c; }
+  body.night-vision .ifd-title, body.night-vision .ifd-open, body.night-vision .ifd-walk, body.night-vision .ifd-lb-title { color: #ff4d4d; }
+  body.night-vision .ifd-sub, body.night-vision .ifd-cap, body.night-vision .ifd-lb-hint { color: #b91c1c; }
+  body.night-vision .ifd-fig { background: #000; border-color: #3a0b0b; }
+  body.night-vision .ifd-fig-head, body.night-vision .ifd-lb-bar { background: #0a0202; border-color: #3a0b0b; }
+  body.night-vision .ifd-fig-title, body.night-vision .ifd-lb-bar { color: #ff4d4d; }
+  body.night-vision .ifd-num { background: #7f1d1d; color: #ffd0d0; }
+  body.night-vision .ifd-open, body.night-vision .ifd-walk { border-color: #7f1d1d; background: rgba(255,42,42,.08); }
+  body.night-vision .ifd-lb-btn { background: #0a0202; color: #ff4d4d; border-color: #3a0b0b; }
+  body.night-vision .ifd-lb-btn.ifd-lb-close { background: #2a0606; color: #ff4d4d; border-color: #b91c1c; }
+  body.night-vision .ifd-lightbox { background: rgba(0,0,0,.97); }
+  body.night-vision .ifd-svg { filter: grayscale(1) sepia(1) hue-rotate(-50deg) saturate(7) brightness(0.7) contrast(1.15); }
+  @media print { .ifd-card { break-inside: avoid; } .ifd-open, .ifd-walk, .ifd-lightbox { display: none !important; } .ifd-fig { background: #fff; } }
 </style>
 </head>
 <body>
@@ -2176,6 +2222,7 @@
     $("libShell").classList.add("reading");
     $("libReader").scrollTop = 0;
     try { if (window.ArkHighlights) window.ArkHighlights.libOpened(g, s); } catch (e) { console.warn(e); }
+    try { if (window.ArkFieldDiagrams) window.ArkFieldDiagrams.insert(g, s); } catch (e) { console.warn(e); }
   }
 
   $("printGuideBtn").addEventListener("click", () => window.print());
@@ -5456,6 +5503,762 @@ function logs(x, y) {
 
 })();
 
+
+
+  /* ===================== Illustrated Field Diagrams (inline in Library chapters, 100% offline SVG) ===================== */
+  (function () {
+    "use strict";
+    const NS = "http://www.w3.org/2000/svg";
+    const C = {
+      bg: "#0b1118", line: "#e6edf5", dim: "#94a3b8", orange: "#f97316", orangeSoft: "#fdba74",
+      wood: "#c8956a", woodDark: "#8a5a36", debris: "#6b8f4e", debrisDark: "#4d6b38", snow: "#dbe7f3", snowDark: "#9fb4c9",
+      water: "#38bdf8", fire: "#fb923c", fireCore: "#fde047", red: "#f87171", skin: "#e8b48f", cloth: "#64748b", sand: "#d6b36a", gravel: "#9aa5b1", charcoal: "#3b4451", ground: "#3a2f26"
+    };
+    const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    const f1 = n => Math.round(n * 10) / 10;
+
+    function defs() {
+      const mk = (id, col) => '<marker id="' + id + '" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="' + col + '"/></marker>';
+      return "<defs>" + mk("ifdAhO", C.orange) + mk("ifdAhL", C.line) + mk("ifdAhB", C.water) + mk("ifdAhR", C.red) + "</defs>";
+    }
+    // Callout label with leader line + dot at the target point.
+    // o: {a:'start'|'end'|'middle', lx, ly (end of leader on label side), dot:false, color, size}
+    function lab(x, y, tx, ty, text, o) {
+      o = o || {};
+      const a = o.a || "start";
+      const size = o.size || 15;
+      const col = o.color || C.line;
+      const lines = Array.isArray(text) ? text : [text];
+      let s = "";
+      if (o.leader !== false) {
+        const ex = o.lx != null ? o.lx : (a === "end" ? x + 5 : a === "middle" ? x : x - 5);
+        const ey = o.ly != null ? o.ly : y - 5;
+        s += '<polyline points="' + f1(tx) + "," + f1(ty) + " " + f1(ex) + "," + f1(ey) + '" fill="none" stroke="' + C.orange + '" stroke-width="1.6" stroke-linejoin="round"/>';
+        s += '<circle cx="' + f1(tx) + '" cy="' + f1(ty) + '" r="3.4" fill="' + C.orange + '" stroke="' + C.bg + '" stroke-width="1.2"/>';
+      }
+      const lh = size + 3;
+      const y0 = lines.length > 1 ? y - (lines.length - 1) * lh / 2 : y;
+      lines.forEach((ln, i) => {
+        s += '<text x="' + f1(x) + '" y="' + f1(y0 + i * lh) + '" font-size="' + size + '" font-weight="700" text-anchor="' + a + '" fill="' + col + '" stroke="' + C.bg + '" stroke-width="4" stroke-linejoin="round" paint-order="stroke" dominant-baseline="middle">' + esc(ln) + "</text>";
+      });
+      return s;
+    }
+    function tag(x, y, text, o) { // small panel caption (no leader)
+      o = o || {};
+      return '<text x="' + x + '" y="' + y + '" font-size="' + (o.size || 16) + '" font-weight="800" text-anchor="' + (o.a || "middle") + '" fill="' + (o.color || C.orange) + '" dominant-baseline="middle">' + esc(text) + "</text>";
+    }
+    function ground(y, x1, x2) {
+      x1 = x1 == null ? 20 : x1; x2 = x2 == null ? 700 : x2;
+      let s = '<line x1="' + x1 + '" y1="' + y + '" x2="' + x2 + '" y2="' + y + '" stroke="' + C.dim + '" stroke-width="2.5"/>';
+      for (let x = x1 + 6; x < x2 - 4; x += 18) s += '<line x1="' + x + '" y1="' + y + '" x2="' + (x - 7) + '" y2="' + (y + 8) + '" stroke="' + C.dim + '" stroke-width="1.2" opacity=".6"/>';
+      return s;
+    }
+    function flame(x, y, s) { // x,y = base center
+      s = s || 1;
+      return '<g transform="translate(' + x + " " + y + ") scale(" + s + ')">' +
+        '<path d="M0 0 C-16 -4 -18 -20 -8 -30 C-8 -22 -3 -22 -2 -30 C0 -40 8 -44 6 -54 C18 -44 20 -30 14 -22 C20 -20 18 -6 0 0 Z" fill="' + C.fire + '" stroke="#c2410c" stroke-width="1.5"/>' +
+        '<path d="M0 -2 C-7 -5 -8 -14 -3 -20 C-2 -15 1 -16 2 -22 C6 -16 8 -8 0 -2 Z" fill="' + C.fireCore + '"/></g>';
+    }
+    function log(x1, y1, x2, y2, w) {
+      return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + C.woodDark + '" stroke-width="' + ((w || 9) + 3) + '" stroke-linecap="round"/>' +
+        '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + C.wood + '" stroke-width="' + (w || 9) + '" stroke-linecap="round"/>';
+    }
+    function tree(x, base, h, w) { // simple trunk seen side-on with a bit of foliage
+      w = w || 12;
+      return '<rect x="' + (x - w / 2) + '" y="' + (base - h) + '" width="' + w + '" height="' + h + '" rx="3" fill="' + C.woodDark + '" stroke="' + C.wood + '" stroke-width="1.5"/>' +
+        '<path d="M' + (x - 34) + " " + (base - h + 18) + " L" + x + " " + (base - h - 34) + " L" + (x + 34) + " " + (base - h + 18) + ' Z" fill="' + C.debrisDark + '" stroke="' + C.debris + '" stroke-width="1.5"/>';
+    }
+    function boughs(x1, y1, x2, y2, n, len) { // thatch strokes along a line
+      let s = "";
+      for (let i = 0; i <= n; i++) {
+        const t = i / n, x = x1 + (x2 - x1) * t, y = y1 + (y2 - y1) * t;
+        s += '<path d="M' + f1(x) + " " + f1(y) + " l" + f1(-len * 0.35) + " " + f1(len) + " m" + f1(len * 0.35) + " " + f1(-len) + " l" + f1(len * 0.3) + " " + f1(len * 0.9) + '" stroke="' + (i % 2 ? C.debris : C.debrisDark) + '" stroke-width="2.4" stroke-linecap="round" fill="none"/>';
+      }
+      return s;
+    }
+    function svg(w, h, title, body) {
+      return '<svg class="ifd-svg" xmlns="' + NS + '" viewBox="0 0 ' + w + " " + h + '" role="img" aria-label="' + esc(title) + '">' + defs() +
+        '<rect x="0" y="0" width="' + w + '" height="' + h + '" fill="' + C.bg + '"/>' + body + "</svg>";
+    }
+
+    /* ---------------- SHELTERS ---------------- */
+    function leanTo() {
+      const G = 380;
+      let s = ground(G);
+      // wind arrow (from behind, left)
+      s += '<path d="M30 70 H120" stroke="' + C.water + '" stroke-width="3" marker-end="url(#ifdAhB)"/>';
+      s += '<path d="M30 88 H100" stroke="' + C.water + '" stroke-width="3" marker-end="url(#ifdAhB)" opacity=".7"/>';
+      // support poles (A-frame legs) at ~45
+      s += log(120, G, 215, 190, 8) + log(310, G, 215, 190, 8);
+      // ridgepole (end-on circle) resting in the crotch
+      s += '<circle cx="215" cy="184" r="11" fill="' + C.wood + '" stroke="' + C.woodDark + '" stroke-width="3"/>';
+      s += log(215, 184, 440, 370, 7); // ridgepole going back? no — side view: ridgepole runs into page. Draw ridgepole as the top beam end. Skip long line.
+      // redo: remove the diagonal long line by covering — simpler: draw slanted roof instead
+      s = s.replace(log(215, 184, 440, 370, 7), "");
+      // roof plane: from ridgepole down to ground at back-left... side view: roof slopes from ridge down toward the windward (left/back)
+      s += '<polygon points="215,176 120,372 92,372 200,168" fill="' + C.debrisDark + '" opacity=".95" stroke="' + C.debris + '" stroke-width="2"/>';
+      s += boughs(205, 176, 104, 366, 12, 16);
+      // reflector wall behind fire (right side)
+      s += '<polygon points="600,380 600,262 626,262 626,380" fill="' + C.woodDark + '" stroke="' + C.wood + '" stroke-width="2"/>';
+      for (let y = 276; y < 380; y += 18) s += '<line x1="600" y1="' + y + '" x2="626" y2="' + y + '" stroke="' + C.wood + '" stroke-width="2"/>';
+      s += log(560, 372, 600, 340, 6);
+      // fire
+      s += log(470, 376, 520, 376, 7) + log(478, 368, 514, 368, 6);
+      s += flame(496, 366, 0.9);
+      // distance marker
+      s += '<line x1="312" y1="410" x2="494" y2="410" stroke="' + C.orangeSoft + '" stroke-width="2" marker-start="url(#ifdAhO)" marker-end="url(#ifdAhO)"/>';
+      s += '<text x="403" y="432" font-size="14" font-weight="700" text-anchor="middle" fill="' + C.orangeSoft + '">4–6 ft</text>';
+      // labels
+      s += lab(236, 40, 216, 176, "Ridgepole", { a: "middle" });
+      s += lab(470, 150, 268, 290, "45° Support Poles", { a: "start", lx: 462, ly: 150 });
+      s += lab(20, 250, 150, 285, ["Thatched", "Boughs /", "Debris"], { a: "start", lx: 80, ly: 262 });
+      s += lab(700, 200, 614, 270, "Reflector Wall", { a: "end", lx: 630, ly: 210 });
+      s += lab(560, 300, 505, 340, ["Fire", "4–6 ft away"], { a: "start", lx: 552, ly: 305 });
+      s += lab(30, 112, 70, 88, "Wind Direction", { a: "start", leader: false, color: C.water });
+      return svg(720, 450, "Lean-To Shelter, labeled diagram", s);
+    }
+
+    function debrisHut() {
+      const G = 400;
+      let s = ground(G);
+      // outer debris mound (cross-section)
+      s += '<path d="M70 400 Q90 250 250 150 Q330 110 420 150 Q600 250 650 400 Z" fill="' + C.debrisDark + '" stroke="' + C.debris + '" stroke-width="2.5"/>';
+      // debris texture
+      for (let i = 0; i < 70; i++) {
+        const t = i / 70; const x = 90 + t * 540; const top = 400 - Math.sin(Math.PI * Math.min(1, Math.max(0, (x - 70) / 580))) * 250;
+        const y = top + 14 + ((i * 37) % 90);
+        if (y < 392) s += '<path d="M' + f1(x) + " " + f1(y) + " l14 -6 m-8 10 l12 5\" stroke=\"" + (i % 2 ? C.debris : "#86a866") + '" stroke-width="2" fill="none" opacity=".8"/>';
+      }
+      // interior cavity
+      s += '<path d="M150 400 L175 330 Q250 240 360 215 Q470 240 560 340 L575 400 Z" fill="#11161d" stroke="' + C.line + '" stroke-width="2" stroke-dasharray="0"/>';
+      // ridgepole
+      s += log(560, 352, 318, 206, 9);
+      // ribbing sticks
+      for (let i = 0; i < 6; i++) {
+        const x = 350 + i * 34; const yTop = 214 + i * 22;
+        s += '<line x1="' + x + '" y1="' + yTop + '" x2="' + (x - 26) + '" y2="' + (yTop + 44) + '" stroke="' + C.wood + '" stroke-width="3.5" stroke-linecap="round"/>';
+      }
+      // bedding
+      s += '<path d="M185 400 Q200 366 260 364 L520 364 Q560 368 566 400 Z" fill="' + C.debris + '" stroke="#86a866" stroke-width="2"/>';
+      // person silhouette lying
+      s += '<circle cx="232" cy="350" r="13" fill="' + C.skin + '"/><path d="M246 356 Q330 340 420 352 L520 356 L520 364 L246 364 Z" fill="' + C.cloth + '"/>';
+      // door plug at right end (entrance)
+      s += '<ellipse cx="585" cy="372" rx="24" ry="30" fill="' + C.debris + '" stroke="#86a866" stroke-width="2.5"/>';
+      s += boughs(568, 350, 600, 350, 3, 20);
+      // labels
+      s += lab(360, 40, 420, 262, "Ridgepole", { a: "middle", lx: 360, ly: 52 });
+      s += lab(560, 90, 452, 258, "Ribbing Sticks", { a: "start", lx: 552, ly: 92 });
+      s += lab(20, 120, 150, 260, ["24–36\" Leaf /", "Debris Insulation"], { a: "start", lx: 120, ly: 130 });
+      s += lab(20, 330, 200, 384, ["Ground Bedding", "8\"+"], { a: "start", lx: 150, ly: 335 });
+      s += lab(700, 330, 590, 372, "Small Door Plug", { a: "end", lx: 640, ly: 335 });
+      s += lab(250, 300, 330, 330, "Body-Sized Cavity", { a: "middle", lx: 300, ly: 312, color: C.orangeSoft });
+      return svg(720, 440, "Debris Hut (Cold Weather), labeled diagram", s);
+    }
+
+    function aFrameTarp() {
+      const G = 390;
+      let s = ground(G);
+      s += tree(90, G, 250) + tree(630, G, 250);
+      // ridgeline cord
+      s += '<path d="M90 200 L360 196 L630 200" fill="none" stroke="' + C.orangeSoft + '" stroke-width="3.5"/>';
+      // tarp (A-frame) - front face and side
+      s += '<polygon points="550,196 420,392 660,392 570,206" fill="#1b3346" stroke="' + C.water + '" stroke-width="2.5"/>';
+      s += '<polygon points="170,196 550,196 660,392 420,392" fill="#23445c" stroke="' + C.water + '" stroke-width="2.5"/>';
+      s += '<polyline points="170,196 550,196" stroke="' + C.orangeSoft + '" stroke-width="3"/>';
+      // opening showing inside
+      s += '<polygon points="420,392 470,270 540,392" fill="#0d141b" stroke="' + C.water + '" stroke-width="2"/>';
+      // groundsheet
+      s += '<polygon points="432,388 532,388 526,378 438,378" fill="#94a3b8" stroke="' + C.line + '" stroke-width="1.5"/>';
+      // guy lines + taut-line hitch on left
+      s += '<line x1="170" y1="197" x2="92" y2="200" stroke="' + C.orangeSoft + '" stroke-width="3"/>';
+      s += '<line x1="550" y1="197" x2="628" y2="200" stroke="' + C.orangeSoft + '" stroke-width="3"/>';
+      // taut-line hitch loops on the right ridgeline near tree
+      s += '<path d="M586 199 q6 -10 12 0 q6 10 12 0" fill="none" stroke="' + C.orange + '" stroke-width="3.5"/>';
+      // corner guy lines to stakes
+      const corners = [[420, 392, 372, 404], [660, 392, 700, 406]];
+      s += '<line x1="420" y1="392" x2="384" y2="414" stroke="' + C.orangeSoft + '" stroke-width="2.5"/>';
+      s += '<line x1="660" y1="392" x2="694" y2="414" stroke="' + C.orangeSoft + '" stroke-width="2.5"/>';
+      // stakes at 45
+      s += '<line x1="384" y1="414" x2="372" y2="400" stroke="' + C.wood + '" stroke-width="6" stroke-linecap="round"/>';
+      s += '<line x1="694" y1="414" x2="706" y2="400" stroke="' + C.wood + '" stroke-width="6" stroke-linecap="round"/>';
+      s += '<path d="M372 414 h24" stroke="' + C.dim + '" stroke-width="1.5"/><path d="M378 414 a12 12 0 0 0 4 -9" stroke="' + C.orange + '" stroke-width="1.5" fill="none"/>';
+      s += '<text x="352" y="404" font-size="13" font-weight="700" fill="' + C.orange + '">45°</text>';
+      // drainage trench
+      s += '<path d="M396 412 L406 434 L432 434 L442 412 Z" fill="#05080c" stroke="' + C.water + '" stroke-width="2"/>';
+      s += '<path d="M636 412 L642 430 L662 430 L668 412 Z" fill="#05080c" stroke="' + C.water + '" stroke-width="2"/>';
+      // labels
+      s += lab(360, 40, 360, 196, "Ridgeline Cord", { a: "middle" });
+      s += lab(600, 110, 598, 199, "Taut-Line Hitch", { a: "middle", lx: 600, ly: 120 });
+      s += lab(716, 330, 700, 406, "Stakes at 45°", { a: "end", lx: 712, ly: 340 });
+      s += lab(716, 290, 520, 384, "Groundsheet", { a: "end", lx: 690, ly: 300 });
+      s += lab(250, 446, 418, 432, "Drainage Trench", { a: "middle", lx: 300, ly: 444 });
+      return svg(720, 465, "A-Frame Tarp / Poncho Shelter, labeled diagram", s);
+    }
+
+    function snowCave() {
+      const G = 400;
+      let s = "";
+      // snow drift cross-section
+      s += '<path d="M20 400 Q60 150 330 110 Q600 130 700 400 Z" fill="#2b3a4a" stroke="' + C.snow + '" stroke-width="2.5"/>';
+      s += '<path d="M20 400 Q60 150 330 110 Q600 130 700 400" fill="none" stroke="' + C.snowDark + '" stroke-width="1"/>';
+      // ground
+      s += ground(G, 20, 700);
+      // main chamber
+      s += '<path d="M250 372 Q240 230 400 215 Q560 225 560 372 Z" fill="#0a0f15" stroke="' + C.snow + '" stroke-width="2"/>';
+      // raised sleeping platform
+      s += '<path d="M330 372 L330 318 L560 318 L560 372 Z" fill="#34465a" stroke="' + C.snow + '" stroke-width="2"/>';
+      s += '<circle cx="372" cy="304" r="12" fill="' + C.skin + '"/><path d="M386 306 Q460 294 540 306 L540 318 L386 318 Z" fill="' + C.cloth + '"/>';
+      // cold air sink
+      s += '<path d="M250 372 L250 392 L330 392 L330 372 Z" fill="#05080c" stroke="' + C.water + '" stroke-width="2"/>';
+      // low tunnel entrance
+      s += '<path d="M40 400 L40 372 Q120 360 200 366 L250 372 L250 392 L40 400 Z" fill="#0a0f15" stroke="' + C.snow + '" stroke-width="2"/>';
+      // vent hole
+      s += '<path d="M470 130 L462 222 L482 222 L476 128 Z" fill="#0a0f15" stroke="' + C.snow + '" stroke-width="2"/>';
+      s += '<path d="M470 120 q-6 -14 0 -26 M462 116 q-4 -10 0 -20" stroke="' + C.dim + '" stroke-width="2" fill="none" opacity=".8"/>';
+      // cold air arrows
+      s += '<path d="M300 340 Q290 372 290 384" stroke="' + C.water + '" stroke-width="2.5" fill="none" marker-end="url(#ifdAhB)"/>';
+      // labels
+      s += lab(180, 50, 300, 118, "Domed Roof", { a: "middle", lx: 200, ly: 58 });
+      s += lab(600, 50, 474, 150, "Vent Hole", { a: "start", lx: 592, ly: 52 });
+      s += lab(700, 260, 520, 318, ["Raised Sleeping", "Platform"], { a: "end", lx: 610, ly: 262 });
+      s += lab(700, 372, 292, 386, "Cold-Air Sink", { a: "end", lx: 560, ly: 380 });
+      s += lab(20, 320, 120, 372, ["Low Tunnel", "Entrance"], { a: "start", lx: 100, ly: 330 });
+      return svg(720, 430, "Snow Cave / Quinzhee, labeled cross-section", s);
+    }
+
+    /* ---------------- FIRE ---------------- */
+    function fireLays() {
+      let s = "";
+      const panels = [[10, 10], [365, 10], [10, 250], [365, 250]];
+      panels.forEach(([x, y]) => { s += '<rect x="' + x + '" y="' + y + '" width="345" height="230" rx="10" fill="#0e151d" stroke="#2a3544" stroke-width="1.5"/>'; });
+      // Teepee
+      {
+        const cx = 180, base = 205;
+        s += tag(182, 32, "TEEPEE");
+        for (let i = -3; i <= 3; i++) s += log(cx + i * 22, base, cx + i * 3, 80, 6);
+        s += '<path d="M170 200 l10 -14 l4 10 l8 -16 l6 14 l8 -8 l6 14" stroke="' + C.orangeSoft + '" stroke-width="2.5" fill="none"/>';
+        s += flame(cx, base - 4, 0.75);
+        s += lab(30, 110, 150, 140, ["Sticks lean", "together"], { a: "start", lx: 96, ly: 116 });
+        s += lab(330, 150, 190, 190, "Tinder in center", { a: "end", lx: 270, ly: 156 });
+      }
+      // Log cabin
+      {
+        const x0 = 470, y0 = 200;
+        s += tag(537, 32, "LOG CABIN");
+        for (let r = 0; r < 4; r++) {
+          const y = y0 - r * 24;
+          if (r % 2 === 0) { s += log(x0, y, x0 + 130, y, 8); }
+          else { s += '<circle cx="' + (x0 + 6) + '" cy="' + y + '" r="7" fill="' + C.wood + '" stroke="' + C.woodDark + '" stroke-width="2"/><circle cx="' + (x0 + 124) + '" cy="' + y + '" r="7" fill="' + C.wood + '" stroke="' + C.woodDark + '" stroke-width="2"/>'; s += log(x0, y, x0 + 130, y, 3).replace(/stroke-width="6"/g, 'stroke-width="0"'); }
+        }
+        s += flame(x0 + 65, y0 - 20, 0.7);
+        s += lab(380, 100, 470, 152, ["Stacked like", "log walls"], { a: "start", lx: 446, ly: 106 });
+        s += lab(700, 120, 604, 170, "Air gaps", { a: "end", lx: 650, ly: 126 });
+      }
+      // Lean-to fire
+      {
+        const base = 445;
+        s += tag(182, 272, "LEAN-TO FIRE");
+        s += log(70, 330, 300, 330, 11); // support log
+        s += '<line x1="90" y1="322" x2="86" y2="300" stroke="' + C.wood + '" stroke-width="5"/><line x1="282" y1="322" x2="286" y2="300" stroke="' + C.wood + '" stroke-width="5"/>';
+        for (let i = 0; i < 6; i++) s += log(110 + i * 26, base - 2, 90 + i * 26, 326, 5);
+        s += '<path d="M150 440 l14 -12 l8 10" stroke="' + C.orangeSoft + '" stroke-width="2.5" fill="none"/>';
+        s += flame(190, 440, 0.6);
+        s += '<path d="M320 380 H270" stroke="' + C.water + '" stroke-width="2.5" marker-end="url(#ifdAhB)"/>';
+        s += lab(24, 300, 80, 330, "Support log", { a: "start", lx: 60, ly: 306, leader: true });
+        s += lab(330, 410, 250, 400, ["Kindling leans", "on support log"], { a: "end", lx: 300, ly: 414 });
+        s += lab(300, 356, 296, 380, "Wind", { a: "middle", leader: false, color: C.water, size: 13 });
+      }
+      // Dakota fire hole
+      {
+        const G = 360;
+        s += tag(537, 272, "DAKOTA FIRE HOLE");
+        s += '<rect x="380" y="' + G + '" width="330" height="110" fill="' + C.ground + '" opacity=".55"/>';
+        s += '<line x1="380" y1="' + G + '" x2="710" y2="' + G + '" stroke="' + C.dim + '" stroke-width="2"/>';
+        // fire chamber
+        s += '<path d="M520 360 L512 440 L600 440 L592 360 Z" fill="#070a0e" stroke="' + C.dim + '" stroke-width="2"/>';
+        // air intake tunnel
+        s += '<path d="M440 360 Q436 420 470 432 L512 436 L514 418 Q470 414 466 360 Z" fill="#070a0e" stroke="' + C.dim + '" stroke-width="2"/>';
+        s += log(540, 432, 556, 400, 5) + log(572, 432, 560, 402, 5);
+        s += flame(556, 420, 0.55);
+        // airflow arrows
+        s += '<path d="M452 366 Q450 410 500 426" stroke="' + C.water + '" stroke-width="2.5" fill="none" marker-end="url(#ifdAhB)"/>';
+        s += '<path d="M556 410 V372" stroke="' + C.orangeSoft + '" stroke-width="2.5" marker-end="url(#ifdAhO)"/>';
+        // windbreak
+        s += '<path d="M620 360 Q640 320 690 330 L700 360 Z" fill="#3b4a3a" stroke="' + C.debris + '" stroke-width="2"/>';
+        s += '<path d="M712 318 H676" stroke="' + C.water + '" stroke-width="2.5" marker-end="url(#ifdAhB)"/>';
+        s += lab(386, 300, 452, 372, ["Air intake", "tunnel"], { a: "start", lx: 420, ly: 306 });
+        s += lab(386, 452, 530, 420, "Fire chamber", { a: "start", lx: 470, ly: 450 });
+        s += lab(700, 300, 660, 334, "Windbreak", { a: "end", lx: 694, ly: 302, ly2: 0 });
+      }
+      return svg(720, 490, "4 Core Fire Lays: Teepee, Log Cabin, Lean-To Fire, Dakota Fire Hole", s);
+    }
+
+    /* ---------------- WATER ---------------- */
+    function solarStill() {
+      const G = 250;
+      let s = "";
+      s += '<rect x="20" y="' + G + '" width="680" height="190" fill="' + C.ground + '" opacity=".5"/>';
+      s += '<line x1="20" y1="' + G + '" x2="700" y2="' + G + '" stroke="' + C.dim + '" stroke-width="2"/>';
+      // sun
+      s += '<circle cx="90" cy="70" r="26" fill="' + C.fireCore + '" stroke="' + C.orange + '" stroke-width="3"/>';
+      for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; s += '<line x1="' + f1(90 + Math.cos(a) * 32) + '" y1="' + f1(70 + Math.sin(a) * 32) + '" x2="' + f1(90 + Math.cos(a) * 42) + '" y2="' + f1(70 + Math.sin(a) * 42) + '" stroke="' + C.fireCore + '" stroke-width="3"/>'; }
+      // pit
+      s += '<path d="M170 250 L240 400 L480 400 L550 250 Z" fill="#1a130d" stroke="' + C.dim + '" stroke-width="2"/>';
+      // vegetation
+      for (let i = 0; i < 7; i++) { const x = 250 + i * 34; s += '<path d="M' + x + ' 398 q-12 -30 -4 -50 q6 18 4 50 M' + x + ' 398 q14 -26 6 -44" stroke="' + C.debris + '" stroke-width="4" fill="none" stroke-linecap="round"/>'; }
+      // container
+      s += '<path d="M330 398 L336 350 L384 350 L390 398 Z" fill="#334155" stroke="' + C.line + '" stroke-width="2.5"/>';
+      s += '<ellipse cx="360" cy="350" rx="24" ry="5" fill="#0b1118" stroke="' + C.line + '" stroke-width="2"/>';
+      s += '<path d="M340 392 L342 372 L378 372 L380 392 Z" fill="' + C.water + '" opacity=".8"/>';
+      // plastic sheet
+      s += '<path d="M140 236 L360 336 L580 236" fill="rgba(186,230,253,.18)" stroke="#bae6fd" stroke-width="3.5" stroke-linejoin="round"/>';
+      s += '<line x1="140" y1="236" x2="580" y2="236" stroke="#bae6fd" stroke-width="1" stroke-dasharray="4 4" opacity=".5"/>';
+      // anchor rocks/soil on edges
+      s += '<ellipse cx="140" cy="244" rx="22" ry="10" fill="' + C.gravel + '"/><ellipse cx="580" cy="244" rx="22" ry="10" fill="' + C.gravel + '"/>';
+      // center weight stone
+      s += '<ellipse cx="360" cy="332" rx="16" ry="11" fill="' + C.gravel + '" stroke="' + C.line + '" stroke-width="2"/>';
+      // condensation droplets on underside
+      for (let i = 1; i <= 5; i++) { const x = 190 + i * 28, y = 236 + (x - 140) * (100 / 220) + 6; s += '<circle cx="' + f1(x) + '" cy="' + f1(y) + '" r="3.5" fill="' + C.water + '"/>'; }
+      for (let i = 1; i <= 5; i++) { const x = 530 - i * 28, y = 236 + (580 - x) * (100 / 220) + 6; s += '<circle cx="' + f1(x) + '" cy="' + f1(y) + '" r="3.5" fill="' + C.water + '"/>'; }
+      // drip
+      s += '<path d="M360 346 q-5 8 0 12 q5 -4 0 -12" fill="' + C.water + '"/>';
+      s += lab(250, 150, 270, 290, "Clear Plastic Sheet", { a: "middle", lx: 250, ly: 160 });
+      s += lab(470, 150, 366, 326, "Center Weight Stone", { a: "start", lx: 462, ly: 156 });
+      s += lab(700, 330, 388, 376, "Catch Container", { a: "end", lx: 560, ly: 336 });
+      s += lab(20, 420, 262, 380, "Green Vegetation", { a: "start", lx: 180, ly: 418 });
+      s += lab(560, 420, 362, 354, "Condensation Drip", { a: "start", lx: 552, ly: 418 });
+      s += tag(90, 124, "SUN", { color: C.fireCore, size: 14 });
+      return svg(720, 450, "Solar Still, labeled cross-section", s);
+    }
+
+    function waterFilter() {
+      let s = "";
+      // bottle (cut plastic bottle, inverted) — neck at bottom
+      s += '<path d="M250 50 L470 50 L470 300 Q470 330 430 345 L400 360 L400 400 L320 400 L320 360 L290 345 Q250 330 250 300 Z" fill="#0f1a24" stroke="' + C.line + '" stroke-width="3"/>';
+      // layers from bottom (neck) upward: cloth isn't here; classic order: gravel at bottom? We'll do: top cloth pre-filter, then coarse gravel, fine sand, crushed charcoal, then a small gravel/cloth at neck.
+      const layers = [
+        { y1: 300, y2: 350, fill: C.gravel, name: "neck" },
+      ];
+      // charcoal
+      s += '<path d="M252 262 L468 262 L468 300 Q468 328 430 343 L400 358 L400 398 L320 398 L320 358 L290 343 Q252 328 252 300 Z" fill="' + C.charcoal + '"/>';
+      for (let i = 0; i < 26; i++) { const x = 270 + (i * 53) % 190, y = 272 + (i * 29) % 70; s += '<rect x="' + x + '" y="' + y + '" width="7" height="5" rx="1" fill="#11161c" transform="rotate(' + (i * 31 % 60) + " " + x + " " + y + ')"/>'; }
+      // fine sand
+      s += '<rect x="252" y="182" width="216" height="80" fill="' + C.sand + '"/>';
+      for (let i = 0; i < 60; i++) { const x = 256 + (i * 37) % 208, y = 186 + (i * 23) % 72; s += '<circle cx="' + x + '" cy="' + y + '" r="1.6" fill="#a9813f"/>'; }
+      // coarse gravel
+      s += '<rect x="252" y="102" width="216" height="80" fill="#4b5563"/>';
+      for (let i = 0; i < 22; i++) { const x = 262 + (i * 47) % 196, y = 110 + (i * 31) % 64; s += '<ellipse cx="' + x + '" cy="' + y + '" rx="9" ry="6.5" fill="' + C.gravel + '" stroke="#6b7280" stroke-width="1.5" transform="rotate(' + (i * 40 % 90) + " " + x + " " + y + ')"/>'; }
+      // cloth pre-filter on top
+      s += '<path d="M236 60 Q250 110 360 112 Q470 110 484 60 Z" fill="#e5e7eb" stroke="#9ca3af" stroke-width="2"/>';
+      s += '<path d="M236 60 L484 60" stroke="#9ca3af" stroke-width="3"/>';
+      for (let x = 250; x < 480; x += 14) s += '<line x1="' + x + '" y1="64" x2="' + (x + 6) + '" y2="100" stroke="#9ca3af" stroke-width="1" opacity=".7"/>';
+      // dirty water pouring in
+      s += '<path d="M360 8 V40" stroke="#a3875a" stroke-width="6" marker-end="url(#ifdAhL)"/>';
+      // cloth at neck / outflow
+      s += '<rect x="322" y="380" width="76" height="18" fill="#e5e7eb" opacity=".9"/>';
+      s += '<path d="M360 402 V440" stroke="' + C.water + '" stroke-width="5" marker-end="url(#ifdAhB)"/>';
+      // container
+      s += '<path d="M320 470 L326 440 L394 440 L400 470" fill="none" stroke="' + C.line + '" stroke-width="2.5"/>';
+      // labels
+      s += lab(20, 80, 260, 86, "Cloth Pre-Filter", { a: "start", lx: 170, ly: 80 });
+      s += lab(700, 130, 450, 140, "Coarse Gravel", { a: "end", lx: 560, ly: 132 });
+      s += lab(20, 222, 260, 222, "Fine Sand", { a: "start", lx: 170, ly: 222 });
+      s += lab(700, 300, 450, 300, "Crushed Charcoal", { a: "end", lx: 560, ly: 300 });
+      s += lab(20, 380, 322, 390, "Cloth at spout", { a: "start", lx: 170, ly: 382, color: C.dim });
+      // warning box
+      s += '<rect x="486" y="392" width="222" height="70" rx="8" fill="#2a0f0f" stroke="' + C.red + '" stroke-width="2"/>';
+      s += '<text x="597" y="416" font-size="15" font-weight="800" text-anchor="middle" fill="' + C.red + '">⚠ BOIL AFTER</text>';
+      s += '<text x="597" y="438" font-size="15" font-weight="800" text-anchor="middle" fill="' + C.red + '">FILTERING</text>';
+      s += '<text x="597" y="455" font-size="11" font-weight="600" text-anchor="middle" fill="#fca5a5">Filtering alone does not kill germs</text>';
+      s += '<text x="250" y="470" font-size="13" font-weight="700" text-anchor="end" fill="' + C.water + '">Cleaner water out</text>';
+      return svg(720, 480, "3-Layer Improvised Water Filter, labeled diagram", s);
+    }
+
+    /* ---------------- FIRST AID ---------------- */
+    function tourniquet() {
+      let s = "";
+      // arm: shoulder left -> hand right, horizontal limb
+      s += '<path d="M40 170 Q30 120 90 110 L600 120 Q680 120 690 190 Q690 270 600 270 L90 280 Q30 270 40 220 Z" fill="' + C.skin + '" stroke="#b9835d" stroke-width="2.5"/>';
+      // hand
+      s += '<path d="M620 130 Q700 120 706 190 Q706 262 620 262" fill="' + C.skin + '" stroke="#b9835d" stroke-width="2.5"/>';
+      // wound on forearm
+      s += '<path d="M540 160 Q556 195 540 232" stroke="#b91c1c" stroke-width="9" fill="none" stroke-linecap="round"/>';
+      s += '<path d="M540 236 q-8 20 -2 34" stroke="#dc2626" stroke-width="4" fill="none"/>';
+      // elbow joint marker
+      s += '<ellipse cx="360" cy="196" rx="34" ry="80" fill="none" stroke="' + C.dim + '" stroke-width="2" stroke-dasharray="6 5"/>';
+      // tourniquet band high on upper arm
+      s += '<rect x="150" y="104" width="60" height="182" rx="6" fill="#1f2937" stroke="' + C.line + '" stroke-width="2.5"/>';
+      s += '<rect x="150" y="150" width="60" height="22" fill="' + C.orange + '"/>';
+      // windlass rod
+      s += '<rect x="160" y="176" width="40" height="12" rx="3" fill="#111827"/>';
+      s += '<rect x="112" y="168" width="136" height="14" rx="7" fill="#e5e7eb" stroke="#374151" stroke-width="2" transform="rotate(-18 180 175)"/>';
+      // clip
+      s += '<path d="M150 214 h60 v26 h-60 Z" fill="#374151" stroke="' + C.line + '" stroke-width="1.5"/>';
+      // time tag
+      s += '<rect x="146" y="244" width="70" height="30" rx="4" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>';
+      s += '<text x="181" y="265" font-size="15" font-weight="800" text-anchor="middle" fill="#b91c1c">T 14:05</text>';
+      // distance bracket wound -> TQ
+      s += '<line x1="210" y1="70" x2="540" y2="70" stroke="' + C.orangeSoft + '" stroke-width="2" marker-start="url(#ifdAhO)" marker-end="url(#ifdAhO)"/>';
+      s += lab(60, 40, 180, 110, ['"High & Tight"', '2–3" Above Wound'], { a: "start", lx: 150, ly: 46 });
+      s += lab(360, 330, 360, 276, "Never on Joint", { a: "middle", lx: 360, ly: 318, color: C.red });
+      s += lab(120, 370, 130, 176, "Windlass Rod", { a: "start", lx: 120, ly: 358 });
+      s += lab(300, 400, 200, 262, "Lock & Write Time", { a: "start", lx: 292, ly: 400 });
+      s += lab(640, 340, 544, 236, "Wound (bleeding)", { a: "middle", lx: 600, ly: 330, color: C.red });
+      return svg(720, 430, "Tourniquet Placement on an arm, labeled diagram", s);
+    }
+
+    function recovery() {
+      let s = ground(410, 30, 690);
+      // lower (far) arm extended out along the ground, hand tucked under the cheek
+      s += '<path d="M236 392 L120 384 Q92 382 80 366 Q74 352 90 350 L130 362 L236 370 Z" fill="' + C.skin + '" stroke="#b9835d" stroke-width="2.2"/>';
+      // legs: bottom leg extended, top leg bent at hip and knee (knee forward, shin down)
+      s += '<path d="M470 318 L650 330 Q676 336 670 356 L470 366 Z" fill="#1f2937" stroke="#111827" stroke-width="2"/>';
+      s += '<path d="M470 344 L566 352 Q590 356 586 378 L560 404 L530 404 L540 380 L470 376 Z" fill="#374151" stroke="#111827" stroke-width="2"/>';
+      // torso on its side
+      s += '<path d="M196 318 Q206 276 262 272 L470 286 Q516 292 520 330 L518 392 L206 394 Q186 360 196 318 Z" fill="#3b82f6" stroke="#1e3a8a" stroke-width="2.5"/>';
+      // head, face turned slightly down
+      s += '<ellipse cx="140" cy="326" rx="50" ry="43" fill="' + C.skin + '" stroke="#b9835d" stroke-width="2.5"/>';
+      s += '<path d="M104 300 q16 -22 52 -14 q14 4 20 16 q-30 -8 -52 4 q-12 6 -20 -6 Z" fill="#4b2e1e"/>';
+      s += '<path d="M112 330 q6 4 12 0" stroke="#3b2416" stroke-width="3" fill="none" stroke-linecap="round"/>';
+      s += '<path d="M104 350 q10 6 22 2" stroke="#7c4a2d" stroke-width="2.5" fill="none"/>';
+      // upper arm bent, hand resting by the face
+      s += '<path d="M262 284 Q236 292 214 318 L186 344 Q172 358 160 348 Q156 338 170 330 L196 306 Q214 282 240 276 Z" fill="' + C.skin + '" stroke="#b9835d" stroke-width="2.2"/>';
+      // airway tilt arrow
+      s += '<path d="M84 262 Q62 286 70 318" stroke="' + C.orange + '" stroke-width="3" fill="none" marker-end="url(#ifdAhO)"/>';
+      s += lab(300, 60, 150, 372, "Far Arm Under Cheek", { a: "start", lx: 292, ly: 66 });
+      s += lab(700, 250, 576, 372, "Top Knee Bent 90°", { a: "end", lx: 640, ly: 256 });
+      s += lab(20, 200, 72, 290, ["Open Airway", "Tilt"], { a: "start", lx: 60, ly: 206 });
+      s += lab(420, 200, 400, 320, "Lying on side, stable", { a: "middle", lx: 420, ly: 212, color: C.dim });
+      return svg(720, 440, "Recovery Position, labeled diagram", s);
+    }
+
+    /* ---------------- KNOTS ---------------- */
+    function ropePath(d, col, w) {
+      w = w || 9;
+      return '<path d="' + d + '" fill="none" stroke="#78350f" stroke-width="' + (w + 3) + '" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '<path d="' + d + '" fill="none" stroke="' + (col || C.orangeSoft) + '" stroke-width="' + w + '" stroke-linecap="round" stroke-linejoin="round"/>';
+    }
+    function knots() {
+      let s = "";
+      const panels = [[10, 10], [365, 10], [10, 270], [365, 270]];
+      panels.forEach(([x, y]) => { s += '<rect x="' + x + '" y="' + y + '" width="345" height="250" rx="10" fill="#0e151d" stroke="#2a3544" stroke-width="1.5"/>'; });
+      const R2 = "#7dd3fc";
+      // Bowline
+      {
+        s += tag(182, 32, "BOWLINE");
+        s += ropePath("M176 50 L176 118");
+        s += ropePath("M176 118 C140 118 132 150 160 156 C186 160 196 140 184 124", R2, 8);
+        s += ropePath("M176 118 C214 120 214 156 190 160");
+        s += ropePath("M170 156 C150 190 140 214 150 236 C176 252 214 236 206 210 C200 190 184 184 178 170", C.orangeSoft);
+        s += ropePath("M150 236 C120 244 80 240 50 232");
+        s += lab(24, 100, 176, 84, "Standing part", { a: "start", lx: 120, ly: 100, size: 13 });
+        s += lab(330, 220, 206, 222, ["Fixed loop —", "won't slip"], { a: "end", lx: 250, ly: 222, size: 13 });
+        s += tag(182, 246, "non-slip loop", { color: C.dim, size: 13 });
+      }
+      // Clove hitch
+      {
+        s += tag(537, 32, "CLOVE HITCH");
+        s += '<rect x="520" y="50" width="34" height="200" rx="8" fill="' + C.woodDark + '" stroke="' + C.wood + '" stroke-width="2"/>';
+        s += ropePath("M400 80 C460 70 520 80 540 96 C566 116 560 140 536 140 C512 140 506 116 530 104", C.orangeSoft, 8);
+        s += ropePath("M536 140 C560 150 566 184 540 192 C512 200 506 170 528 160", C.orangeSoft, 8);
+        s += ropePath("M540 192 C520 210 470 216 400 214", C.orangeSoft, 8);
+        s += lab(380, 60, 470, 76, "Rope", { a: "start", lx: 420, ly: 62, size: 13 });
+        s += lab(700, 232, 546, 236, "Post / tree", { a: "end", lx: 620, ly: 232, size: 13 });
+        s += tag(455, 150, "two turns", { color: C.dim, size: 13 });
+      }
+      // Taut-line hitch
+      {
+        s += tag(182, 292, "TAUT-LINE HITCH");
+        s += ropePath("M40 350 L330 350", R2, 7);
+        s += ropePath("M60 470 C60 410 90 360 120 350", C.orangeSoft, 8);
+        s += ropePath("M120 350 C150 336 170 336 176 350 C182 364 160 368 146 356", C.orangeSoft, 7);
+        s += ropePath("M150 344 C176 330 196 332 200 350 C204 366 182 370 170 356", C.orangeSoft, 7);
+        s += ropePath("M196 344 C214 334 230 338 230 350 C230 362 214 366 200 356", C.orangeSoft, 7);
+        s += ropePath("M226 350 C250 380 230 410 200 400 C176 392 190 366 214 372", C.orangeSoft, 7);
+        s += '<path d="M250 326 H310" stroke="' + C.orange + '" stroke-width="2.5" marker-end="url(#ifdAhO)"/><path d="M310 378 H250" stroke="' + C.orange + '" stroke-width="2.5" marker-end="url(#ifdAhO)"/>';
+        s += lab(24, 440, 62, 440, "To tent / tarp", { a: "start", lx: 58, ly: 446, size: 13 });
+        s += lab(330, 430, 240, 350, ["Slides to adjust,", "grips under load"], { a: "end", lx: 300, ly: 424, size: 13 });
+        s += tag(280, 316, "slide", { color: C.orange, size: 12 });
+      }
+      // Square knot
+      {
+        s += tag(537, 292, "SQUARE KNOT");
+        s += ropePath("M400 340 C450 330 470 350 500 360 C530 370 560 350 590 340 C620 330 640 340 680 336", C.orangeSoft, 8);
+        s += ropePath("M400 410 C450 420 470 390 500 376 C530 362 560 390 590 404 C620 416 650 410 680 414", R2, 8);
+        s += ropePath("M500 360 C520 350 540 352 548 366", C.orangeSoft, 8);
+        s += ropePath("M500 376 C520 388 540 386 548 372", R2, 8);
+        s += lab(384, 316, 440, 336, "Rope A", { a: "start", lx: 420, ly: 318, size: 13, color: C.orangeSoft });
+        s += lab(384, 440, 440, 414, "Rope B", { a: "start", lx: 420, ly: 438, size: 13, color: R2 });
+        s += lab(700, 470, 524, 370, ["Joins two ropes", "of equal size"], { a: "end", lx: 640, ly: 466, size: 13 });
+      }
+      return svg(720, 530, "4 Essential Survival Knots: Bowline, Clove Hitch, Taut-Line Hitch, Square Knot", s);
+    }
+
+    /* ---------------- NAVIGATION ---------------- */
+    function navigation() {
+      let s = "";
+      s += '<line x1="360" y1="20" x2="360" y2="470" stroke="#2a3544" stroke-width="2" stroke-dasharray="6 6"/>';
+      // Left: shadow stick
+      s += tag(180, 30, "SHADOW-STICK METHOD");
+      s += ground(400, 20, 340);
+      s += '<circle cx="60" cy="90" r="20" fill="' + C.fireCore + '" stroke="' + C.orange + '" stroke-width="2.5"/>';
+      s += log(180, 400, 180, 230, 7); // stick
+      // shadows: morning shadow to west (left), afternoon to east (right)
+      s += '<path d="M180 400 L70 370" stroke="#475569" stroke-width="10" stroke-linecap="round" opacity=".9"/>';
+      s += '<path d="M180 400 L296 372" stroke="#64748b" stroke-width="10" stroke-linecap="round" opacity=".9"/>';
+      s += '<circle cx="70" cy="370" r="6" fill="' + C.orange + '"/><circle cx="296" cy="372" r="6" fill="' + C.orange + '"/>';
+      s += '<line x1="52" y1="420" x2="316" y2="420" stroke="' + C.line + '" stroke-width="2.5"/>';
+      s += '<text x="40" y="426" font-size="18" font-weight="800" fill="' + C.orange + '">W</text>';
+      s += '<text x="322" y="426" font-size="18" font-weight="800" fill="' + C.orange + '">E</text>';
+      s += '<path d="M180 420 V456" stroke="' + C.line + '" stroke-width="2.5" marker-end="url(#ifdAhL)"/>';
+      s += '<text x="180" y="474" font-size="16" font-weight="800" text-anchor="middle" fill="' + C.line + '">S</text>';
+      s += '<path d="M180 420 V404" stroke="' + C.line + '" stroke-width="2.5"/>';
+      s += '<text x="196" y="414" font-size="16" font-weight="800" fill="' + C.line + '">N</text>';
+      s += lab(110, 200, 180, 236, "Stick", { a: "middle", lx: 120, ly: 206 });
+      s += lab(20, 320, 70, 370, ["1st Shadow Tip", "= West"], { a: "start", lx: 60, ly: 326 });
+      s += lab(340, 300, 296, 372, ["2nd Shadow Tip", "= East"], { a: "end", lx: 330, ly: 306 });
+      s += '<text x="180" y="150" font-size="12.5" font-weight="600" text-anchor="middle" fill="' + C.dim + '">Mark tip in morning, again</text>';
+      s += '<text x="180" y="166" font-size="12.5" font-weight="600" text-anchor="middle" fill="' + C.dim + '">15–20 min later</text>';
+      // Right: Polaris
+      s += tag(540, 30, "FINDING NORTH STAR (POLARIS)");
+      const star = (x, y, r, col) => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + (col || "#f8fafc") + '"/>';
+      // Big Dipper
+      const dip = [[420, 330], [470, 322], [512, 300], [548, 270], [556, 222], [612, 214], [624, 262], [556, 270]];
+      const edges = [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7], [7, 3]];
+      edges.forEach(([a, b]) => { s += '<line x1="' + dip[a][0] + '" y1="' + dip[a][1] + '" x2="' + dip[b][0] + '" y2="' + dip[b][1] + '" stroke="#64748b" stroke-width="1.8"/>'; });
+      dip.forEach((p, i) => { s += star(p[0], p[1], (i === 4 || i === 5) ? 6 : 4.5); });
+      // pointer line from the two outer bowl stars up to Polaris
+      s += '<line x1="556" y1="222" x2="612" y2="92" stroke="' + C.orange + '" stroke-width="2" stroke-dasharray="7 6"/>';
+      s += star(614, 86, 11, C.orangeSoft);
+      s += '<path d="M614 66 V50 M614 106 V122 M594 86 H578 M634 86 H650" stroke="' + C.orangeSoft + '" stroke-width="2"/>';
+      // Little dipper hint
+      s += '<path d="M614 86 L650 120 L684 112 L676 150 L640 150" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="3 4"/>';
+      s += lab(380, 120, 556, 222, ["Big Dipper", "Pointer Stars"], { a: "start", lx: 470, ly: 126 });
+      s += lab(700, 150, 622, 90, ["→ Polaris", "(true north)"], { a: "end", lx: 690, ly: 150, color: C.orangeSoft });
+      s += '<text x="540" y="440" font-size="12.5" font-weight="600" text-anchor="middle" fill="' + C.dim + '">Pointer stars line up with Polaris,</text>';
+      s += '<text x="540" y="456" font-size="12.5" font-weight="600" text-anchor="middle" fill="' + C.dim + '">about 5× the gap between them</text>';
+      return svg(720, 490, "Shadow-Stick Direction Finding and North Star (Polaris), labeled diagram", s);
+    }
+
+    /* ---------------- PERIMETER ---------------- */
+    function perimeter() {
+      let s = "";
+      s += '<line x1="360" y1="20" x2="360" y2="490" stroke="#2a3544" stroke-width="2" stroke-dasharray="6 6"/>';
+      // Left: perimeter alert line (top view / side)
+      s += tag(180, 30, "PERIMETER ALERT LINE");
+      s += ground(380, 20, 340);
+      // tent/shelter
+      s += '<polygon points="140,380 230,280 320,380" fill="#1f3a4d" stroke="' + C.water + '" stroke-width="2.5"/>';
+      s += '<polygon points="206,380 230,330 254,380" fill="#0b1118"/>';
+      // stakes
+      s += log(60, 380, 60, 320, 6) + log(120, 380, 120, 326, 6);
+      // trip line at ankle height
+      s += '<path d="M20 352 L60 350 L120 354 L138 352" stroke="' + C.orangeSoft + '" stroke-width="2.5" stroke-dasharray="0"/>';
+      s += '<line x1="20" y1="352" x2="140" y2="352" stroke="' + C.orangeSoft + '" stroke-width="2.5"/>';
+      // hanging cans/bells
+      const cans = [[40, 352], [90, 353]];
+      cans.forEach(([x, y]) => {
+        s += '<line x1="' + x + '" y1="' + y + '" x2="' + x + '" y2="' + (y + 10) + '" stroke="' + C.line + '" stroke-width="1.5"/>';
+        s += '<path d="M' + (x - 7) + " " + (y + 10) + " h14 v16 h-14 Z\" fill=\"#cbd5e1\" stroke=\"#475569\" stroke-width=\"1.5\"/>";
+      });
+      // bell
+      s += '<line x1="112" y1="354" x2="112" y2="362" stroke="' + C.line + '" stroke-width="1.5"/>';
+      s += '<path d="M104 378 Q104 362 112 362 Q120 362 120 378 Z" fill="' + C.fireCore + '" stroke="#a16207" stroke-width="1.5"/>';
+      // ankle height marker
+      s += '<line x1="30" y1="380" x2="30" y2="352" stroke="' + C.orange + '" stroke-width="1.5"/>';
+      // intruder foot
+      s += '<path d="M24 330 q10 -14 26 -8 l4 10 l-30 6 Z" fill="' + C.skin + '" opacity=".0"/>';
+      s += lab(20, 250, 60, 352, ["Ankle-Height", "Trip Line"], { a: "start", lx: 60, ly: 256 });
+      s += lab(20, 440, 90, 372, ["Bell / Can", "Noise Makers"], { a: "start", lx: 60, ly: 434 });
+      s += lab(250, 250, 120, 330, "Anchor Stakes", { a: "middle", lx: 220, ly: 256 });
+      s += lab(300, 440, 236, 360, "Camp / Shelter", { a: "middle", lx: 280, ly: 434, color: C.dim });
+      // Right: door barricade (side cross-section)
+      s += tag(540, 30, "DOOR BARRICADE");
+      // floor
+      s += ground(440, 380, 700);
+      // wall + door frame
+      s += '<rect x="470" y="70" width="26" height="370" fill="#334155" stroke="' + C.line + '" stroke-width="2"/>';
+      s += '<rect x="496" y="90" width="16" height="350" fill="' + C.woodDark + '" stroke="' + C.wood + '" stroke-width="2"/>';
+      s += '<rect x="470" y="60" width="42" height="14" fill="#334155" stroke="' + C.line + '" stroke-width="2"/>';
+      // door knob
+      s += '<circle cx="508" cy="250" r="4" fill="' + C.fireCore + '"/>';
+      // wedge
+      s += '<polygon points="512,440 580,440 512,414" fill="' + C.wood + '" stroke="' + C.woodDark + '" stroke-width="2.5"/>';
+      // furniture brace (dresser) pushed against door
+      s += '<rect x="580" y="300" width="110" height="140" fill="#5b3a24" stroke="' + C.wood + '" stroke-width="2.5"/>';
+      for (let y = 326; y < 440; y += 34) { s += '<rect x="592" y="' + y + '" width="86" height="24" rx="3" fill="#6f4a2e" stroke="' + C.wood + '" stroke-width="1.5"/><circle cx="635" cy="' + (y + 12) + '" r="3" fill="' + C.fireCore + '"/>'; }
+      // force arrow from outside
+      s += '<path d="M390 250 H462" stroke="' + C.red + '" stroke-width="4" marker-end="url(#ifdAhR)"/>';
+      s += '<text x="424" y="232" font-size="13" font-weight="700" text-anchor="middle" fill="' + C.red + '">push</text>';
+      s += lab(560, 120, 504, 200, "Door", { a: "middle", lx: 540, ly: 126 });
+      s += lab(560, 470 - 0, 548, 432, "Door Wedge", { a: "middle", lx: 556, ly: 462 });
+      s += lab(700, 200, 640, 300, ["Furniture Brace", "(heavy dresser)"], { a: "end", lx: 690, ly: 206 });
+      s += '<text x="424" y="290" font-size="12" font-weight="700" text-anchor="middle" fill="' + C.dim + '">outside</text>';
+      s += '<text x="640" y="470" font-size="12" font-weight="700" text-anchor="middle" fill="' + C.dim + '">inside</text>';
+      return svg(720, 500, "Perimeter Alert Line and Door Barricade, labeled diagram", s);
+    }
+
+    /* ---------------- catalog + matching ---------------- */
+    const DIAGRAMS = {
+      leanto: { title: "Lean-To Shelter", draw: leanTo },
+      debris: { title: "Debris Hut (Cold Weather)", draw: debrisHut },
+      aframe: { title: "A-Frame Tarp / Poncho Shelter", draw: aFrameTarp, walk: "shelter", walkName: "A-Frame Tarp Shelter" },
+      snow: { title: "Snow Cave / Quinzhee", draw: snowCave },
+      firelays: { title: "4 Core Fire Lays: Teepee, Log Cabin, Lean-To Fire & Dakota Fire Hole", draw: fireLays, walk: "dakota-fire", walkName: "Dakota Fire Hole" },
+      solar: { title: "Solar Still", draw: solarStill },
+      filter: { title: "3-Layer Improvised Water Filter", draw: waterFilter, walk: "waterfilter", walkName: "DIY Layered Water Filter" },
+      tourniquet: { title: "Tourniquet Placement", draw: tourniquet, walk: "tourniquet", walkName: "Tourniquet & Wound Packing" },
+      recovery: { title: "Recovery Position", draw: recovery },
+      knots: { title: "4 Essential Survival Knots: Bowline, Clove Hitch, Taut-Line Hitch & Square Knot", draw: knots, walk: "bowline", walkName: "Bowline Knot" },
+      nav: { title: "Shadow-Stick Direction & North Star (Polaris)", draw: navigation },
+      perimeter: { title: "Perimeter Alert Line & Door Barricade", draw: perimeter, walk: "perimeter-line", walkName: "Perimeter Alert Noise Line" }
+    };
+    const TOPICS = {
+      shelter: ["leanto", "debris", "aframe", "snow"],
+      fire: ["firelays"],
+      water: ["solar", "filter"],
+      medical: ["tourniquet", "recovery"],
+      knots: ["knots"],
+      nav: ["nav"],
+      perimeter: ["perimeter"]
+    };
+
+    function topicsFor(g, s) {
+      const st = String(s.title || "").toLowerCase();
+      const gt = String(g.title || "").toLowerCase();
+      const gid = String(g.id || "");
+      const sid = String(s.id || "");
+      const both = st + " | " + gt;
+      const out = [];
+      const add = t => { if (!out.includes(t)) out.push(t); };
+      // Shelter (not "shelter-in-place" chemical guidance)
+      if ((/shelter/.test(st) || (/shelter/.test(gt) && !/power outage/.test(st))) && !/shelter-in-place/.test(both)) add("shelter");
+      if (sid === "fm21-76-sec-15") add("shelter"); // cold weather survival covers snow shelters
+      // Fire
+      if (/\bfire/.test(st) && !/wildfire|firearm/.test(st)) add("fire");
+      if (sid === "hack-sec-6") add("fire");
+      // Water (procurement / purification / storage)
+      if (/\bwater\b/.test(st) && !/crossing|flood|shut-off|high water/.test(st)) add("water");
+      if (/food and water in an emergency/.test(gt)) add("water");
+      if (sid === "wallet-sec-4") add("water");
+      // First aid / medical
+      if (/first aid|medicine|medical|bleed|cpr|trauma|wound|fracture/.test(st)) add("medical");
+      if (gid === "us-army-fm4-25-11" || gid === "field-medical-dental") add("medical");
+      // Knots
+      if (/knot|rope|lashing|cordage/.test(st)) add("knots");
+      // Navigation
+      if (/navigation|compass|direction finding|map reading/.test(both) && !/radio/.test(st)) add("nav");
+      if (sid === "hack-sec-7") add("nav");
+      // Perimeter / securing
+      if (gid === "securing-dwellings-perimeter" || /perimeter|securing|barricade/.test(st)) add("perimeter");
+      return out;
+    }
+
+    function diagramsFor(g, s) {
+      const ids = [];
+      topicsFor(g, s).forEach(t => TOPICS[t].forEach(d => { if (!ids.includes(d)) ids.push(d); }));
+      return ids;
+    }
+
+    /* ---------------- lightbox ---------------- */
+    let lb = null, lbZoom = false, lastFocus = null;
+    function ensureLightbox() {
+      if (lb) return lb;
+      lb = document.createElement("div");
+      lb.className = "ifd-lightbox"; lb.id = "ifdLightbox"; lb.setAttribute("role", "dialog"); lb.setAttribute("aria-modal", "true"); lb.setAttribute("aria-label", "Enlarged diagram");
+      lb.innerHTML = '<div class="ifd-lb-bar"><span class="ifd-lb-title"></span><button type="button" class="ifd-lb-btn ifd-lb-zoom" aria-label="Toggle zoom">＋</button><button type="button" class="ifd-lb-btn ifd-lb-close">✕ Close</button></div>' +
+        '<div class="ifd-lb-stage"><div class="ifd-lb-inner"></div></div>' +
+        '<div class="ifd-lb-hint">Scroll / drag to pan • tap ＋ to zoom further • ✕ or Esc to close</div>';
+      document.body.appendChild(lb);
+      lb.querySelector(".ifd-lb-close").addEventListener("click", closeLightbox);
+      lb.querySelector(".ifd-lb-zoom").addEventListener("click", () => setZoom(!lbZoom));
+      lb.querySelector(".ifd-lb-stage").addEventListener("click", e => { if (e.target === e.currentTarget) closeLightbox(); });
+      document.addEventListener("keydown", e => { if (e.key === "Escape" && lb.classList.contains("show")) closeLightbox(); });
+      return lb;
+    }
+    function centerLightbox() {
+      const st = lb.querySelector(".ifd-lb-stage");
+      requestAnimationFrame(() => { st.scrollLeft = Math.max(0, (st.scrollWidth - st.clientWidth) / 2); st.scrollTop = Math.max(0, (st.scrollHeight - st.clientHeight) / 2); });
+    }
+    function setZoom(on) {
+      lbZoom = !!on;
+      lb.querySelector(".ifd-lb-inner").classList.toggle("zoomed", lbZoom);
+      centerLightbox();
+      lb.querySelector(".ifd-lb-zoom").textContent = lbZoom ? "－" : "＋";
+    }
+    function openLightbox(id) {
+      const d = DIAGRAMS[id]; if (!d) return;
+      ensureLightbox();
+      lastFocus = document.activeElement;
+      lb.querySelector(".ifd-lb-title").textContent = d.title;
+      lb.querySelector(".ifd-lb-inner").innerHTML = d.draw();
+      setZoom(false);
+      lb.classList.add("show"); document.body.classList.add("ifd-lb-open");
+      centerLightbox();
+      lb.querySelector(".ifd-lb-close").focus();
+    }
+    function closeLightbox() {
+      if (!lb) return;
+      lb.classList.remove("show"); document.body.classList.remove("ifd-lb-open");
+      lb.querySelector(".ifd-lb-inner").innerHTML = "";
+      try { if (lastFocus && lastFocus.focus) lastFocus.focus(); } catch (e) {}
+    }
+
+    function openWalkthrough(guideId) {
+      closeLightbox();
+      const tab = document.querySelector('.tab-btn[data-tab="visuals"]');
+      if (tab) tab.click();
+      const card = document.querySelector('#diagGallery .diag-card[data-guide="' + guideId + '"]');
+      if (card) card.click();
+      else { const gc = document.getElementById("guideCard"); if (gc) gc.scrollIntoView({ behavior: "smooth", block: "start" }); }
+    }
+
+    /* ---------------- insert into Library reader ---------------- */
+    function buildCard(ids) {
+      const card = document.createElement("section");
+      card.className = "ifd-card"; card.id = "ifdCard"; card.setAttribute("aria-label", "Illustrated Field Diagrams");
+      let h = '<div class="ifd-head"><span class="ifd-title">🖼️ Illustrated Field Diagrams</span><span class="ifd-sub">' + ids.length + ' labeled diagram' + (ids.length === 1 ? "" : "s") + ' • tap any picture to enlarge</span></div>';
+      h += '<div class="ifd-grid' + (ids.length > 1 ? " ifd-multi" : "") + '">';
+      ids.forEach((id, i) => {
+        const d = DIAGRAMS[id];
+        h += '<figure class="ifd-fig" data-ifd="' + id + '">' +
+          '<div class="ifd-fig-head"><span class="ifd-num">' + (i + 1) + '</span><span class="ifd-fig-title">' + esc(d.title) + '</span><button type="button" class="ifd-open" data-ifd-open="' + id + '" aria-label="Enlarge ' + esc(d.title) + '">⤢ Enlarge</button></div>' +
+          '<div class="ifd-svgwrap" data-ifd-open="' + id + '" role="button" tabindex="0" aria-label="Tap to enlarge: ' + esc(d.title) + '">' + d.draw() + "</div>" +
+          '<figcaption class="ifd-cap"><span>Tap the diagram to zoom in full-screen</span>' +
+          (d.walk ? '<button type="button" class="ifd-walk" data-ifd-walk="' + d.walk + '">Open Interactive Walkthrough →</button>' : "") +
+          "</figcaption></figure>";
+      });
+      h += "</div>";
+      card.innerHTML = h;
+      card.addEventListener("click", e => {
+        const op = e.target.closest("[data-ifd-open]");
+        if (op) { openLightbox(op.dataset.ifdOpen); return; }
+        const wk = e.target.closest("[data-ifd-walk]");
+        if (wk) openWalkthrough(wk.dataset.ifdWalk);
+      });
+      card.addEventListener("keydown", e => {
+        if ((e.key === "Enter" || e.key === " ") && e.target.matches(".ifd-svgwrap")) { e.preventDefault(); openLightbox(e.target.dataset.ifdOpen); }
+      });
+      return card;
+    }
+
+    function insert(g, s) {
+      const rc = document.getElementById("readerContent");
+      if (!rc) return [];
+      const old = rc.querySelector("#ifdCard"); if (old) old.remove();
+      const ids = diagramsFor(g, s);
+      if (!ids.length) return ids;
+      const title = rc.querySelector(".reader-title");
+      const body = rc.querySelector(".reader-body");
+      const card = buildCard(ids);
+      if (title) title.insertAdjacentElement("afterend", card);
+      else if (body) body.insertAdjacentElement("beforebegin", card);
+      else rc.appendChild(card);
+      return ids;
+    }
+
+    window.ArkFieldDiagrams = { insert, topicsFor, diagramsFor, open: openLightbox, close: closeLightbox, ids: () => Object.keys(DIAGRAMS), svg: id => DIAGRAMS[id] ? DIAGRAMS[id].draw() : "" };
+  })();
 
 </script>
 </body>
