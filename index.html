@@ -1524,6 +1524,13 @@
   body.night-vision .radio-freq-grid b { color: #ff4d4d; }
   @media print { .hub-bar, .chat-back-row, .ql-grid { display: none !important; } }
 
+  /* ACE-36: keep the sidebar offline status card fully inside the rail with clean padding */
+  .rail { overflow-x: hidden; }
+  .rail-foot, .rail-status { max-width: 100%; box-sizing: border-box; min-width: 0; }
+  .rail-status { padding: 10px 12px; margin-left: 0; }
+  .rail-status .rs-top, .rail-status .rs-sub { padding-left: 0; margin-left: 0; overflow-wrap: anywhere; }
+  .rail-status .rs-sub { line-height: 1.4; text-wrap: balance; }
+
 </style>
 </head>
 <body>
