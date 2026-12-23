@@ -191,6 +191,43 @@
     th:first-child, td:first-child { width: 40%; }
   }
 
+  /* ACE-38: 5-bullet summary card + pre-order buy box */
+  .buy-area { position: relative; margin-top: 40px; }
+  .buy-card { max-width: 620px; margin: 0 auto; background: linear-gradient(180deg, #151821, #101219); border: 1px solid var(--border2); border-radius: 22px; overflow: hidden; box-shadow: 0 30px 70px rgba(0,0,0,.5), 0 0 0 1px rgba(249,115,22,.08); }
+  .sum-list { list-style: none; margin: 0; padding: 8px 0; }
+  .sum-list li { display: flex; gap: 12px; align-items: flex-start; padding: 13px 18px; font-size: 15px; color: #c9ced9; line-height: 1.45; border-bottom: 1px solid rgba(255,255,255,.04); }
+  .sum-list li:last-child { border-bottom: none; }
+  .sum-list li b { color: var(--text); font-weight: 800; }
+  .sum-list .ck { flex: 0 0 auto; width: 22px; height: 22px; margin-top: 1px; border-radius: 50%; display: grid; place-items: center; background: rgba(249,115,22,.14); border: 1px solid rgba(249,115,22,.4); color: var(--orange-b); font-size: 12px; font-weight: 900; }
+  .sum-list li.hl-row { background: linear-gradient(90deg, rgba(249,115,22,.14), rgba(249,115,22,.04)); border-top: 1px solid rgba(249,115,22,.25); border-bottom: 1px solid rgba(249,115,22,.25); }
+  .sum-list li.hl-row .ck { background: linear-gradient(135deg, var(--orange-b), var(--orange-d)); color: #160a02; border-color: transparent; }
+  .buy-box { padding: 18px; background: #0c0e13; border-top: 1px solid var(--border); }
+  .pre-line { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--orange-b); margin-bottom: 14px; }
+  .pre-line i { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); display: inline-block; }
+  .qty-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+  .qty-label { font-size: 14px; font-weight: 700; color: #d5d9e2; }
+  .qty-label small { display: block; font-weight: 600; font-size: 12px; color: var(--green); margin-top: 2px; min-height: 16px; }
+  .qty { display: inline-flex; align-items: center; border: 1px solid var(--border2); border-radius: 12px; background: var(--card); overflow: hidden; }
+  .qty button { width: 46px; height: 46px; border: none; background: transparent; color: var(--text); font-size: 22px; font-weight: 700; cursor: pointer; font-family: inherit; }
+  .qty button:hover:not(:disabled) { background: rgba(249,115,22,.14); color: var(--orange-b); }
+  .qty button:disabled { opacity: .35; cursor: default; }
+  .qty output { min-width: 44px; text-align: center; font-size: 18px; font-weight: 800; border-left: 1px solid var(--border); border-right: 1px solid var(--border); line-height: 46px; }
+  .price-line { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+  .price-line .pl-label { font-size: 14px; color: var(--muted); font-weight: 600; }
+  .price-line .pl-val { display: flex; align-items: baseline; gap: 8px; }
+  .price-line s { color: var(--dim); font-size: 15px; }
+  .price-line strong { font-size: 28px; font-weight: 900; letter-spacing: -.02em; }
+  .price-line .save { font-size: 12px; }
+  .buy-box .btn { width: 100%; padding: 16px 18px; font-size: 16px; letter-spacing: .02em; border-radius: 14px; }
+  .buy-box .btn + .btn { margin-top: 10px; }
+  .buy-trust { margin: 14px 0 0; text-align: center; font-size: 12.5px; color: var(--muted); font-weight: 600; }
+  @media (max-width: 420px) {
+    .sum-list li { padding: 12px 14px; font-size: 14.5px; }
+    .buy-box { padding: 16px 14px; }
+    .buy-box .btn { font-size: 15px; padding: 15px 12px; }
+  }
+  @media (min-width: 900px) { .buy-area { margin-top: 56px; } .buy-card { max-width: 680px; } .sum-list li { padding: 14px 24px; font-size: 15.5px; } .buy-box { padding: 22px 24px; } }
+
 </style>
 </head>
 <body>
@@ -242,6 +279,36 @@
         </div>
         <div class="float-card fc1">🤖 <span>Local AI <b>· Offline</b></span></div>
         <div class="float-card fc2">👨‍👩‍👧 <span>Family Plan <b>· Printable</b></span></div>
+      </div>
+    </div>
+
+    <div class="buy-area" id="preorder">
+      <div class="buy-card">
+        <ul class="sum-list" aria-label="ArkStick summary">
+          <li><span class="ck" aria-hidden="true">✓</span><span><b>Local Offline AI:</b> Private, local chat with cited sources — zero internet, zero tracking</span></li>
+          <li><span class="ck" aria-hidden="true">✓</span><span><b>Offline Maps, Topo, Satellite &amp; Hiking Trails:</b> Pin Planner + Step-1 "Download My Area"</span></li>
+          <li><span class="ck" aria-hidden="true">✓</span><span><b>Family Plan, Checklists &amp; 5-Color Highlights:</b> Interactive, duplicatable, shareable &amp; printable</span></li>
+          <li><span class="ck" aria-hidden="true">✓</span><span><b>27 Illustrated Guides &amp; Labeled Field Diagrams:</b> Shelters, First Aid, Water, Navigation &amp; Survival Hacks</span></li>
+          <li class="hl-row"><span class="ck" aria-hidden="true">✓</span><span><b>Rugged 128 GB Dual USB-C &amp; USB-A Drive:</b> Includes Faraday EMP Pouch &amp; IP67 Waterproof Case</span></li>
+        </ul>
+        <div class="buy-box">
+          <div class="pre-line"><i></i> Pre-Order · Free US Shipping</div>
+          <div class="qty-row">
+            <div class="qty-label">Quantity<small id="qtyNote"></small></div>
+            <div class="qty" role="group" aria-label="Quantity">
+              <button type="button" id="qtyMinus" aria-label="Decrease quantity">−</button>
+              <output id="qtyVal" aria-live="polite">1</output>
+              <button type="button" id="qtyPlus" aria-label="Increase quantity">+</button>
+            </div>
+          </div>
+          <div class="price-line">
+            <span class="pl-label">Total · one-time</span>
+            <span class="pl-val"><s id="priceWas" hidden></s><strong id="priceNow">$129.00</strong><span class="save" id="priceSave" hidden></span></span>
+          </div>
+          <button class="btn btn-primary" type="button" id="preorderBtn">PRE-ORDER ARKSTICK — $129.00</button>
+          <a class="btn btn-ghost" href="./index.html">TRY LIVE DEMO FIRST →</a>
+          <p class="buy-trust">🔒 Encrypted Stripe Checkout · Free US Shipping · No Subscriptions</p>
+        </div>
       </div>
     </div>
   </section>
@@ -461,6 +528,64 @@
   });
   modal.addEventListener("click", function (e) { if (e.target === modal) closeModal(); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && modal.classList.contains("open")) closeModal(); });
+
+
+  // ACE-38: quantity selector + pre-order buy box
+  var QTY_MAX = 10;
+  var qty = 1;
+  function priceForQty(q) {
+    var threes = Math.floor(q / 3), rem = q % 3;
+    var total = threes * 299 + (rem === 2 ? 219 : rem === 1 ? 129 : 0);
+    return { total: total, full: q * 129 };
+  }
+  function fmt(n) { return "$" + n.toFixed(2); }
+  function bundleNameForQty(q) {
+    if (q === 1) return "1 Stick — Essential";
+    if (q === 2) return "2 Sticks — Home + Vehicle";
+    if (q === 3) return "3 Sticks — Whole Family";
+    return q + " Sticks";
+  }
+  function renderQty() {
+    var pr = priceForQty(qty);
+    document.getElementById("qtyVal").textContent = String(qty);
+    document.getElementById("qtyMinus").disabled = qty <= 1;
+    document.getElementById("qtyPlus").disabled = qty >= QTY_MAX;
+    document.getElementById("priceNow").textContent = fmt(pr.total);
+    var was = document.getElementById("priceWas"), save = document.getElementById("priceSave"), note = document.getElementById("qtyNote");
+    if (pr.full > pr.total) {
+      was.hidden = false; was.textContent = fmt(pr.full);
+      save.hidden = false; save.textContent = "Save $" + (pr.full - pr.total);
+      note.textContent = qty === 2 ? "Home + Vehicle bundle price" : qty === 3 ? "Whole Family bundle price · Priority Shipping" : "Bundle pricing applied";
+    } else {
+      was.hidden = true; save.hidden = true; note.textContent = "";
+    }
+    document.getElementById("preorderBtn").textContent = "PRE-ORDER ARKSTICK — " + fmt(pr.total);
+  }
+  function openQtyModal(q) {
+    var pr = priceForQty(q);
+    lastFocus = document.activeElement;
+    title.textContent = "Pre-Order · " + bundleNameForQty(q);
+    var rows = [
+      ["Quantity", q + (q > 1 ? " sticks" : " stick")],
+      [q + "× 128GB Dual USB-A/C ArkStick" + (q > 1 ? "s" : ""), ""],
+      [q + "× Faraday Pouch" + (q > 1 ? "es" : ""), ""],
+      [q + "× IP67 Case" + (q > 1 ? "s" : ""), ""],
+      ["Free US Shipping", "Included"]
+    ];
+    if (q === 3 || (q > 3 && q % 3 === 0)) rows.push(["Priority Shipping", "Included"]);
+    if (pr.full > pr.total) rows.push(["Bundle savings", "−" + fmt(pr.full - pr.total)]);
+    var html = rows.map(function (r) { return '<div class="row"><span>' + esc(r[0]) + '</span><span class="p">' + esc(r[1]) + "</span></div>"; }).join("");
+    html += '<div class="row"><span>Total · One-time payment</span><span class="p">' + fmt(pr.total) + "</span></div>";
+    summary.innerHTML = html;
+    modal.querySelector(".notice").textContent = "Storefront Preview — Ready to connect to Shopify or Stripe checkout.";
+    modal.classList.add("open");
+    document.body.style.overflow = "hidden";
+    document.getElementById("modalClose").focus();
+  }
+  document.getElementById("qtyMinus").addEventListener("click", function () { if (qty > 1) { qty--; renderQty(); } });
+  document.getElementById("qtyPlus").addEventListener("click", function () { if (qty < QTY_MAX) { qty++; renderQty(); } });
+  document.getElementById("preorderBtn").addEventListener("click", function () { openQtyModal(qty); });
+  renderQty();
 
   document.getElementById("year").textContent = String(new Date().getFullYear());
 
