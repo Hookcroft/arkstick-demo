@@ -584,6 +584,23 @@
   }
   .wiki-offline h2 { font-size: 18px; margin-bottom: 10px; color: var(--accent); }
   .wiki-offline p { color: var(--muted); font-size: 14px; margin-bottom: 10px; }
+  .wiki-lib-details { background: var(--surface); border-bottom: 1px solid var(--border); }
+  .wiki-lib-details > summary { cursor: pointer; padding: 8px 16px; font-size: 12.5px; font-weight: 700; color: var(--accent-2, #fb923c); list-style-position: inside; }
+  .wiki-lib-details > summary:hover { color: var(--accent); }
+  .wiki-lib-details-body { padding: 0 16px 4px; max-height: 42vh; overflow-y: auto; }
+  .wiki-lib-details-web { border: 1px solid var(--border); border-radius: 12px; margin: 10px 16px 0; }
+  .wiki-lib-details-web .wiki-lib-details-body { max-height: none; }
+  body.night-vision .wiki-lib-details { background: #050101; border-color: #3a0b0b; }
+  body.night-vision .wiki-lib-details > summary { color: #ff4d4d; }
+  .wiki-offline { max-width: 820px; }
+  .wiki-libs { list-style: none; counter-reset: wlib; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; margin: 12px 0 14px; padding: 0; }
+  .wiki-lib { counter-increment: wlib; position: relative; display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; padding: 9px 10px 9px 34px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; }
+  .wiki-lib::before { content: counter(wlib); position: absolute; left: 10px; top: 9px; min-width: 17px; font-size: 11px; font-weight: 800; color: var(--accent-2, #fb923c); font-variant-numeric: tabular-nums; }
+  .wiki-lib-name { font-size: 13px; font-weight: 700; color: var(--text); }
+  .wiki-lib-desc { grid-column: 1 / -1; font-size: 11.5px; color: var(--muted); line-height: 1.35; }
+  .wiki-lib-size { font-size: 11px; font-weight: 700; color: var(--accent-2, #fb923c); white-space: nowrap; }
+  body.night-vision .wiki-lib { background: #050101; border-color: #3a0b0b; }
+  body.night-vision .wiki-lib::before, body.night-vision .wiki-lib-size { color: #ff4d4d; }
   .wiki-offline code { background: var(--surface-2); padding: 2px 6px; border-radius: 5px; font-family: var(--mono); color: var(--text); font-size: 12.5px; }
 
 
@@ -1946,14 +1963,75 @@
           <a class="wiki-btn primary" id="wikiOpenNew" href="#" target="_blank" rel="noopener">Open in New Tab ↗</a>
         </div>
       </div>
-      <iframe class="wiki-frame" id="wikiFrame" title="Offline Wikipedia & Medicine (Kiwix)"></iframe>
+      <details class="wiki-lib-details" id="wikiLibDetails">
+        <summary>📚 15 offline libraries on the ArkStick USB (about 14.6 GB) — tap to see the list</summary>
+        <div class="wiki-lib-details-body">
+        <ol class="wiki-libs" aria-label="Offline Kiwix libraries on the ArkStick USB">
+          <li class="wiki-lib"><span class="wiki-lib-name">Simple English Wikipedia</span><span class="wiki-lib-desc">General knowledge in plain English</span><span class="wiki-lib-size">1.09 GB</span></li>
+          <li class="wiki-lib"><span class="wiki-lib-name">WikiMed Medical Encyclopedia</span><span class="wiki-lib-desc">Medical articles from Wikipedia</span><span class="wiki-lib-size">1.05 GB</span></li>
+          <li class="wiki-lib"><span class="wiki-lib-name">MDWiki Medical Encyclopedia</span><span class="wiki-lib-desc">WikiProject Medicine medical reference</span><span class="wiki-lib-size">2.30 GB</span></li>
+          <li class="wiki-lib"><span class="wiki-lib-name">Military Medicine Manuals</span><span class="wiki-lib-desc">U.S. military field &amp; medical manuals</span><span class="wiki-lib-size">65 MB</span></li>
+          <li class="wiki-lib"><span class="wiki-lib-name">Ready.gov</span><span class="wiki-lib-desc">Official U.S. disaster preparedness</span><span class="wiki-lib-size">2.06 GB</span></li>
+          <li class="wiki-lib"><span class="wiki-lib-name">USDA Complete Guide to Home Canning</span><span class="wiki-lib-desc">Safe home canning &amp; food preservation</span><span class="wiki-lib-size">20 MB</span></li>
+          <li class="wiki-lib"><span class="wiki-lib-name">Appropedia</span><span class="wiki-lib-desc">Sustainability, appropriate technology &amp; preparedness</span><span class="wiki-lib-size">582 MB</span></li>
+          <li class="wiki-lib"><span class="wiki-lib-name">Wikibooks</span><span class="wiki-lib-desc">Open textbooks incl. cooking, first aid &amp; survival</span><span class="wiki-lib-size">3.54 GB</span></li>
+          <li class="wiki-lib"><span class="wiki-lib-name">Gardenology</span><span class="wiki-lib-desc">Plant &amp; garden encyclopedia</span><span class="wiki-lib-size">114 MB</span></li>
+          <li class="wiki-lib"><span class="wiki-lib-name">Gardening &amp; Landscaping Q&amp;A</span><span class="wiki-lib-desc">Stack Exchange gardening answers</span><span class="wiki-lib-size">933 MB</span></li>
+          <li class="wiki-lib"><span class="wiki-lib-name">The Great Outdoors Q&amp;A</span><span class="wiki-lib-desc">Stack Exchange outdoor &amp; camping answers</span><span class="wiki-lib-size">142 MB</span></li>
+          <li class="wiki-lib"><span class="wiki-lib-name">Home Improvement / DIY Q&amp;A</span><span class="wiki-lib-desc">Stack Exchange repair &amp; DIY answers</span><span class="wiki-lib-size">2.09 GB</span></li>
+          <li class="wiki-lib"><span class="wiki-lib-name">Motor Vehicle Maintenance Q&amp;A</span><span class="wiki-lib-desc">Stack Exchange mechanics &amp; vehicle repair</span><span class="wiki-lib-size">342 MB</span></li>
+          <li class="wiki-lib"><span class="wiki-lib-name">Cooking Q&amp;A (Seasoned Advice)</span><span class="wiki-lib-desc">Stack Exchange cooking &amp; food answers</span><span class="wiki-lib-size">238 MB</span></li>
+          <li class="wiki-lib"><span class="wiki-lib-name">Sustainable Living Q&amp;A</span><span class="wiki-lib-desc">Stack Exchange off-grid &amp; sustainable living</span><span class="wiki-lib-size">28 MB</span></li>
+        </ol>
+        </div>
+      </details>
+      <iframe class="wiki-frame" id="wikiFrame" title="Offline Kiwix Libraries (Wikipedia, medical, preparedness &amp; more)"></iframe>
       <div class="wiki-offline" id="wikiOffline" style="display:none;">
-        <h2>Offline Wikipedia &amp; WikiMed (Kiwix)</h2>
-        <p>Your ArkStick USB includes <strong>Simple English Wikipedia</strong> and <strong>Wikipedia Medicine</strong> in <code>kiwix/</code>, served locally on port <code>8081</code> by <code>kiwix-serve</code>.</p>
+        <h2>Offline Knowledge Libraries (Kiwix)</h2>
+        <p>Your ArkStick USB includes <strong>15 offline libraries (about 14.6 GB)</strong> in <code>kiwix/</code>, served locally on port <code>8081</code> by <code>kiwix-serve</code>. Open the library list on the Kiwix home page to pick one, or search across all of them.</p>
+        <ol class="wiki-libs" aria-label="Offline Kiwix libraries on the ArkStick USB">
+          <li class="wiki-lib"><span class="wiki-lib-name">Simple English Wikipedia</span><span class="wiki-lib-desc">General knowledge in plain English</span><span class="wiki-lib-size">1.09 GB</span></li>
+          <li class="wiki-lib"><span class="wiki-lib-name">WikiMed Medical Encyclopedia</span><span class="wiki-lib-desc">Medical articles from Wikipedia</span><span class="wiki-lib-size">1.05 GB</span></li>
+          <li class="wiki-lib"><span class="wiki-lib-name">MDWiki Medical Encyclopedia</span><span class="wiki-lib-desc">WikiProject Medicine medical reference</span><span class="wiki-lib-size">2.30 GB</span></li>
+          <li class="wiki-lib"><span class="wiki-lib-name">Military Medicine Manuals</span><span class="wiki-lib-desc">U.S. military field &amp; medical manuals</span><span class="wiki-lib-size">65 MB</span></li>
+          <li class="wiki-lib"><span class="wiki-lib-name">Ready.gov</span><span class="wiki-lib-desc">Official U.S. disaster preparedness</span><span class="wiki-lib-size">2.06 GB</span></li>
+          <li class="wiki-lib"><span class="wiki-lib-name">USDA Complete Guide to Home Canning</span><span class="wiki-lib-desc">Safe home canning &amp; food preservation</span><span class="wiki-lib-size">20 MB</span></li>
+          <li class="wiki-lib"><span class="wiki-lib-name">Appropedia</span><span class="wiki-lib-desc">Sustainability, appropriate technology &amp; preparedness</span><span class="wiki-lib-size">582 MB</span></li>
+          <li class="wiki-lib"><span class="wiki-lib-name">Wikibooks</span><span class="wiki-lib-desc">Open textbooks incl. cooking, first aid &amp; survival</span><span class="wiki-lib-size">3.54 GB</span></li>
+          <li class="wiki-lib"><span class="wiki-lib-name">Gardenology</span><span class="wiki-lib-desc">Plant &amp; garden encyclopedia</span><span class="wiki-lib-size">114 MB</span></li>
+          <li class="wiki-lib"><span class="wiki-lib-name">Gardening &amp; Landscaping Q&amp;A</span><span class="wiki-lib-desc">Stack Exchange gardening answers</span><span class="wiki-lib-size">933 MB</span></li>
+          <li class="wiki-lib"><span class="wiki-lib-name">The Great Outdoors Q&amp;A</span><span class="wiki-lib-desc">Stack Exchange outdoor &amp; camping answers</span><span class="wiki-lib-size">142 MB</span></li>
+          <li class="wiki-lib"><span class="wiki-lib-name">Home Improvement / DIY Q&amp;A</span><span class="wiki-lib-desc">Stack Exchange repair &amp; DIY answers</span><span class="wiki-lib-size">2.09 GB</span></li>
+          <li class="wiki-lib"><span class="wiki-lib-name">Motor Vehicle Maintenance Q&amp;A</span><span class="wiki-lib-desc">Stack Exchange mechanics &amp; vehicle repair</span><span class="wiki-lib-size">342 MB</span></li>
+          <li class="wiki-lib"><span class="wiki-lib-name">Cooking Q&amp;A (Seasoned Advice)</span><span class="wiki-lib-desc">Stack Exchange cooking &amp; food answers</span><span class="wiki-lib-size">238 MB</span></li>
+          <li class="wiki-lib"><span class="wiki-lib-name">Sustainable Living Q&amp;A</span><span class="wiki-lib-desc">Stack Exchange off-grid &amp; sustainable living</span><span class="wiki-lib-size">28 MB</span></li>
+        </ol>
         <p>To browse offline Wikipedia here, start ArkStick using <code>START-WINDOWS.bat</code>, <code>START-MAC.command</code>, or the dedicated <code>START-WIKI-WINDOWS.bat</code> / <code>START-WIKI-MAC.command</code> launcher, then tap <strong>Reload</strong> above.</p>
       </div>
       <div class="wiki-web" id="wikiWeb" style="display:none;">
-        <div class="wiki-web-banner"><strong>Web Demo Mode</strong> — using live Wikipedia. On the ArkStick USB drive, this tab runs 100% offline from the built-in 2 GB Simple English &amp; Medical Wikipedia database.</div>
+        <div class="wiki-web-banner"><strong>Web Demo Mode</strong> — using live Wikipedia. On the ArkStick USB drive, this tab runs 100% offline from the built-in 15 Kiwix libraries (about 14.6 GB), including Simple English Wikipedia, medical encyclopedias, Ready.gov, Wikibooks and more.</div>
+        <details class="wiki-lib-details wiki-lib-details-web" open>
+          <summary>📚 The 15 offline Kiwix libraries included on the ArkStick USB</summary>
+          <div class="wiki-lib-details-body">
+        <ol class="wiki-libs" aria-label="Offline Kiwix libraries on the ArkStick USB">
+          <li class="wiki-lib"><span class="wiki-lib-name">Simple English Wikipedia</span><span class="wiki-lib-desc">General knowledge in plain English</span><span class="wiki-lib-size">1.09 GB</span></li>
+          <li class="wiki-lib"><span class="wiki-lib-name">WikiMed Medical Encyclopedia</span><span class="wiki-lib-desc">Medical articles from Wikipedia</span><span class="wiki-lib-size">1.05 GB</span></li>
+          <li class="wiki-lib"><span class="wiki-lib-name">MDWiki Medical Encyclopedia</span><span class="wiki-lib-desc">WikiProject Medicine medical reference</span><span class="wiki-lib-size">2.30 GB</span></li>
+          <li class="wiki-lib"><span class="wiki-lib-name">Military Medicine Manuals</span><span class="wiki-lib-desc">U.S. military field &amp; medical manuals</span><span class="wiki-lib-size">65 MB</span></li>
+          <li class="wiki-lib"><span class="wiki-lib-name">Ready.gov</span><span class="wiki-lib-desc">Official U.S. disaster preparedness</span><span class="wiki-lib-size">2.06 GB</span></li>
+          <li class="wiki-lib"><span class="wiki-lib-name">USDA Complete Guide to Home Canning</span><span class="wiki-lib-desc">Safe home canning &amp; food preservation</span><span class="wiki-lib-size">20 MB</span></li>
+          <li class="wiki-lib"><span class="wiki-lib-name">Appropedia</span><span class="wiki-lib-desc">Sustainability, appropriate technology &amp; preparedness</span><span class="wiki-lib-size">582 MB</span></li>
+          <li class="wiki-lib"><span class="wiki-lib-name">Wikibooks</span><span class="wiki-lib-desc">Open textbooks incl. cooking, first aid &amp; survival</span><span class="wiki-lib-size">3.54 GB</span></li>
+          <li class="wiki-lib"><span class="wiki-lib-name">Gardenology</span><span class="wiki-lib-desc">Plant &amp; garden encyclopedia</span><span class="wiki-lib-size">114 MB</span></li>
+          <li class="wiki-lib"><span class="wiki-lib-name">Gardening &amp; Landscaping Q&amp;A</span><span class="wiki-lib-desc">Stack Exchange gardening answers</span><span class="wiki-lib-size">933 MB</span></li>
+          <li class="wiki-lib"><span class="wiki-lib-name">The Great Outdoors Q&amp;A</span><span class="wiki-lib-desc">Stack Exchange outdoor &amp; camping answers</span><span class="wiki-lib-size">142 MB</span></li>
+          <li class="wiki-lib"><span class="wiki-lib-name">Home Improvement / DIY Q&amp;A</span><span class="wiki-lib-desc">Stack Exchange repair &amp; DIY answers</span><span class="wiki-lib-size">2.09 GB</span></li>
+          <li class="wiki-lib"><span class="wiki-lib-name">Motor Vehicle Maintenance Q&amp;A</span><span class="wiki-lib-desc">Stack Exchange mechanics &amp; vehicle repair</span><span class="wiki-lib-size">342 MB</span></li>
+          <li class="wiki-lib"><span class="wiki-lib-name">Cooking Q&amp;A (Seasoned Advice)</span><span class="wiki-lib-desc">Stack Exchange cooking &amp; food answers</span><span class="wiki-lib-size">238 MB</span></li>
+          <li class="wiki-lib"><span class="wiki-lib-name">Sustainable Living Q&amp;A</span><span class="wiki-lib-desc">Stack Exchange off-grid &amp; sustainable living</span><span class="wiki-lib-size">28 MB</span></li>
+        </ol>
+          </div>
+        </details>
         <div class="wiki-web-head">
           <h2>Simple English &amp; Medical Wikipedia Reader (Web Demo Mode)</h2>
           <form class="wiki-web-search" id="wikiWebForm" autocomplete="off">
@@ -4262,7 +4340,7 @@ function logs(x, y) {
       .then(() => {
         clearTimeout(t);
         if (dot) dot.className = "dot ok";
-        if (st) st.textContent = "Connected to Offline Wikipedia & WikiMed (" + WIKI_URL + ")";
+        if (st) st.textContent = "Connected to Offline Kiwix Libraries (" + WIKI_URL + ")";
         if (off) off.style.display = "none";
         if ($("wikiWeb")) $("wikiWeb").style.display = "none";
         if (openA) { openA.href = WIKI_URL; openA.style.display = ""; }
@@ -4744,7 +4822,7 @@ function logs(x, y) {
     chat: ["AI Survival Assistant", "Offline Qwen 2.5 • answers cite the bundled library"],
     library: ["Survival Library", "27 guides • 1,716 searchable passages • official PDFs"],
     visuals: ["Visual Diagrams & Videos", "18 step-by-step diagrams • English CPR video"],
-    wiki: ["Offline Wikipedia", "Simple English Wikipedia + Wikipedia Medicine (Kiwix)"],
+    wiki: ["Offline Wiki & Libraries", "15 offline Kiwix libraries • Wikipedia, medical, preparedness & more"],
     tools: ["Field Tools", "Morse code • radio & comms • conversions • PDF shelf • night vision"],
     guides: ["Guides", "All Guides • Visuals • Wiki — one place"],
     plan: ["Plan", "Family Emergency Plan & Interactive Checklists"],
