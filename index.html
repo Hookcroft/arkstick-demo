@@ -1657,6 +1657,98 @@
   body.night-vision .rk-offline { background: #120303; border-color: #7f1d1d; color: #ff6b6b; }
   body.night-vision .rk-sdr { border-color: #7f1d1d; background: #0a0202; }
   body.night-vision .rk-flag { border-color: #7f1d1d; color: #ff6b6b; }
+
+  /* ===== ACE-43: Offline Photo ID (Vision AI) ===== */
+  .pid-home-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .pid-home-btn { display: inline-flex; align-items: center; gap: 8px; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer;
+    padding: 10px 16px; border-radius: 12px; color: var(--accent-2, #fb923c); background: rgba(249,115,22,0.12);
+    border: 1.5px solid rgba(249,115,22,0.55); transition: background .15s, border-color .15s; }
+  .pid-home-btn:hover { background: rgba(249,115,22,0.22); border-color: var(--accent); }
+  .pid-home-btn small { font-weight: 600; color: var(--muted); font-size: 12px; }
+  .pid-home-btn > span { white-space: nowrap; }
+  .pid-home-btn small { text-align: left; }
+  .pid-card { border-color: rgba(249,115,22,0.45) !important; box-shadow: 0 0 0 1px rgba(249,115,22,0.08); }
+  .pid-badge { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .04em; padding: 3px 8px; border-radius: 999px;
+    background: var(--accent); color: #111; vertical-align: middle; margin-left: 6px; text-transform: uppercase; }
+  .pid-status { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 700; padding: 5px 10px; border-radius: 999px;
+    border: 1px solid var(--border-2, var(--border)); background: var(--surface-2); color: var(--muted); margin-bottom: 12px; }
+  .pid-status .pid-dot { width: 8px; height: 8px; border-radius: 50%; background: #93a4b8; }
+  .pid-status.local { color: #86efac; border-color: rgba(34,197,94,0.45); }
+  .pid-status.local .pid-dot { background: #22c55e; }
+  .pid-status.demo { color: var(--accent-2, #fb923c); border-color: rgba(249,115,22,0.45); }
+  .pid-status.demo .pid-dot { background: var(--accent); }
+  .pid-drop { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center;
+    min-height: 170px; padding: 18px 14px; border-radius: 14px; border: 2px dashed rgba(249,115,22,0.5); background: #0a0d12; cursor: pointer;
+    transition: border-color .15s, background .15s; }
+  .pid-drop:hover, .pid-drop.drag { border-color: var(--accent); background: rgba(249,115,22,0.07); }
+  .pid-drop:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .pid-drop-ico { font-size: 34px; line-height: 1; }
+  .pid-drop b { font-size: 15px; }
+  .pid-drop span { font-size: 12.5px; color: var(--muted); }
+  .pid-file { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; clip: rect(0 0 0 0); }
+  .pid-pick-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .pid-pick-row .wiki-btn { padding: 9px 14px; font-size: 13.5px; }
+  .pid-preview { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-start; padding: 10px; border-radius: 14px; border: 1px solid var(--border); background: #0a0d12; }
+  .pid-preview[hidden], .pid-drop[hidden], .pid-result[hidden], .pid-file[hidden] { display: none !important; }
+  .pid-preview img { display: block; max-width: 100%; width: 260px; max-height: 300px; object-fit: contain; border-radius: 10px; background: #000; }
+  .pid-preview-meta { flex: 1 1 180px; min-width: 0; display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: var(--muted); }
+  .pid-preview-meta b { color: var(--text); font-size: 14px; overflow-wrap: anywhere; }
+  .pid-h3 { font-size: 13.5px; font-weight: 800; margin: 16px 0 8px; color: var(--accent-2, #fb923c); }
+  .pid-modes { display: flex; flex-wrap: wrap; gap: 7px; }
+  .pid-mode { font: inherit; font-size: 13px; font-weight: 700; padding: 8px 12px; border-radius: 999px; cursor: pointer;
+    border: 1px solid var(--border-2, var(--border)); background: var(--surface-2); color: var(--text); }
+  .pid-mode:hover { border-color: var(--accent); }
+  .pid-mode.active { background: rgba(249,115,22,0.18); border-color: var(--accent); color: var(--accent-2, #fb923c); box-shadow: inset 0 0 0 1px var(--accent); }
+  .pid-warn { margin-top: 10px; padding: 10px 12px; border-radius: 10px; font-size: 13px; line-height: 1.45;
+    border: 1px solid rgba(249,115,22,0.45); background: rgba(249,115,22,0.08); color: var(--text); }
+  .pid-warn.red { border-color: rgba(239,68,68,0.55); background: rgba(239,68,68,0.09); }
+  .pid-warn b { color: var(--accent-2, #fb923c); }
+  .pid-warn.red b { color: #fca5a5; }
+  .pid-q { width: 100%; box-sizing: border-box; font: inherit; font-size: 15px; padding: 10px 12px; border-radius: 10px;
+    border: 1px solid var(--border-2, var(--border)); background: var(--bg); color: var(--text); }
+  .pid-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .pid-analyze { font: inherit; font-size: 15px; font-weight: 800; padding: 11px 22px; border-radius: 11px; cursor: pointer; border: none;
+    background: linear-gradient(180deg, #fb923c, #f97316); color: #0b0e13; }
+  .pid-analyze:disabled { opacity: .5; cursor: not-allowed; }
+  .pid-msg { font-size: 13px; color: #fca5a5; margin-top: 8px; min-height: 0; }
+  .pid-result { margin-top: 16px; padding: 14px; border-radius: 12px; border: 1px solid var(--border); background: #0a0d12; }
+  .pid-result-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+  .pid-result-head b { color: var(--accent-2, #fb923c); font-size: 14px; }
+  .pid-tag { font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--border-2, var(--border)); color: var(--muted); }
+  .pid-out { font-size: 14.5px; line-height: 1.55; overflow-wrap: anywhere; }
+  .pid-out h4 { margin: 12px 0 4px; font-size: 14.5px; color: var(--accent-2, #fb923c); }
+  .pid-out ul, .pid-out ol { margin: 4px 0 8px; padding-left: 22px; }
+  .pid-out li { margin: 2px 0; }
+  .pid-out p { margin: 6px 0; }
+  .pid-note { margin-top: 12px; padding: 10px 12px; border-radius: 10px; font-size: 12.5px; color: var(--muted);
+    border: 1px dashed rgba(249,115,22,0.45); background: rgba(249,115,22,0.05); }
+  .pid-note b { color: var(--accent-2, #fb923c); }
+  .pid-typing::after { content: "▍"; animation: pidBlink 1s steps(2) infinite; }
+  @keyframes pidBlink { 50% { opacity: 0; } }
+  body.night-vision .pid-home-btn, body.night-vision .pid-mode.active { color: #ff4d4d; border-color: #7f1d1d; background: rgba(255,42,42,0.1); }
+  body.night-vision .pid-badge { background: #b91c1c; color: #000; }
+  body.night-vision .pid-card { border-color: #5a1212 !important; }
+  body.night-vision .pid-drop { background: #000; border-color: #7f1d1d; }
+  body.night-vision .pid-drop:hover, body.night-vision .pid-drop.drag { border-color: #ff2a2a; background: rgba(255,42,42,0.06); }
+  body.night-vision .pid-drop span, body.night-vision .pid-preview-meta, body.night-vision .pid-note { color: #b91c1c; }
+  body.night-vision .pid-preview, body.night-vision .pid-result { background: #000; border-color: #3a0b0b; }
+  body.night-vision .pid-preview img { filter: grayscale(1) sepia(1) hue-rotate(-50deg) saturate(4) brightness(.8); }
+  body.night-vision .pid-h3, body.night-vision .pid-result-head b, body.night-vision .pid-out h4, body.night-vision .pid-note b, body.night-vision .pid-warn b { color: #ff4d4d; }
+  body.night-vision .pid-warn { border-color: #7f1d1d; background: #100303; }
+  body.night-vision .pid-warn.red { border-color: #991b1b; background: #160404; }
+  body.night-vision .pid-warn.red b { color: #ff5a5a; }
+  body.night-vision .pid-q { background: #000; border-color: #3a0b0b; }
+  body.night-vision .pid-analyze { background: #b91c1c; color: #000; }
+  body.night-vision .pid-status { background: #000; border-color: #3a0b0b; color: #b91c1c; }
+  body.night-vision .pid-status .pid-dot { background: #b91c1c; }
+  body.night-vision .pid-note { border-color: #5a1212; background: #0a0202; }
+  body.night-vision .pid-mode { background: #000; border-color: #3a0b0b; }
+  @media (max-width: 480px) {
+    .pid-home-btn { width: 100%; justify-content: center; }
+    .pid-preview img { width: 100%; }
+    .pid-mode { flex: 1 1 calc(50% - 7px); text-align: center; }
+    .pid-analyze { width: 100%; }
+  }
 </style>
 </head>
 <body>
@@ -1732,11 +1824,13 @@
           <input type="text" id="homeAskInput" placeholder="Ask anything — first aid, water…" aria-label="Ask ArkStick AI">
           <button type="submit" class="ask-send" id="homeAskBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg><span class="ask-send-txt">Ask AI</span></button>
         </form>
+        <div class="pid-home-row"><button type="button" class="pid-home-btn" id="homePhotoIdBtn" data-open-photoid>📷 <span>Photo ID</span> <small>Identify plants, bites, gear from a photo — offline</small></button></div>
         <div class="mode-row" id="homeModes"><span class="mode-lbl">Mode</span><button type="button" class="mode-pill active" data-mode="survival" data-modegroup="home">Survival Expert</button><button type="button" class="mode-pill" data-mode="medical" data-modegroup="home">Medical &amp; First Aid</button><button type="button" class="mode-pill" data-mode="hacks" data-modegroup="home">Field Hacks</button><button type="button" class="mode-pill" data-mode="general" data-modegroup="home">General</button></div>
       </div>
 
       <div class="home-sec-h"><h2>Quick Launch</h2><span id="homeCounts">27 guides • 1,716 passages • 18 diagrams</span></div>
       <div class="ql-grid" id="quickLaunch">
+        <button type="button" class="ql-btn" data-open-photoid><span class="ql-ico">📷</span><span class="ql-name">Photo ID</span><span class="ql-sub">Offline Vision AI — plants, bites, gear &amp; more</span></button>
         <button type="button" class="ql-btn" id="homeFamilyPlanBtn" data-tile="familyplan"><span class="ql-ico">👨‍👩‍👧‍👦</span><span class="ql-name">Family Plan</span><span class="ql-sub">Contacts, rally points &amp; go-bag lists</span></button>
         <button type="button" class="ql-btn" data-tile="checklists"><span class="ql-ico">✅</span><span class="ql-name">Checklists</span><span class="ql-sub">Interactive go-bag, home &amp; vehicle kits</span></button>
         <button type="button" class="ql-btn" data-tile="maps"><span class="ql-ico">🗺️</span><span class="ql-name">Maps</span><span class="ql-sub">Offline US map, roads, topo, trails &amp; pins</span></button>
@@ -1884,6 +1978,60 @@
   <section class="view" id="view-tools">
     <div class="tools-wrap">
       <div class="tools-inner">
+        <div class="tool-card pid-card" id="photoIdCard">
+          <h2>📷 Offline Photo ID (Vision AI)<span class="pid-badge">New</span></h2>
+          <div class="tool-sub">Snap or upload a photo and ArkStick's offline Vision AI helps identify plants &amp; mushrooms, bites &amp; rashes, gear &amp; engine parts, or anything else — with no internet.</div>
+          <div class="pid-status" id="pidStatus" role="status"><span class="pid-dot"></span><span id="pidStatusTxt">Checking for local Vision AI…</span></div>
+
+          <div class="pid-drop" id="pidDrop" tabindex="0" role="button" aria-label="Add a photo: take a photo, choose a file, or drag and drop">
+            <div class="pid-drop-ico">📷</div>
+            <b>Take a photo, choose a photo, or drag &amp; drop</b>
+            <span>JPG, PNG, WEBP or HEIC • stays on this device, never uploaded to the internet</span>
+          </div>
+          <input type="file" class="pid-file" id="pidFileCam" accept="image/*" capture="environment" aria-label="Take photo with camera">
+          <input type="file" class="pid-file" id="pidFilePick" accept="image/*" aria-label="Choose photo from device">
+          <div class="pid-pick-row" id="pidPickRow">
+            <button type="button" class="wiki-btn primary" id="pidCamBtn">📸 Take Photo</button>
+            <button type="button" class="wiki-btn" id="pidPickBtn">🖼️ Choose Photo</button>
+          </div>
+
+          <div class="pid-preview" id="pidPreview" hidden>
+            <img id="pidThumb" alt="Selected photo preview">
+            <div class="pid-preview-meta">
+              <b id="pidFileName">Photo</b>
+              <span id="pidFileInfo"></span>
+              <div class="pid-pick-row" style="margin-top:0">
+                <button type="button" class="wiki-btn" id="pidRetakeBtn">🔄 Retake</button>
+                <button type="button" class="wiki-btn" id="pidClearBtn">✖ Clear</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="pid-h3">ID Mode</div>
+          <div class="pid-modes" id="pidModes" role="group" aria-label="Photo ID mode">
+            <button type="button" class="pid-mode active" data-pid-mode="plant" aria-pressed="true">🌿 Plant / Mushroom</button>
+            <button type="button" class="pid-mode" data-pid-mode="firstaid" aria-pressed="false">🩹 First Aid / Bite / Rash</button>
+            <button type="button" class="pid-mode" data-pid-mode="gear" aria-pressed="false">🔧 Gear / Engine / Repair</button>
+            <button type="button" class="pid-mode" data-pid-mode="general" aria-pressed="false">🔍 General Photo ID</button>
+          </div>
+          <div class="pid-warn" id="pidWarn"></div>
+
+          <div class="pid-h3">Your question <span style="font-weight:600;color:var(--muted);font-size:12px;">(optional)</span></div>
+          <input type="text" class="pid-q" id="pidQuestion" maxlength="300" placeholder="What do you want to know about this photo?" aria-label="What do you want to know about this photo?">
+
+          <div class="pid-actions">
+            <button type="button" class="pid-analyze" id="pidAnalyze" disabled>🔎 Analyze Photo</button>
+            <button type="button" class="wiki-btn" id="pidStop" hidden>⏹ Stop</button>
+          </div>
+          <div class="pid-msg" id="pidMsg" role="alert"></div>
+
+          <div class="pid-result" id="pidResult" hidden aria-live="polite">
+            <div class="pid-result-head"><b id="pidResultTitle">Photo ID Result</b><span class="pid-tag" id="pidResultTag"></span></div>
+            <div class="pid-out" id="pidOut"></div>
+            <div class="pid-note" id="pidNote" hidden></div>
+          </div>
+        </div>
+
         <div class="tool-card">
           <h2>📡 Morse Code Translator, Audio Beeper &amp; Screen Flasher</h2>
           <div class="tool-sub">100% offline emergency signaling. Type a message or tap SOS to play an audio tone or flash your screen in the dark.</div>
@@ -6655,6 +6803,425 @@ function logs(x, y) {
     window.ArkChecklists = { text: () => listText(active()), data: () => data };
     render();
   })();
+
+
+/* ===== ACE-43: Offline Photo ID (Vision AI) ===== */
+(function () {
+  const $p = (id) => document.getElementById(id);
+  if (!$p("photoIdCard")) return;
+
+  const MODES = {
+    plant: {
+      label: "🌿 Plant / Mushroom",
+      warn: "<b>⚠️ Safety:</b> Never eat a wild plant or mushroom based on AI alone. Many deadly species look almost identical to edible ones. Always cross-check with multiple field traits (leaves, stem, smell, habitat, spore print) using a trusted field guide, and when in doubt, leave it alone.",
+      red: false,
+      sys: "You are ArkStick's offline field identification assistant. Look carefully at the photo. Give your best identification of the plant or mushroom, a confidence level (low/medium/high), the visible traits you used (leaf shape, arrangement, flowers, stem, cap, gills, habitat), similar look-alikes and how to tell them apart, and known hazards. Never say something is safe to eat; tell the user to cross-check multiple field traits with a trusted field guide. Be concise and use short headings and bullet points.",
+      demo: [
+        "## 🌿 Field ID Breakdown (demo walkthrough)",
+        "**Likely group:** broadleaf plant / fungus — the offline Vision AI on the USB names the most likely species here, with a confidence level.",
+        "",
+        "**Traits to check in the field:**",
+        "- Leaf shape and edges (smooth, toothed, lobed) and how leaves are arranged (opposite, alternate, whorled)",
+        "- Stem: square or round, hairy or smooth, any milky sap when broken",
+        "- Flowers, berries, or seed heads: color, count of petals, cluster shape",
+        "- For mushrooms: cap shape, gills vs. pores, stem ring, volva (cup) at the base, and a spore print color",
+        "- Habitat: woods, field, wetland, roadside; nearby trees; season",
+        "",
+        "**Common dangerous look-alikes:**",
+        "- Wild carrot / Queen Anne's lace vs. poison hemlock and water hemlock",
+        "- Wild onion / garlic vs. death camas",
+        "- Morels vs. false morels",
+        "",
+        "## ✅ Safety Checklist",
+        "- Never eat anything identified by AI alone",
+        "- Cross-check at least 3 separate field traits against a trusted field guide (see Guides → Wiki)",
+        "- Avoid plants with milky sap, umbrella-shaped flower clusters, or white berries unless positively identified by an expert",
+        "- Wash hands after handling unknown plants; keep children and pets away",
+        "- If someone ate an unknown plant or mushroom: call Poison Control at 1-800-222-1222 (US) and save a sample"
+      ].join("\n")
+    },
+    firstaid: {
+      label: "🩹 First Aid / Bite / Rash",
+      warn: "<b>🚨 Red flags — get emergency help now (call 911 if available):</b> trouble breathing, swelling of the lips, tongue, or throat, spreading redness with fever, severe pain, a wound that won't stop bleeding, confusion, or a bite from a snake, spider, or unknown animal. Photo ID is not a diagnosis.",
+      red: true,
+      sys: "You are ArkStick's offline first-aid assistant. Describe what is visible in the photo (wound, burn, bite, sting, rash, swelling) without claiming a definite diagnosis. List possible causes, immediate first-aid steps, warning signs that need emergency care, and what to monitor over the next hours. Be calm, concise, and use short headings and bullet points. Remind the user this is not a diagnosis.",
+      demo: [
+        "## 🩹 First Aid Photo Review (demo walkthrough)",
+        "**What the offline Vision AI looks at:** type of skin change (cut, burn, bite, sting, rash, bruise), color, swelling, blistering, and any pattern (e.g., two puncture marks, a ring, streaks).",
+        "",
+        "**Possible categories it sorts into:**",
+        "- Cuts, scrapes, and bleeding wounds",
+        "- Burns (heat, sun, chemical) — judged by redness, blistering, and depth",
+        "- Insect bites and stings (bee, tick, mosquito, spider)",
+        "- Snakebite or animal bite",
+        "- Rashes (contact with plants like poison ivy, allergic reactions, infection)",
+        "",
+        "**Immediate first-aid steps (general):**",
+        "- Wash your hands; gently clean the area with clean water",
+        "- Control bleeding with firm, direct pressure",
+        "- Cool burns with cool (not ice-cold) running water for 20 minutes",
+        "- Remove stingers by scraping; remove ticks with fine tweezers, pulling straight out",
+        "- Keep the person calm and still after a snakebite; remove rings and watches",
+        "",
+        "## 🚨 Red-Flag Triage Checklist",
+        "- Trouble breathing, or swelling of lips, tongue, or throat → emergency",
+        "- Bleeding that won't stop after 10 minutes of pressure → emergency",
+        "- Red streaks spreading from a wound, fever, or pus → seek medical care",
+        "- Any snakebite, or bite that breaks the skin from an animal → seek medical care",
+        "- Photo ID is not a diagnosis — when unsure, get professional medical help"
+      ].join("\n")
+    },
+    gear: {
+      label: "🔧 Gear / Engine / Repair",
+      warn: "<b>🔧 Safety:</b> Shut off engines and let hot parts cool before inspecting. Disconnect the battery before electrical work. Wear eye protection, and never work under a vehicle supported only by a jack.",
+      red: false,
+      sys: "You are ArkStick's offline repair assistant. Identify the gear, tool, engine part, or component in the photo as best you can. Describe visible wear, damage, leaks, corrosion, or loose connections, list likely problems, and give step-by-step inspection and repair guidance with the tools needed. Include safety precautions. Be concise and use short headings and bullet points.",
+      demo: [
+        "## 🔧 Gear & Repair Breakdown (demo walkthrough)",
+        "**What the offline Vision AI identifies:** the part or tool shown (e.g., spark plug, belt, filter, battery terminal, hose, stove valve, tent pole, water filter), plus visible condition.",
+        "",
+        "**Condition clues it checks:**",
+        "- Cracks, fraying, bulges, or worn edges (belts, hoses, ropes, fabric)",
+        "- Corrosion, rust, or white/blue crust (battery terminals, connectors)",
+        "- Leaks, wet spots, or stains (oil, coolant, fuel, water lines)",
+        "- Loose, missing, or bent fasteners and fittings",
+        "- Burn marks, melted plastic, or discoloration from heat",
+        "",
+        "**Typical next steps:**",
+        "- Identify the part and look it up in the offline repair libraries (Guides → Wiki → DIY / Auto)",
+        "- Inspect and photograph the problem from 2–3 angles",
+        "- Gather tools: basic wrench/socket set, screwdrivers, pliers, multimeter, zip ties, tape",
+        "- Make the safest temporary field fix first, then a permanent repair when possible",
+        "",
+        "## ✅ Safety Checklist",
+        "- Engine off, keys removed, parts cool",
+        "- Battery disconnected for electrical repairs",
+        "- Eye protection and gloves on",
+        "- Fuel and fumes kept away from sparks and flames",
+        "- Vehicle on level ground with parking brake set; use jack stands, never just a jack"
+      ].join("\n")
+    },
+    general: {
+      label: "🔍 General Photo ID",
+      warn: "<b>🔍 Tip:</b> Fill the frame with the object, use good light, and add a question below (for example, \"What is this and is it dangerous?\") for a more focused answer.",
+      red: false,
+      sys: "You are ArkStick's offline photo identification assistant. Describe what is in the photo and identify the main object, animal, track, tool, symbol, or scene as best you can, with a confidence level. Mention any safety concerns and useful survival-related facts. Answer the user's question if they asked one. Be concise and use short headings and bullet points.",
+      demo: [
+        "## 🔍 General Photo ID (demo walkthrough)",
+        "**What the offline Vision AI does:** describes the scene, names the main object, animal, track, insect, tool, symbol, or hazard, and gives a confidence level.",
+        "",
+        "**Good things to ask it:**",
+        "- \"What animal made this track?\"",
+        "- \"Is this insect or snake dangerous?\"",
+        "- \"What is this tool used for?\"",
+        "- \"What does this warning symbol mean?\"",
+        "- \"Is this water source likely safe to treat?\"",
+        "",
+        "## ✅ Photo Tips for Best Results",
+        "- Fill the frame with the subject and hold steady",
+        "- Use daylight or a flashlight; avoid heavy shadows",
+        "- Include something for scale (a coin, hand, or ruler) for tracks and small objects",
+        "- Take a second photo from another angle if the first is unclear"
+      ].join("\n")
+    }
+  };
+
+  let mode = "plant";
+  let photo = null; // { dataUrl, name, w, h, bytes }
+  let localAI = null; // null unknown, true/false
+  let aborter = null;
+
+  function setMode(m) {
+    if (!MODES[m]) m = "plant";
+    mode = m;
+    document.querySelectorAll("#pidModes .pid-mode").forEach(b => {
+      const on = b.dataset.pidMode === m;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    const w = $p("pidWarn");
+    w.innerHTML = MODES[m].warn;
+    w.classList.toggle("red", MODES[m].red);
+  }
+
+  function fmtBytes(n) {
+    if (!n && n !== 0) return "";
+    if (n < 1024) return n + " B";
+    if (n < 1048576) return (n / 1024).toFixed(0) + " KB";
+    return (n / 1048576).toFixed(1) + " MB";
+  }
+
+  function showMsg(t) { $p("pidMsg").textContent = t || ""; }
+
+  function setPhoto(p) {
+    photo = p;
+    const prev = $p("pidPreview"), drop = $p("pidDrop");
+    if (p) {
+      $p("pidThumb").src = p.dataUrl;
+      $p("pidFileName").textContent = p.name || "Photo";
+      $p("pidFileInfo").textContent = (p.w && p.h ? p.w + " × " + p.h + " px" : "") + (p.bytes ? " • " + fmtBytes(p.bytes) : "");
+      prev.hidden = false; drop.hidden = true;
+      $p("pidAnalyze").disabled = false;
+    } else {
+      $p("pidThumb").removeAttribute("src");
+      prev.hidden = true; drop.hidden = false;
+      $p("pidAnalyze").disabled = true;
+      $p("pidResult").hidden = true;
+    }
+    showMsg("");
+  }
+
+  function loadFile(file) {
+    if (!file) return;
+    if (file.type && !/^image\//.test(file.type) && !/\.(jpe?g|png|webp|gif|bmp|heic|heif)$/i.test(file.name || "")) {
+      showMsg("That file isn't a photo. Please choose a JPG, PNG, WEBP, or HEIC image.");
+      return;
+    }
+    const reader = new FileReader();
+    reader.onerror = () => showMsg("Couldn't read that photo. Please try another one.");
+    reader.onload = () => {
+      const src = String(reader.result || "");
+      const img = new Image();
+      img.onload = () => {
+        try {
+          const maxSide = 1024;
+          let w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+          const scale = Math.min(1, maxSide / Math.max(w, h, 1));
+          const cw = Math.max(1, Math.round(w * scale)), ch = Math.max(1, Math.round(h * scale));
+          const c = document.createElement("canvas");
+          c.width = cw; c.height = ch;
+          const ctx = c.getContext("2d");
+          ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, cw, ch);
+          ctx.drawImage(img, 0, 0, cw, ch);
+          const dataUrl = c.toDataURL("image/jpeg", 0.85);
+          setPhoto({ dataUrl, name: file.name, w: img.naturalWidth, h: img.naturalHeight, bytes: file.size });
+        } catch (e) {
+          setPhoto({ dataUrl: src, name: file.name, w: img.naturalWidth, h: img.naturalHeight, bytes: file.size });
+        }
+      };
+      img.onerror = () => {
+        // Some browsers can't decode HEIC for canvas; keep the original if the browser can at least show it.
+        if (/heic|heif/i.test(file.type + " " + (file.name || ""))) {
+          showMsg("This browser can't open HEIC photos. On iPhone, choose the photo again (it's usually converted to JPG automatically) or set Camera → Formats → Most Compatible.");
+        } else {
+          showMsg("Couldn't open that photo. Please try a JPG or PNG.");
+        }
+      };
+      img.src = src;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  async function detectLocal() {
+    const st = $p("pidStatus"), tx = $p("pidStatusTxt");
+    try {
+      const ctrl = new AbortController();
+      const t = setTimeout(() => ctrl.abort(), 4000);
+      const r = await fetch("/health", { signal: ctrl.signal, cache: "no-store" });
+      clearTimeout(t);
+      const ct = (r.headers.get("content-type") || "").toLowerCase();
+      let ok = r.ok;
+      if (ok) {
+        const txt = await r.text();
+        // GitHub Pages / static hosts never answer /health with llama-server JSON.
+        if (/text\/html/.test(ct) || /^\s*</.test(txt)) ok = false;
+      }
+      localAI = ok;
+    } catch (e) { localAI = false; }
+    st.classList.remove("local", "demo");
+    if (localAI) { st.classList.add("local"); tx.textContent = "Local AI engine detected — Photo ID runs 100% offline on this device"; }
+    else { st.classList.add("demo"); tx.textContent = "Web demo mode — try the full photo flow; live Vision AI runs on the physical ArkStick USB"; }
+    return localAI;
+  }
+
+  function renderResult(title, tag, md, note) {
+    $p("pidResult").hidden = false;
+    $p("pidResultTitle").textContent = title;
+    $p("pidResultTag").textContent = tag || "";
+    $p("pidOut").classList.remove("pid-typing");
+    try { $p("pidOut").innerHTML = renderMd(md); } catch (e) { $p("pidOut").textContent = md; }
+    const n = $p("pidNote");
+    if (note) { n.hidden = false; n.innerHTML = note; } else { n.hidden = true; n.innerHTML = ""; }
+    try { $p("pidResult").scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+  }
+
+  const DEMO_NOTE = "<b>Demo preview:</b> this is a sample walkthrough for the selected ID mode, not a real analysis of your photo. <b>Live Vision AI runs 100% offline on the physical ArkStick USB</b> with a local vision model (about 4 GB) — your photo never leaves the device.";
+
+  function showDemo(reason) {
+    const q = ($p("pidQuestion").value || "").trim();
+    let md = MODES[mode].demo;
+    if (q) md += "\n\n**Your question:** " + q + "\n- On the ArkStick USB, the offline Vision AI answers this question directly about your photo.";
+    renderResult(MODES[mode].label + " — Demo Result", "WEB DEMO", md, reason ? "<b>" + reason + "</b> " + DEMO_NOTE : DEMO_NOTE);
+  }
+
+  function setBusy(b) {
+    $p("pidAnalyze").disabled = b || !photo;
+    $p("pidAnalyze").textContent = b ? "Analyzing…" : "🔎 Analyze Photo";
+    $p("pidStop").hidden = !b;
+  }
+
+  async function analyzeLocal() {
+    const q = ($p("pidQuestion").value || "").trim();
+    const userText = "ID mode: " + MODES[mode].label.replace(/^\S+\s/, "") + ". " + (q ? "Question: " + q : "Identify what is in this photo and give safety guidance.");
+    $p("pidResult").hidden = false;
+    $p("pidResultTitle").textContent = MODES[mode].label + " — Offline Vision AI";
+    $p("pidResultTag").textContent = "OFFLINE • LOCAL";
+    $p("pidNote").hidden = true;
+    $p("pidOut").textContent = "Analyzing photo on this device…";
+    $p("pidOut").classList.add("pid-typing");
+    setBusy(true);
+    aborter = new AbortController();
+    let full = "";
+    try {
+      const resp = await fetch("/v1/chat/completions", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        signal: aborter.signal,
+        body: JSON.stringify({
+          model: "local",
+          messages: [
+            { role: "system", content: MODES[mode].sys },
+            { role: "user", content: [
+              { type: "text", text: userText },
+              { type: "image_url", image_url: { url: photo.dataUrl } }
+            ] }
+          ],
+          temperature: 0.2,
+          max_tokens: 768,
+          stream: true
+        })
+      });
+      if (!resp.ok) {
+        let detail = "";
+        try { detail = (await resp.text()).slice(0, 300); } catch (e) {}
+        const err = new Error("HTTP " + resp.status + " " + detail);
+        err.noVision = true;
+        throw err;
+      }
+      const ct = (resp.headers.get("content-type") || "").toLowerCase();
+      if (/text\/html/.test(ct)) { const err = new Error("not an AI server"); err.noVision = true; throw err; }
+      if (/text\/event-stream/.test(ct) && resp.body) {
+        const reader = resp.body.getReader();
+        const dec = new TextDecoder();
+        let buf = "";
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          buf += dec.decode(value, { stream: true });
+          const parts = buf.split("\n");
+          buf = parts.pop() || "";
+          for (const line of parts) {
+            const tr = line.trim();
+            if (!tr.startsWith("data:")) continue;
+            const payload = tr.slice(5).trim();
+            if (payload === "[DONE]") continue;
+            try {
+              const j = JSON.parse(payload);
+              const d = j.choices && j.choices[0] && ((j.choices[0].delta && j.choices[0].delta.content) || (j.choices[0].message && j.choices[0].message.content));
+              if (d) { full += d; $p("pidOut").innerHTML = renderMd(full); }
+            } catch (e) {}
+          }
+        }
+      } else {
+        const j = await resp.json();
+        const c = j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content;
+        full = typeof c === "string" ? c : Array.isArray(c) ? c.map(x => x.text || "").join("") : "";
+      }
+      $p("pidOut").classList.remove("pid-typing");
+      if (!full.trim()) { const err = new Error("empty"); err.noVision = true; throw err; }
+      let md = full;
+      if (mode === "plant") md += "\n\n**⚠️ Safety:** Never eat a wild plant or mushroom based on AI alone — cross-check multiple field traits with a trusted field guide.";
+      if (mode === "firstaid") md += "\n\n**🚨 Reminder:** This is not a diagnosis. For red-flag symptoms, get emergency help (call 911 if available).";
+      $p("pidOut").innerHTML = renderMd(md);
+    } catch (e) {
+      $p("pidOut").classList.remove("pid-typing");
+      if (e && e.name === "AbortError") {
+        if (full.trim()) $p("pidOut").innerHTML = renderMd(full + "\n\n*(Stopped.)*");
+        else { $p("pidResult").hidden = true; }
+      } else if (full.trim()) {
+        $p("pidOut").innerHTML = renderMd(full + "\n\n*(The connection to the local AI ended early.)*");
+      } else {
+        showDemo("The local AI engine is running, but it couldn't analyze photos (the vision model may not be loaded).");
+      }
+    } finally {
+      aborter = null;
+      setBusy(false);
+    }
+  }
+
+  async function analyze() {
+    if (!photo) { showMsg("Add a photo first — tap Take Photo or Choose Photo."); return; }
+    showMsg("");
+    if (localAI === null) await detectLocal();
+    if (localAI) {
+      await analyzeLocal();
+    } else {
+      setBusy(true);
+      $p("pidResult").hidden = false;
+      $p("pidResultTitle").textContent = "Analyzing…";
+      $p("pidResultTag").textContent = "";
+      $p("pidNote").hidden = true;
+      $p("pidOut").textContent = "Preparing demo walkthrough…";
+      await new Promise(r => setTimeout(r, 700));
+      setBusy(false);
+      showDemo("");
+    }
+  }
+
+  // Mode pills
+  document.querySelectorAll("#pidModes .pid-mode").forEach(b => b.addEventListener("click", () => setMode(b.dataset.pidMode)));
+  setMode("plant");
+
+  // File inputs
+  $p("pidCamBtn").addEventListener("click", () => $p("pidFileCam").click());
+  $p("pidPickBtn").addEventListener("click", () => $p("pidFilePick").click());
+  $p("pidRetakeBtn").addEventListener("click", () => $p("pidFileCam").click());
+  ["pidFileCam", "pidFilePick"].forEach(id => $p(id).addEventListener("change", (e) => {
+    const f = e.target.files && e.target.files[0];
+    loadFile(f);
+    e.target.value = "";
+  }));
+  $p("pidClearBtn").addEventListener("click", () => setPhoto(null));
+
+  // Drop zone
+  const drop = $p("pidDrop");
+  drop.addEventListener("click", () => $p("pidFilePick").click());
+  drop.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); $p("pidFilePick").click(); } });
+  ["dragenter", "dragover"].forEach(ev => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add("drag"); }));
+  ["dragleave", "dragend"].forEach(ev => drop.addEventListener(ev, () => drop.classList.remove("drag")));
+  drop.addEventListener("drop", (e) => {
+    e.preventDefault(); drop.classList.remove("drag");
+    const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    loadFile(f);
+  });
+  // Drop onto preview to replace
+  const prev = $p("pidPreview");
+  prev.addEventListener("dragover", (e) => e.preventDefault());
+  prev.addEventListener("drop", (e) => { e.preventDefault(); const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]; loadFile(f); });
+  // Stop the browser from opening an image dropped outside the zone while on Tools
+  ["dragover", "drop"].forEach(ev => window.addEventListener(ev, (e) => {
+    if (e.target && e.target.closest && e.target.closest("#photoIdCard")) return;
+    if (e.dataTransfer && Array.from(e.dataTransfer.types || []).includes("Files")) e.preventDefault();
+  }));
+
+  $p("pidAnalyze").addEventListener("click", analyze);
+  $p("pidStop").addEventListener("click", () => { if (aborter) aborter.abort(); });
+  $p("pidQuestion").addEventListener("keydown", (e) => { if (e.key === "Enter" && photo) { e.preventDefault(); analyze(); } });
+
+  // Openers: Home button, Quick Launch card
+  function openPhotoId() {
+    switchTab("tools");
+    setTimeout(() => {
+      const card = $p("photoIdCard");
+      try { card.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) { card.scrollIntoView(); }
+    }, 60);
+    detectLocal();
+  }
+  window.arkOpenPhotoId = openPhotoId;
+  document.querySelectorAll("[data-open-photoid]").forEach(b => b.addEventListener("click", openPhotoId));
+  document.querySelectorAll('.tab-btn[data-tab="tools"]').forEach(b => b.addEventListener("click", () => detectLocal()));
+  detectLocal();
+})();
 
 })();
 
