@@ -1766,6 +1766,113 @@
     .pid-mode { flex: 1 1 calc(50% - 7px); text-align: center; }
     .pid-analyze { width: 100%; }
   }
+
+  /* ===== ACE-48: Universal Search + emergency mini-tools ===== */
+  .usearch { position: relative; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 12px; }
+  .usearch-box { display: flex; align-items: center; gap: 10px; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 0 12px; min-height: 48px; }
+  .usearch-box:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-dim); }
+  .usearch-box svg { width: 20px; height: 20px; color: #fb923c; flex: none; }
+  .usearch-box input { flex: 1; min-width: 0; background: transparent; border: none; outline: none; color: var(--text); font: inherit; font-size: 16px; }
+  .usearch-box input::-webkit-search-cancel-button { display: none; }
+  .usearch-clear { background: transparent; border: none; color: var(--muted); font-size: 18px; cursor: pointer; padding: 4px 6px; }
+  .usearch-clear[hidden] { display: none; }
+  .usearch-results { margin-top: 10px; display: flex; flex-direction: column; gap: 10px; max-height: 60vh; overflow-y: auto; }
+  .usearch-results[hidden] { display: none; }
+  .us-group-h { font-size: 11.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #fb923c; padding: 2px 4px; }
+  .us-item { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; color: var(--text); padding: 10px 12px; font: inherit; cursor: pointer; min-height: 44px; }
+  .us-item:hover, .us-item:focus-visible { border-color: var(--accent); outline: none; }
+  .us-ico { font-size: 18px; flex: none; }
+  .us-txt { flex: 1; min-width: 0; }
+  .us-title { font-weight: 700; font-size: 14px; overflow-wrap: anywhere; }
+  .us-sub { color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
+  .us-go { color: #fb923c; font-weight: 800; flex: none; }
+  .us-empty { color: var(--muted); font-size: 13px; padding: 6px 4px; }
+  .ark-flash { animation: arkFlash 1.6s ease-out; }
+  @keyframes arkFlash { 0%, 40% { box-shadow: 0 0 0 3px #fb923c, 0 0 24px rgba(249,115,22,.55); } 100% { box-shadow: 0 0 0 0 rgba(249,115,22,0); } }
+
+  .et-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0; }
+  .et-seg { display: inline-flex; background: var(--bg); border: 1px solid var(--border); border-radius: 999px; padding: 3px; gap: 2px; }
+  .et-seg button { font: inherit; font-size: 13px; font-weight: 700; border: none; background: transparent; color: var(--muted); border-radius: 999px; padding: 7px 14px; min-height: 38px; cursor: pointer; }
+  .et-seg button.active { background: linear-gradient(180deg, #fb923c, #f97316); color: #0b0e13; }
+  .et-btn { font: inherit; font-size: 14px; font-weight: 800; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); padding: 10px 18px; min-height: 44px; cursor: pointer; }
+  .et-btn.primary { background: linear-gradient(180deg, #fb923c, #f97316); border-color: #ea580c; color: #0b0e13; }
+  .et-btn.stop { background: #7f1d1d; border-color: #ef4444; color: #fff; }
+  .et-stage { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 8px 0 4px; }
+  .et-circle-wrap { width: 190px; height: 190px; display: grid; place-items: center; }
+  .et-circle { width: 150px; height: 150px; border-radius: 50%; display: grid; place-items: center; text-align: center; background: radial-gradient(circle at 35% 30%, #fb923c, #f97316 55%, #ea580c); color: #0b0e13; font-weight: 900; box-shadow: 0 0 0 8px rgba(249,115,22,.15); transition: transform .08s ease-out; }
+  .et-circle.beat { transform: scale(1.14); box-shadow: 0 0 0 16px rgba(249,115,22,.28); }
+  .et-circle .et-big { font-size: 34px; line-height: 1; }
+  .et-circle .et-small { font-size: 12px; font-weight: 800; margin-top: 4px; }
+  .et-breath { transition: transform linear; transform: scale(.62); }
+  .et-stats { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  .et-stat { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 6px 12px; font-size: 13px; color: var(--muted); }
+  .et-stat b { color: #fb923c; font-size: 16px; margin-left: 4px; }
+  .et-note { font-size: 13px; color: var(--muted); background: var(--bg); border-left: 3px solid var(--accent); border-radius: 8px; padding: 8px 12px; margin-top: 10px; }
+  .et-prompt { font-weight: 800; color: #fb923c; min-height: 22px; text-align: center; }
+  .et-field { display: flex; flex-direction: column; gap: 4px; margin: 8px 0; }
+  .et-field label { font-size: 13px; font-weight: 700; color: var(--muted); }
+  .et-field input, .et-field select, .et-field textarea { width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font: inherit; font-size: 16px; }
+  .et-field textarea { min-height: 60px; resize: vertical; }
+  .et-range { width: 100%; accent-color: #f97316; height: 36px; }
+  .et-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 560px) { .et-grid2 { grid-template-columns: 1fr; } }
+  .et-result { background: var(--bg); border: 1px solid var(--accent); border-radius: 12px; padding: 14px; margin-top: 10px; text-align: center; }
+  .et-result .et-dose { font-size: 28px; font-weight: 900; color: #fb923c; line-height: 1.2; }
+  .et-result .et-dose-sub { font-size: 14px; color: var(--text); margin-top: 4px; }
+  .et-badge { display: inline-block; margin-top: 8px; padding: 8px 14px; border-radius: 999px; font-weight: 800; font-size: 14px; }
+  .et-badge.danger { background: rgba(239,68,68,.18); color: #fca5a5; border: 1px solid #ef4444; }
+  .et-badge.warn { background: rgba(249,115,22,.18); color: #fdba74; border: 1px solid #f97316; }
+  .et-badge.ok { background: rgba(34,197,94,.15); color: #86efac; border: 1px solid #22c55e; }
+  .et-bigbtn { width: 100%; min-height: 84px; font-size: 22px; font-weight: 900; border-radius: 14px; border: 2px solid #ea580c; background: linear-gradient(180deg, #fb923c, #f97316); color: #0b0e13; cursor: pointer; margin-top: 8px; }
+  .et-bigbtn.waiting { background: #1c2430; color: #fb923c; border-color: #fb923c; }
+  .et-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13.5px; }
+  .et-table th, .et-table td { border-bottom: 1px solid var(--border); padding: 7px 8px; text-align: left; }
+  .et-table th { color: #fb923c; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+  .et-table td b { color: #fb923c; }
+  .et-list { list-style: none; margin-top: 8px; display: flex; flex-direction: column; gap: 6px; }
+  .et-list li { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; font-size: 13.5px; }
+  .et-toggle { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; cursor: pointer; min-height: 40px; }
+  .et-toggle input { width: 20px; height: 20px; accent-color: #f97316; }
+  .mqr-wrap { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; margin-top: 10px; }
+  .mqr-canvas { background: #fff; border-radius: 10px; padding: 8px; width: 260px; max-width: 100%; height: auto; image-rendering: pixelated; }
+  .mqr-side { flex: 1 1 220px; min-width: 0; }
+  .mqr-text { white-space: pre-wrap; font-family: var(--mono); font-size: 12.5px; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; overflow-wrap: anywhere; }
+  body.night-vision .et-circle { background: #3a0b0b; color: #ff6b6b; box-shadow: 0 0 0 8px rgba(160,20,20,.2); }
+  body.night-vision .et-btn.primary, body.night-vision .et-bigbtn, body.night-vision .et-seg button.active { background: #3a0b0b; color: #ff6b6b; border-color: #7f1d1d; }
+  body.night-vision .mqr-canvas { filter: none; }
+
+  /* ===== ACE-48 polish: organized Tools sections + quick-jump bar ===== */
+  .tools-jump { position: sticky; top: -18px; z-index: 5; margin: -18px -16px 0; padding: 12px 16px 10px; background: linear-gradient(180deg, var(--bg) 78%, rgba(12,16,21,0)); }
+  .tools-jump-lbl { font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 2px 6px; }
+  .tools-jump-pills { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 6px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .tools-jump-pills::-webkit-scrollbar { display: none; }
+  .tj-pill { flex: none; font: inherit; font-size: 13px; font-weight: 700; min-height: 44px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; white-space: nowrap; transition: border-color .18s ease, background .18s ease, transform .12s ease; }
+  .tj-pill:hover, .tj-pill:focus-visible { border-color: #fb923c; outline: none; }
+  .tj-pill:active { transform: scale(.97); }
+  .tj-pill.active { border-color: #f97316; background: rgba(249,115,22,.16); color: #fb923c; }
+  .tools-sec { display: flex; flex-direction: column; gap: 14px; }
+  .tools-sec-h { display: flex; align-items: center; gap: 12px; padding: 6px 2px 0; margin-top: 6px; }
+  .tools-sec-ico { width: 40px; height: 40px; flex: none; display: grid; place-items: center; font-size: 20px; border-radius: 12px; background: rgba(249,115,22,.12); border: 1px solid rgba(249,115,22,.35); }
+  .tools-sec-h h2 { font-size: 18px; font-weight: 800; letter-spacing: -.01em; color: var(--text); }
+  .tools-sec-h p { font-size: 12.5px; color: var(--muted); margin-top: 1px; }
+  #view-tools .tool-card, #view-home .usearch, #view-home .ask-panel, #view-home .ql-btn { transition: border-color .2s ease, box-shadow .2s ease, transform .15s ease; }
+  #view-tools .tool-card { border-color: var(--border); box-shadow: 0 1px 0 rgba(255,255,255,.02) inset, 0 8px 24px rgba(0,0,0,.18); scroll-margin-top: 84px; }
+  #view-tools .tool-card h2 { letter-spacing: -.01em; }
+  #view-tools .tool-card .wiki-btn, #view-tools .tool-card button { min-height: 44px; }
+  #view-tools .tool-card .rk-pill, #view-tools .tool-card .rmap-poi-pill { min-height: 40px; }
+  .us-item, .et-btn, .et-seg button { transition: border-color .18s ease, background .18s ease, transform .12s ease; }
+  .et-btn:active, .us-item:active, .et-bigbtn:active { transform: scale(.985); }
+  .usearch-box input::placeholder { color: #7f90a6; }
+  @media (max-width: 560px) {
+    #view-tools .tool-card { padding: 16px 14px; border-radius: 14px; }
+    .et-circle-wrap { width: 170px; height: 170px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .et-circle, .ark-flash, .tj-pill, .et-btn { transition: none !important; animation: none !important; }
+  }
+  body.night-vision .tj-pill.active { background: #1a0505; color: #ff6b6b; border-color: #7f1d1d; }
+  body.night-vision .tools-sec-ico { background: #1a0505; border-color: #3a0b0b; }
+
 </style>
 </head>
 <body>
@@ -1843,6 +1950,16 @@
         </form>
         <div class="pid-home-row"><button type="button" class="pid-home-btn" id="homePhotoIdBtn" data-open-photoid>📷 <span>Photo ID</span> <small>Identify plants, bites, gear from a photo — offline</small></button></div>
         <div class="mode-row" id="homeModes"><span class="mode-lbl">Mode</span><button type="button" class="mode-pill active" data-mode="survival" data-modegroup="home">Survival Expert</button><button type="button" class="mode-pill" data-mode="medical" data-modegroup="home">Medical &amp; First Aid</button><button type="button" class="mode-pill" data-mode="hacks" data-modegroup="home">Field Hacks</button><button type="button" class="mode-pill" data-mode="general" data-modegroup="home">General</button></div>
+      </div>
+
+
+      <div class="usearch" id="universalSearch" role="search">
+        <div class="usearch-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" id="uSearchInput" placeholder="Search guides, videos, tools, maps…" aria-label="Search guides, videos, tools, maps" autocomplete="off" enterkeyhint="search">
+          <button type="button" class="usearch-clear" id="uSearchClear" aria-label="Clear search" hidden>✕</button>
+        </div>
+        <div class="usearch-results" id="uSearchResults" hidden aria-live="polite"></div>
       </div>
 
       <div class="home-sec-h"><h2>Quick Launch</h2><span id="homeCounts">27 guides • 1,716 passages • 18 diagrams</span></div>
@@ -2253,6 +2370,149 @@
           <h2>📄 PDF Shelf: Official Manuals</h2>
           <div class="tool-sub">Bundled official government PDFs. Tap a card to open it.</div>
           <div class="pdf-shelf" id="toolsPdfShelf"></div>
+        </div>
+
+
+        <div class="tool-card" id="cprMetronomeCard">
+          <h2>❤️ CPR Rhythm Metronome</h2>
+          <div class="tool-sub">Keeps chest compressions at 110 beats per minute (the recommended 100–120). Push hard and fast in the center of the chest, let the chest fully recoil, and minimize pauses. Call 911 if you can.</div>
+          <div class="et-row">
+            <div class="et-seg" id="cprWho" role="group" aria-label="Adult or child">
+              <button type="button" class="active" data-cpr-who="adult" aria-pressed="true">Adult</button>
+              <button type="button" data-cpr-who="child" aria-pressed="false">Child (1 yr to puberty)</button>
+            </div>
+            <button type="button" class="et-btn" id="cprMuteBtn" aria-pressed="false">🔊 Sound On</button>
+          </div>
+          <div class="et-stage">
+            <div class="et-circle-wrap"><div class="et-circle" id="cprCircle"><div><div class="et-big" id="cprBeatNum">0</div><div class="et-small">of 30</div></div></div></div>
+            <div class="et-prompt" id="cprPrompt">Press Start and push on every beat</div>
+            <div class="et-stats">
+              <span class="et-stat">Compressions<b id="cprTotal">0</b></span>
+              <span class="et-stat">Cycles (30:2)<b id="cprCycles">0</b></span>
+              <span class="et-stat">Time<b id="cprTime">0:00</b></span>
+            </div>
+          </div>
+          <div class="et-row" style="justify-content:center;">
+            <button type="button" class="et-btn primary" id="cprStartBtn">▶ Start</button>
+            <button type="button" class="et-btn" id="cprBreathDoneBtn" hidden>✔ Breaths given — continue</button>
+            <button type="button" class="et-btn" id="cprResetBtn">↺ Reset</button>
+          </div>
+          <div class="et-note" id="cprDepthNote"><b>Adult:</b> 30 compressions, then 2 rescue breaths. Depth at least 2 inches (5 cm), no more than 2.4 inches (6 cm). Rate 100–120 per minute.</div>
+        </div>
+
+        <div class="tool-card" id="calmBreathingCard">
+          <h2>🌬️ Calm Breathing Timer</h2>
+          <div class="tool-sub">Slow breathing helps calm panic and steady your hands. Follow the circle: it grows as you breathe in and shrinks as you breathe out.</div>
+          <div class="et-row">
+            <div class="et-seg" id="breathMode" role="group" aria-label="Breathing pattern">
+              <button type="button" class="active" data-breath="calm" aria-pressed="true">4-6 Calm Exhale</button>
+              <button type="button" data-breath="box" aria-pressed="false">4-4-4-4 Box Breathing</button>
+            </div>
+          </div>
+          <div class="et-stage">
+            <div class="et-circle-wrap"><div class="et-circle et-breath" id="breathCircle"><div><div class="et-big" id="breathPhase" style="font-size:22px;">Ready</div><div class="et-small" id="breathCount"></div></div></div></div>
+            <div class="et-stats"><span class="et-stat">Rounds<b id="breathRounds">0</b></span></div>
+          </div>
+          <div class="et-row" style="justify-content:center;">
+            <button type="button" class="et-btn primary" id="breathStartBtn">▶ Start</button>
+          </div>
+        </div>
+
+        <div class="tool-card" id="bleachCalcCard">
+          <h2>💧 Water Bleach Calculator</h2>
+          <div class="tool-sub">Disinfect clear water with plain, unscented household bleach (sodium hypochlorite, no added cleaners). Based on EPA / FEMA guidance. If you can, filter cloudy water through a clean cloth first.</div>
+          <div class="et-field">
+            <label for="bleachVol">Water amount: <b id="bleachVolLbl" style="color:#fb923c;">1 gallon (3.8 L)</b></label>
+            <input type="range" class="et-range" id="bleachVol" min="0.25" max="20" step="0.25" value="1">
+          </div>
+          <div class="et-row">
+            <div class="et-seg" id="bleachStrength" role="group" aria-label="Bleach strength">
+              <button type="button" class="active" data-bleach="6" aria-pressed="true">5–6% bleach</button>
+              <button type="button" data-bleach="825" aria-pressed="false">8.25% bleach</button>
+            </div>
+          </div>
+          <label class="et-toggle"><input type="checkbox" id="bleachCloudy"> Cloudy, colored, or very cold water (double the bleach)</label>
+          <div class="et-result">
+            <div style="font-size:13px;color:var(--muted);">Add this much bleach:</div>
+            <div class="et-dose" id="bleachDose">8 drops</div>
+            <div class="et-dose-sub" id="bleachDoseSub"></div>
+            <div class="et-dose-sub">Stir well and <b>wait 30 minutes</b>. The water should have a slight bleach smell; if not, repeat the dose and wait 15 more minutes.</div>
+          </div>
+          <div class="et-row" style="justify-content:center;">
+            <button type="button" class="et-btn primary" id="bleachTimerBtn">⏱ Start 30-minute wait</button>
+            <span class="et-stat">Wait timer<b id="bleachTimerVal">30:00</b></span>
+          </div>
+          <div class="et-prompt" id="bleachTimerMsg"></div>
+        </div>
+
+        <div class="tool-card" id="falloutClockCard">
+          <h2>☢️ Fallout Decay Clock (7-10 Rule)</h2>
+          <div class="tool-sub">After a nuclear blast, fallout radiation drops fast: for every 7-fold increase in time, radiation falls to about 1/10. Sheltering during the first hours and days matters most.</div>
+          <div class="et-row">
+            <button type="button" class="et-btn primary" id="falloutStartBtn">▶ Start clock now (blast just happened)</button>
+            <button type="button" class="et-btn" id="falloutResetBtn">↺ Reset</button>
+          </div>
+          <div class="et-row">
+            <label for="falloutHours" style="font-size:13px;font-weight:700;color:var(--muted);">Or enter hours since the blast:</label>
+            <input type="number" id="falloutHours" min="0" step="0.5" placeholder="e.g. 3" style="width:110px;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:8px 10px;font:inherit;font-size:16px;">
+            <button type="button" class="et-btn" id="falloutSetBtn">Set</button>
+          </div>
+          <div class="et-result">
+            <div style="font-size:13px;color:var(--muted);">Time since blast</div>
+            <div class="et-dose" id="falloutElapsed">Not started</div>
+            <div class="et-dose-sub" id="falloutPct"></div>
+          </div>
+          <table class="et-table">
+            <thead><tr><th>Time after blast</th><th>Radiation remaining</th></tr></thead>
+            <tbody>
+              <tr><td>1 hour</td><td><b>100%</b></td></tr>
+              <tr><td>7 hours</td><td><b>10%</b></td></tr>
+              <tr><td>49 hours (~2 days)</td><td><b>1%</b></td></tr>
+              <tr><td>2 weeks (~343 hours)</td><td><b>0.1%</b></td></tr>
+            </tbody>
+          </table>
+          <div class="et-note"><b>Shelter:</b> Get inside right away — a basement or the middle of a large building, away from windows and outer walls. Stay inside at least 24 hours unless authorities tell you to leave, and keep listening to emergency radio for instructions. This clock is only a rough estimate; follow official guidance.</div>
+        </div>
+
+        <div class="tool-card" id="lightningCard">
+          <h2>⚡ Lightning Distance Calculator</h2>
+          <div class="tool-sub">Tap the button when you see the flash, then tap it again when you hear the thunder. Sound travels about 1 mile every 5 seconds (1 km every 3 seconds).</div>
+          <button type="button" class="et-bigbtn" id="lightningBtn">⚡ Saw Flash</button>
+          <div class="et-row" style="justify-content:center;"><span class="et-stat">Seconds<b id="lightningSecs">0.0</b></span><button type="button" class="et-btn" id="lightningResetBtn">↺ Reset</button></div>
+          <div class="et-result" id="lightningResult" hidden>
+            <div class="et-dose" id="lightningDist"></div>
+            <div><span class="et-badge" id="lightningBadge"></span></div>
+          </div>
+          <div class="et-note"><b>30-30 rule:</b> If thunder follows the flash within 30 seconds (6 miles / 10 km), go indoors now. Wait 30 minutes after the last thunder before going back outside. No place outside is safe during a thunderstorm.</div>
+          <div style="font-size:13px;font-weight:700;color:var(--muted);margin-top:10px;">Last 3 readings</div>
+          <ul class="et-list" id="lightningHistory"><li>No readings yet.</li></ul>
+        </div>
+
+        <div class="tool-card" id="medCardQrCard">
+          <h2>🪪 Offline Medical Card QR</h2>
+          <div class="tool-sub">Enter key medical details and ArkStick makes a QR code right here on the device — no internet. Any phone camera can scan it and read the plain text. Saved only on this device.</div>
+          <div class="et-grid2">
+            <div class="et-field"><label for="mqrName">Name</label><input type="text" id="mqrName" maxlength="80" autocomplete="off"></div>
+            <div class="et-field"><label for="mqrBlood">Blood Type</label><select id="mqrBlood"><option value="">Unknown</option><option>O+</option><option>O-</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option></select></div>
+          </div>
+          <div class="et-field"><label for="mqrAllergies">Allergies</label><textarea id="mqrAllergies" maxlength="300" placeholder="e.g. Penicillin, peanuts"></textarea></div>
+          <div class="et-field"><label for="mqrMeds">Medications</label><textarea id="mqrMeds" maxlength="300" placeholder="e.g. Insulin, inhaler"></textarea></div>
+          <div class="et-field"><label for="mqrConds">Medical Conditions</label><textarea id="mqrConds" maxlength="300" placeholder="e.g. Asthma, diabetes"></textarea></div>
+          <div class="et-field"><label for="mqrContact">Emergency Contact</label><input type="text" id="mqrContact" maxlength="120" placeholder="Name and phone" autocomplete="off"></div>
+          <div class="et-row">
+            <button type="button" class="et-btn primary" id="mqrGenBtn">▣ Generate QR Code</button>
+            <button type="button" class="et-btn" id="mqrClearBtn">Clear saved card</button>
+            <span id="mqrSaved" style="font-size:12.5px;color:var(--muted);"></span>
+          </div>
+          <div class="mqr-wrap" id="mqrOut" hidden>
+            <canvas class="mqr-canvas" id="mqrCanvas" aria-label="Medical card QR code"></canvas>
+            <div class="mqr-side">
+              <div style="font-size:13px;font-weight:700;color:var(--muted);margin-bottom:4px;">Text inside the QR code</div>
+              <div class="mqr-text" id="mqrText"></div>
+              <div class="et-row"><button type="button" class="et-btn" id="mqrPrintBtn">🖨 Print / Save image</button></div>
+              <div id="mqrInfo" style="font-size:12px;color:var(--muted);"></div>
+            </div>
+          </div>
         </div>
 
         <div class="tool-card" id="nightVisionCard">
@@ -8462,5 +8722,701 @@ function logs(x, y) {
   })();
 
 </script>
+
+<script>
+/* ===== ACE-48: Universal Search, emergency mini-tools, organized Tools tab ===== */
+
+/* ArkStick offline QR encoder (byte mode, versions 1-40). Pure JS, no network. */
+window.ArkQR = (function () {
+  var ECC_PER_BLOCK = [
+    [-1,7,10,15,20,26,18,20,24,30,18,20,24,26,30,22,24,28,30,28,28,28,28,30,30,26,28,30,30,30,30,30,30,30,30,30,30,30,30,30,30],
+    [-1,10,16,26,18,24,16,18,22,22,26,30,22,22,24,24,28,28,26,26,26,26,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28],
+    [-1,13,22,18,26,18,24,18,22,20,24,28,26,24,20,30,24,28,28,26,30,28,30,30,30,30,28,30,30,30,30,30,30,30,30,30,30,30,30,30,30],
+    [-1,17,28,22,16,22,28,26,26,24,28,24,28,22,24,24,30,28,28,26,28,30,24,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30]];
+  var NUM_BLOCKS = [
+    [-1,1,1,1,1,1,2,2,2,2,4,4,4,4,4,6,6,6,6,7,8,8,9,9,10,12,12,12,13,14,15,16,17,18,19,19,20,21,22,24,25],
+    [-1,1,1,1,2,2,4,4,4,5,5,5,8,9,9,10,10,11,13,14,16,17,17,18,20,21,23,25,26,28,29,31,33,35,37,38,40,43,45,47,49],
+    [-1,1,1,2,2,4,4,6,6,8,8,8,10,12,16,12,17,16,18,21,20,23,23,25,27,29,34,34,35,38,40,43,45,48,51,53,56,59,62,65,68],
+    [-1,1,1,2,4,4,4,5,6,8,8,11,11,16,16,18,16,19,21,25,25,25,34,30,32,35,37,40,42,45,48,51,54,57,60,63,66,70,74,77,81]];
+  var ECL_FORMAT = [1, 0, 3, 2]; // L, M, Q, H
+
+  function utf8(str) {
+    var out = [], s = unescape(encodeURIComponent(String(str)));
+    for (var i = 0; i < s.length; i++) out.push(s.charCodeAt(i) & 255);
+    return out;
+  }
+  function rawModules(ver) {
+    var r = (16 * ver + 128) * ver + 64;
+    if (ver >= 2) { var n = Math.floor(ver / 7) + 2; r -= (25 * n - 10) * n - 55; if (ver >= 7) r -= 36; }
+    return r;
+  }
+  function dataCodewords(ver, ecl) { return Math.floor(rawModules(ver) / 8) - ECC_PER_BLOCK[ecl][ver] * NUM_BLOCKS[ecl][ver]; }
+  function rsMul(x, y) {
+    var z = 0;
+    for (var i = 7; i >= 0; i--) { z = (z << 1) ^ ((z >>> 7) * 0x11D); z ^= ((y >>> i) & 1) * x; }
+    return z & 255;
+  }
+  function rsDivisor(deg) {
+    var res = []; for (var i = 0; i < deg - 1; i++) res.push(0); res.push(1);
+    var root = 1;
+    for (var d = 0; d < deg; d++) {
+      for (var j = 0; j < deg; j++) { res[j] = rsMul(res[j], root); if (j + 1 < deg) res[j] ^= res[j + 1]; }
+      root = rsMul(root, 2);
+    }
+    return res;
+  }
+  function rsRemainder(data, div) {
+    var res = []; for (var i = 0; i < div.length; i++) res.push(0);
+    for (var k = 0; k < data.length; k++) {
+      var f = data[k] ^ res.shift(); res.push(0);
+      for (var j = 0; j < div.length; j++) res[j] ^= rsMul(div[j], f);
+    }
+    return res;
+  }
+  function addEcc(data, ver, ecl) {
+    var nb = NUM_BLOCKS[ecl][ver], bl = ECC_PER_BLOCK[ecl][ver], raw = Math.floor(rawModules(ver) / 8);
+    var nshort = nb - raw % nb, shortlen = Math.floor(raw / nb), div = rsDivisor(bl), blocks = [], k = 0;
+    for (var i = 0; i < nb; i++) {
+      var dat = data.slice(k, k + shortlen - bl + (i < nshort ? 0 : 1)); k += dat.length;
+      var ecc = rsRemainder(dat, div);
+      if (i < nshort) dat.push(0);
+      blocks.push(dat.concat(ecc));
+    }
+    var out = [];
+    for (var c = 0; c < blocks[0].length; c++) for (var b = 0; b < blocks.length; b++) {
+      if (c !== shortlen - bl || b >= nshort) out.push(blocks[b][c]);
+    }
+    return out;
+  }
+  function alignPos(ver, size) {
+    if (ver === 1) return [];
+    var n = Math.floor(ver / 7) + 2;
+    var step = Math.floor((ver * 8 + n * 3 + 5) / (n * 4 - 4)) * 2;
+    var res = [];
+    for (var i = n - 1; i >= 1; i--) res.push(size - 7 - (n - 1 - i) * step);
+    // rebuild ascending: positions are size-7-(numalign-2)*step ... size-7, plus 6
+    res = [6];
+    var tmp = [];
+    for (var j = n - 1; j >= 1; j--) tmp.push(size - 7 - (j - 1) * step);
+    return res.concat(tmp);
+  }
+
+  function encode(text, eclName) {
+    var ecl = { L: 0, M: 1, Q: 2, H: 3 }[eclName || "M"];
+    if (ecl === undefined) ecl = 1;
+    var bytes = utf8(text);
+    var ver = -1, ccBits;
+    for (var v = 1; v <= 40; v++) {
+      ccBits = v < 10 ? 8 : 16;
+      if (4 + ccBits + bytes.length * 8 <= dataCodewords(v, ecl) * 8) { ver = v; break; }
+    }
+    if (ver < 0) throw new Error("Text too long for a QR code");
+    var bits = [];
+    function put(val, len) { for (var i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1); }
+    put(4, 4); put(bytes.length, ccBits);
+    for (var b = 0; b < bytes.length; b++) put(bytes[b], 8);
+    var cap = dataCodewords(ver, ecl) * 8;
+    put(0, Math.min(4, cap - bits.length));
+    put(0, (8 - bits.length % 8) % 8);
+    for (var pad = 0xEC; bits.length < cap; pad ^= 0xEC ^ 0x11) put(pad, 8);
+    var dcw = [];
+    for (var p = 0; p < bits.length; p += 8) { var x = 0; for (var q = 0; q < 8; q++) x = (x << 1) | bits[p + q]; dcw.push(x); }
+    var all = addEcc(dcw, ver, ecl);
+
+    var size = ver * 4 + 17;
+    var mod = [], fn = [];
+    for (var y = 0; y < size; y++) { mod.push([]); fn.push([]); for (var xx = 0; xx < size; xx++) { mod[y].push(false); fn[y].push(false); } }
+    function setF(x, y, dark) { if (x >= 0 && y >= 0 && x < size && y < size) { mod[y][x] = dark; fn[y][x] = true; } }
+    for (var i2 = 0; i2 < size; i2++) { setF(6, i2, i2 % 2 === 0); setF(i2, 6, i2 % 2 === 0); }
+    function finder(cx, cy) { for (var dy = -4; dy <= 4; dy++) for (var dx = -4; dx <= 4; dx++) { var m = Math.max(Math.abs(dx), Math.abs(dy)); setF(cx + dx, cy + dy, m !== 2 && m !== 4); } }
+    finder(3, 3); finder(size - 4, 3); finder(3, size - 4);
+    var ap = alignPos(ver, size);
+    for (var ai = 0; ai < ap.length; ai++) for (var aj = 0; aj < ap.length; aj++) {
+      if ((ai === 0 && aj === 0) || (ai === 0 && aj === ap.length - 1) || (ai === ap.length - 1 && aj === 0)) continue;
+      for (var dy2 = -2; dy2 <= 2; dy2++) for (var dx2 = -2; dx2 <= 2; dx2++) setF(ap[ai] + dx2, ap[aj] + dy2, Math.max(Math.abs(dx2), Math.abs(dy2)) !== 1);
+    }
+    function drawFormat(mask) {
+      var data = ECL_FORMAT[ecl] << 3 | mask, rem = data;
+      for (var i = 0; i < 10; i++) rem = (rem << 1) ^ ((rem >>> 9) * 0x537);
+      var fb = ((data << 10) | rem) ^ 0x5412;
+      function bit(i) { return ((fb >>> i) & 1) !== 0; }
+      for (var a = 0; a <= 5; a++) setF(8, a, bit(a));
+      setF(8, 7, bit(6)); setF(8, 8, bit(7)); setF(7, 8, bit(8));
+      for (var c2 = 9; c2 < 15; c2++) setF(14 - c2, 8, bit(c2));
+      for (var d2 = 0; d2 < 8; d2++) setF(size - 1 - d2, 8, bit(d2));
+      for (var e2 = 8; e2 < 15; e2++) setF(8, size - 15 + e2, bit(e2));
+      setF(8, size - 8, true);
+    }
+    drawFormat(0);
+    if (ver >= 7) {
+      var rem2 = ver;
+      for (var r2 = 0; r2 < 12; r2++) rem2 = (rem2 << 1) ^ ((rem2 >>> 11) * 0x1F25);
+      var vb = ver << 12 | rem2;
+      for (var vi = 0; vi < 18; vi++) { var vbit = ((vb >>> vi) & 1) !== 0; var va = size - 11 + vi % 3, vbb = Math.floor(vi / 3); setF(va, vbb, vbit); setF(vbb, va, vbit); }
+    }
+    // place data
+    var bi = 0, total = all.length * 8;
+    for (var right = size - 1; right >= 1; right -= 2) {
+      if (right === 6) right = 5;
+      for (var vert = 0; vert < size; vert++) for (var jj = 0; jj < 2; jj++) {
+        var px = right - jj, up = ((right + 1) & 2) === 0, py = up ? size - 1 - vert : vert;
+        if (!fn[py][px] && bi < total) { mod[py][px] = ((all[bi >>> 3] >>> (7 - (bi & 7))) & 1) !== 0; bi++; }
+      }
+    }
+    function maskFn(m, x, y) {
+      switch (m) {
+        case 0: return (x + y) % 2 === 0;
+        case 1: return y % 2 === 0;
+        case 2: return x % 3 === 0;
+        case 3: return (x + y) % 3 === 0;
+        case 4: return (Math.floor(x / 3) + Math.floor(y / 2)) % 2 === 0;
+        case 5: return x * y % 2 + x * y % 3 === 0;
+        case 6: return (x * y % 2 + x * y % 3) % 2 === 0;
+        default: return ((x + y) % 2 + x * y % 3) % 2 === 0;
+      }
+    }
+    function applyMask(m) { for (var y = 0; y < size; y++) for (var x = 0; x < size; x++) if (!fn[y][x] && maskFn(m, x, y)) mod[y][x] = !mod[y][x]; }
+    function penalty() {
+      var res = 0;
+      function line(get) {
+        var runs = [], color = get(0), len = 0;
+        for (var i = 0; i < size; i++) { if (get(i) === color) len++; else { runs.push(len); color = get(i); len = 1; } }
+        runs.push(len);
+        var s = 0; for (var r = 0; r < runs.length; r++) if (runs[r] >= 5) s += 3 + (runs[r] - 5);
+        // finder-like 1:1:3:1:1 with 4 light on either side
+        var seq = [color0(get)].concat([]);
+        return s;
+      }
+      function color0() { return false; }
+      // simpler explicit scan
+      function scan(get) {
+        var score = 0, runColor = get(0), runLen = 1;
+        for (var i = 1; i <= size; i++) {
+          if (i < size && get(i) === runColor) runLen++;
+          else { if (runLen >= 5) score += 3 + runLen - 5; runColor = i < size ? get(i) : runColor; runLen = 1; }
+        }
+        var arr = []; for (var k = 0; k < size; k++) arr.push(get(k) ? 1 : 0);
+        var str = "0000" + arr.join("") + "0000";
+        var idx = 0;
+        while ((idx = str.indexOf("1011101", idx)) !== -1) {
+          var before = str.slice(Math.max(0, idx - 4), idx), after = str.slice(idx + 7, idx + 11);
+          if (/(^|0{4})$/.test(before) && idx >= 4 || /^0{4}/.test(after)) score += 40;
+          idx += 1;
+        }
+        return score;
+      }
+      for (var y = 0; y < size; y++) res += scan((function (yy) { return function (i) { return mod[yy][i]; }; })(y));
+      for (var x = 0; x < size; x++) res += scan((function (xx) { return function (i) { return mod[i][xx]; }; })(x));
+      for (var y2 = 0; y2 < size - 1; y2++) for (var x2 = 0; x2 < size - 1; x2++) if (mod[y2][x2] === mod[y2][x2 + 1] && mod[y2][x2] === mod[y2 + 1][x2] && mod[y2][x2] === mod[y2 + 1][x2 + 1]) res += 3;
+      var dark = 0; for (var y3 = 0; y3 < size; y3++) for (var x3 = 0; x3 < size; x3++) if (mod[y3][x3]) dark++;
+      var totalM = size * size;
+      var k = Math.ceil(Math.abs(dark * 20 - totalM * 10) / totalM) - 1;
+      res += Math.max(0, k) * 10;
+      return res;
+    }
+    var best = 0, bestScore = Infinity, cur = -1;
+    for (var m = 0; m < 8; m++) {
+      applyMask(m); drawFormat(m);
+      var sc = penalty();
+      if (sc < bestScore) { bestScore = sc; best = m; }
+      applyMask(m); // undo
+    }
+    applyMask(best); drawFormat(best);
+    return { size: size, version: ver, modules: mod, mask: best };
+  }
+
+  function draw(canvas, text, opts) {
+    opts = opts || {};
+    var qr = encode(text, opts.ecl || "M");
+    var quiet = 4, scale = opts.scale || Math.max(3, Math.floor(320 / (qr.size + quiet * 2)));
+    var px = (qr.size + quiet * 2) * scale;
+    canvas.width = px; canvas.height = px;
+    var ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, px, px);
+    ctx.fillStyle = "#000000";
+    for (var y = 0; y < qr.size; y++) for (var x = 0; x < qr.size; x++) if (qr.modules[y][x]) ctx.fillRect((x + quiet) * scale, (y + quiet) * scale, scale, scale);
+    return qr;
+  }
+  return { encode: encode, draw: draw };
+})();
+
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+  function goTab(name) {
+    var b = document.querySelector('.tab-btn[data-tab="' + name + '"]');
+    if (b) b.click();
+    else if (typeof switchTab === "function") switchTab(name);
+  }
+  function flash(el) { if (!el) return; el.classList.remove("ark-flash"); void el.offsetWidth; el.classList.add("ark-flash"); setTimeout(function () { el.classList.remove("ark-flash"); }, 1700); }
+  function scrollToEl(el, block) { if (!el) return; setTimeout(function () { try { el.scrollIntoView({ behavior: "smooth", block: block || "start" }); } catch (e) { el.scrollIntoView(); } flash(el); }, 140); }
+
+  /* ---------- Organize Tools tab into sections + quick-jump bar ---------- */
+  (function organizeTools() {
+    var inner = document.querySelector("#view-tools .tools-inner");
+    if (!inner || $("toolsJumpBar")) return;
+    var morseCard = $("morseInput") ? $("morseInput").closest(".tool-card") : null;
+    var chartCard = $("morseChart") ? $("morseChart").closest(".tool-card") : null;
+    if (morseCard && !morseCard.id) morseCard.id = "morseCard";
+    if (chartCard && !chartCard.id) chartCard.id = "morseChartCard";
+    var groups = [
+      { id: "toolsSecMedical", icon: "🚑", title: "Emergency &amp; Medical", sub: "Life-saving rhythm, calm, and medical info", cards: ["cprMetronomeCard", "calmBreathingCard", "medCardQrCard"] },
+      { id: "toolsSecHazards", icon: "💧", title: "Water, Shelter &amp; Hazards", sub: "Clean water, fallout, and storm safety", cards: ["bleachCalcCard", "falloutClockCard", "lightningCard"] },
+      { id: "toolsSecComms", icon: "📡", title: "Comms &amp; Identification", sub: "Photo ID, signaling, and radio", cards: ["photoIdCard", "morseCard", "morseChartCard", "radioCommsCard", "noaaRadioCard", "amfmRadioCard"] },
+      { id: "toolsSecRef", icon: "🧰", title: "Reference &amp; Display", sub: "Conversions, official PDFs, and night vision", cards: ["conversionsCard", "pdfShelfCard", "nightVisionCard"] }
+    ];
+    var jumps = [
+      ["photoIdCard", "📷 Photo ID"], ["cprMetronomeCard", "❤️ CPR"], ["calmBreathingCard", "🌬️ Breathing"], ["medCardQrCard", "🪪 Medical QR"],
+      ["bleachCalcCard", "💧 Bleach Calc"], ["falloutClockCard", "☢️ Fallout"], ["lightningCard", "⚡ Lightning"],
+      ["noaaRadioCard", "🌦️ NOAA Radio"], ["amfmRadioCard", "📻 AM/FM"], ["morseCard", "📡 Morse"],
+      ["conversionsCard", "🔁 Conversions"], ["pdfShelfCard", "📄 PDFs"], ["nightVisionCard", "🌙 Night Vision"]
+    ];
+    var bar = document.createElement("nav");
+    bar.className = "tools-jump"; bar.id = "toolsJumpBar"; bar.setAttribute("aria-label", "Jump to a tool");
+    bar.innerHTML = '<div class="tools-jump-lbl">Jump to</div><div class="tools-jump-pills">' + jumps.map(function (j) { return '<button type="button" class="tj-pill" data-jump="' + j[0] + '">' + j[1] + "</button>"; }).join("") + "</div>";
+    inner.appendChild(bar);
+    var placed = {};
+    groups.forEach(function (g) {
+      var sec = document.createElement("section");
+      sec.className = "tools-sec"; sec.id = g.id; sec.setAttribute("aria-labelledby", g.id + "H");
+      sec.innerHTML = '<div class="tools-sec-h"><span class="tools-sec-ico" aria-hidden="true">' + g.icon + '</span><div><h2 id="' + g.id + 'H">' + g.title + '</h2><p>' + g.sub + "</p></div></div>";
+      g.cards.forEach(function (cid) { var c = $(cid); if (c) { sec.appendChild(c); placed[cid] = 1; } });
+      inner.appendChild(sec);
+    });
+    // any other cards that exist (future additions) go into Reference
+    Array.prototype.slice.call(inner.children).forEach(function (ch) {
+      if (ch.classList && ch.classList.contains("tool-card")) $("toolsSecRef").appendChild(ch);
+    });
+    bar.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-jump]"); if (!b) return;
+      bar.querySelectorAll(".tj-pill").forEach(function (p) { p.classList.toggle("active", p === b); });
+      scrollToEl($(b.dataset.jump));
+    });
+  })();
+
+  /* ---------- Universal Search ---------- */
+  (function universalSearch() {
+    var input = $("uSearchInput"), out = $("uSearchResults"), clear = $("uSearchClear");
+    if (!input || !out) return;
+    var BUILTIN_VIDEOS = [{"file":"videos/bowline-knot.mp4","title":"How to Tie a Bowline Knot","category":"Knots"},{"file":"videos/bowline-on-a-bight.mp4","title":"Bowline on a Bight (animated)","category":"Knots"},{"file":"videos/cpr-chest-compressions.mp4","title":"CPR Chest Compressions on a Training Dummy","category":"First Aid"},{"file":"videos/cpr-how-to-save-lives-en.mp4","title":"How to Save Lives with CPR (English)","category":"First Aid"},{"file":"videos/heimlich-choking-first-aid.mp4","title":"Choking First Aid: Back Blows & the Heimlich Maneuver","category":"First Aid"},{"file":"videos/boil-water-advisory.mp4","title":"Boil Water Advisory: Make Tap Water Safe","category":"Water"},{"file":"videos/finding-and-purifying-water.mp4","title":"Finding & Purifying Water (FAA Survival Training)","category":"Water"},{"file":"videos/tropical-shelter-and-fire.mp4","title":"Tropical Shelter Building & Fire (FAA Survival Training)","category":"Shelter"},{"file":"videos/cold-weather-shelter.mp4","title":"Cold-Weather Shelter: Site, Materials & Insulation (FAA Survival Training)","category":"Shelter"},{"file":"videos/fire-flint-and-tinder.mp4","title":"Making Fire with Flint & Steel and Tinder","category":"Fire"},{"file":"videos/figure-eight-loop-knot.mp4","title":"How to Tie a Figure-Eight Loop","category":"Knots"},{"file":"videos/siberian-hitch-knot.mp4","title":"Tying the Siberian Hitch (Quick-Release Hitch)","category":"Knots"},{"file":"videos/prevent-carbon-monoxide-generator-safety.mp4","title":"Prevent Carbon Monoxide Poisoning: Generator Safety","category":"Home Preparedness"},{"file":"videos/emergency-kit-essentials.mp4","title":"Recipe for Preparedness: Emergency Kit Essentials","category":"Home Preparedness"},{"file":"videos/faa-cold-land-survival-full.mp4","title":"Aircrew Survival: Cold Land Survival (full film)","category":"Shelter"},{"file":"videos/faa-hot-land-survival-full.mp4","title":"Aircrew Survival: Hot Land Survival (full film)","category":"Water"},{"file":"videos/faa-survival-kits-rafts-accessories.mp4","title":"Aircrew Survival: Survival Kits, Rafts & Accessories","category":"Survival Basics"},{"file":"videos/faa-survival-medicine.mp4","title":"Aircrew Survival: Survival Medicine (first aid)","category":"First Aid"},{"file":"videos/faa-surviving-on-open-water.mp4","title":"Aircrew Survival: Surviving on Open Water","category":"Survival Basics"},{"file":"videos/faa-survival-signalling.mp4","title":"Aircrew Survival: Survival Signalling","category":"Signaling & Rescue"},{"file":"videos/faa-tropical-survival-full.mp4","title":"Aircrew Survival: Tropical Survival (full film)","category":"Shelter"},{"file":"videos/faa-will-to-survive.mp4","title":"Aircrew Survival: The Will to Survive","category":"Survival Basics"},{"file":"videos/alaska-canning-fish-in-jars.mp4","title":"Canning Fish in Jars (pressure canning)","category":"Food Preservation"},{"file":"videos/alaska-canning-game-meat-in-jars.mp4","title":"Canning Game Meat in Jars (pressure canning)","category":"Food Preservation"},{"file":"videos/alaska-canning-game-meat-in-cans.mp4","title":"Canning Game Meat in Cans","category":"Food Preservation"},{"file":"videos/alaska-canning-fish-in-cans.mp4","title":"Canning Fish in Cans","category":"Food Preservation"},{"file":"videos/alaska-assembling-a-can-sealer.mp4","title":"Assembling a Can Sealer","category":"Food Preservation"},{"file":"videos/cdc-wash-your-hands.mp4","title":"Wash Your Hands! (CDC)","category":"Hygiene & Health"},{"file":"videos/cdc-hand-hygiene-saves-lives.mp4","title":"Hand Hygiene Saves Lives (CDC)","category":"Hygiene & Health"},{"file":"videos/cdc-fight-germs-wash-your-hands.mp4","title":"Fight Germs. Wash Your Hands! (CDC demonstration)","category":"Hygiene & Health"},{"file":"videos/cdc-what-to-know-about-handwashing.mp4","title":"What You Need To Know About Handwashing (CDC)","category":"Hygiene & Health"},{"file":"videos/cdc-clean-hands-prevent-flu.mp4","title":"Clean Hands Help Prevent the Flu (CDC)","category":"Hygiene & Health"},{"file":"videos/cdc-after-hurricane-carbon-monoxide.mp4","title":"After a Hurricane: Carbon Monoxide Poisoning (CDC)","category":"Home Preparedness"},{"file":"videos/cdc-after-hurricane-floodwater-dangers.mp4","title":"After a Hurricane: Floodwater is Dangerous (CDC)","category":"Home Preparedness"},{"file":"videos/cdc-removing-standing-water.mp4","title":"Remove Standing Water to Stop Mosquitoes (CDC)","category":"Home Preparedness"},{"file":"videos/cdc-extreme-heat-prepare.mp4","title":"Extreme Heat: Prepare & Protect (CDC)","category":"Weather & Environment"},{"file":"videos/cdc-stay-cool-extreme-heat.mp4","title":"How to Stay Cool in Extreme Heat (CDC)","category":"Weather & Environment"},{"file":"videos/cdc-mad-about-preparedness.mp4","title":"Mad About Preparedness (CDC)","category":"Home Preparedness"},{"file":"videos/cdc-refrigerate-perishables-within-2-hours.mp4","title":"Refrigerate Perishable Food Within 2 Hours (CDC)","category":"Food Safety"},{"file":"videos/cdc-use-food-thermometer.mp4","title":"Use a Food Thermometer While Cooking (CDC)","category":"Food Safety"},{"file":"videos/cdc-wash-hands-preparing-food.mp4","title":"Wash Hands Before, During & After Preparing Food (CDC)","category":"Food Safety"},{"file":"videos/cdc-bake-safely.mp4","title":"Bake Safely: Don't Eat Raw Dough (CDC)","category":"Food Safety"},{"file":"videos/cdc-five-signs-severe-food-poisoning.mp4","title":"Five Signs of Severe Food Poisoning (CDC)","category":"Food Safety"},{"file":"videos/cdc-food-safety-four-steps.mp4","title":"Food Safety: Four Simple Steps (CDC)","category":"Food Safety"},{"file":"videos/cdc-gear-up-for-food-safety.mp4","title":"Gear Up for Food Safety (CDC)","category":"Food Safety"},{"file":"videos/cdc-keep-foods-separate.mp4","title":"Keep Foods Separate to Avoid Cross-Contamination (CDC)","category":"Food Safety"},{"file":"videos/cdc-prevent-food-poisoning-tips.mp4","title":"Prevent Food Poisoning: Handling & Preparing Common Foods (CDC)","category":"Food Safety"},{"file":"videos/cdc-higher-risk-food-poisoning.mp4","title":"People at Higher Risk for Food Poisoning (CDC)","category":"Food Safety"},{"file":"videos/bottle-sling-knot.mp4","title":"Bottle Sling Knot (carry a bottle by rope)","category":"Knots"},{"file":"videos/overhand-knot.mp4","title":"How to Tie an Overhand Knot","category":"Knots"},{"file":"videos/figure-eight-knot.mp4","title":"How to Tie a Figure-Eight Knot (stopper knot)","category":"Knots"},{"file":"videos/bowline-knot-demo.mp4","title":"Tying a Bowline (Palstek demonstration)","category":"Knots"},{"file":"videos/bowline-breton-method.mp4","title":"Bowline by the Breton Method (French demonstration)","category":"Knots"},{"file":"videos/weavers-knot.mp4","title":"Weaver's Knot (joining two ropes)","category":"Knots"},{"file":"videos/bowline-on-a-coil.mp4","title":"Bowline on a Coil (animated)","category":"Knots"},{"file":"videos/tying-middle-of-rope-to-eye.mp4","title":"Tying the Middle of a Rope to an Eye (bowline with a bight) & Trucker's Hitch","category":"Knots"},{"file":"videos/hang-hammock-between-trees.mp4","title":"How to Hang a Hammock Between Two Trees","category":"Shelter"},{"file":"videos/abdominal-thrusts-heimlich.mp4","title":"Abdominal Thrusts (Heimlich Maneuver) Demonstration","category":"First Aid"},{"file":"videos/cpr-demonstration-spanish.mp4","title":"CPR Demonstration (Spanish narration)","category":"First Aid"},{"file":"videos/cpr-pregnant-woman-spanish.mp4","title":"CPR on a Pregnant Woman (Spanish narration)","category":"First Aid"},{"file":"videos/emergency-response-unconscious-person-spanish.mp4","title":"Finding an Unconscious Person: Check & Call for Help (Spanish narration)","category":"First Aid"},{"file":"videos/save-a-life-cymru-cpr-training.mp4","title":"Save a Life Cymru: CPR & Defibrillator Training (UK)","category":"First Aid"},{"file":"videos/alaska-collecting-wild-berries.mp4","title":"Collecting & Using Alaska's Wild Berries","category":"Food Preservation"},{"file":"videos/alaska-infusing-vinegars.mp4","title":"Infusing Vinegars","category":"Food Preservation"},{"file":"videos/alaska-pickling-vegetables.mp4","title":"Pickling Vegetables","category":"Food Preservation"},{"file":"videos/alaska-overview-of-drying-food.mp4","title":"Overview of Drying Food (fruits, vegetables, herbs, fruit leather)","category":"Food Preservation"}];
+    var VIDEOS = null;
+    fetch("videos.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (v) { if (Array.isArray(v) && v.length) { VIDEOS = v; if (input.value.trim()) run(); } }).catch(function () {});
+    var TOOLS = [
+      { id: "photoIdCard", icon: "📷", name: "Offline Photo ID (Vision AI)", kw: "photo camera identify plant mushroom bite rash gear vision picture" },
+      { id: "cprMetronomeCard", icon: "❤️", name: "CPR Rhythm Metronome", kw: "cpr metronome compressions heartbeat 110 bpm breaths resuscitation" },
+      { id: "calmBreathingCard", icon: "🌬️", name: "Calm Breathing Timer", kw: "breathing calm panic anxiety box breath relax" },
+      { id: "medCardQrCard", icon: "🪪", name: "Offline Medical Card QR", kw: "medical card qr blood type allergies medications conditions emergency contact" },
+      { id: "bleachCalcCard", icon: "💧", name: "Water Bleach Calculator", kw: "bleach water purify disinfect drops gallons chlorine" },
+      { id: "falloutClockCard", icon: "☢️", name: "Fallout Decay Clock (7-10 Rule)", kw: "fallout radiation nuclear decay 7-10 blast shelter" },
+      { id: "lightningCard", icon: "⚡", name: "Lightning Distance Calculator", kw: "lightning thunder flash storm distance 30-30" },
+      { id: "noaaRadioCard", icon: "🌦️", name: "NOAA Weather Radio", kw: "noaa weather radio alerts same transmitter frequency" },
+      { id: "amfmRadioCard", icon: "📻", name: "Normal Radio (AM / FM)", kw: "am fm radio station broadcast news" },
+      { id: "morseCard", icon: "📡", name: "Morse Code Translator &amp; Signaler", kw: "morse code sos signal flash beeper lamp" },
+      { id: "morseChartCard", icon: "🔤", name: "Morse Code Chart", kw: "morse chart alphabet" },
+      { id: "radioCommsCard", icon: "📻", name: "Radio &amp; Comms", kw: "radio comms communication frequencies" },
+      { id: "conversionsCard", icon: "🔁", name: "Unit &amp; Survival Conversions", kw: "convert units conversion temperature gallons liters" },
+      { id: "pdfShelfCard", icon: "📄", name: "PDF Shelf: Official Manuals", kw: "pdf manuals fema usda red cross" },
+      { id: "nightVisionCard", icon: "🌙", name: "Night Vision Mode", kw: "night vision red dark mode" }
+    ];
+    var MAPS = [
+      { icon: "🗺️", name: "Offline Maps", sub: "US map with roads, topo, trails & satellite", kw: "map maps roads topo trails satellite navigation" },
+      { icon: "🏥", name: "Emergency POIs: Hospitals", sub: "Maps tab • Emergency POIs", kw: "hospital hospitals poi emergency medical clinic", poi: "hospital" },
+      { icon: "🚒", name: "Emergency POIs: Fire Stations", sub: "Maps tab • Emergency POIs", kw: "fire station stations poi emergency", poi: "fire" },
+      { icon: "💧", name: "Emergency POIs: Water Sources", sub: "Maps tab • Emergency POIs", kw: "water source sources poi well spring", poi: "water" },
+      { icon: "⛺", name: "Emergency POIs: Shelters", sub: "Maps tab • Emergency POIs", kw: "shelter shelters poi refuge", poi: "shelter" },
+      { icon: "📍", name: "Map Pins &amp; Pin Planner", sub: "Maps tab • saved pins", kw: "pin pins planner bug out rally cache" }
+    ];
+    function kb() { return (typeof KB !== "undefined" && KB) || window.ArkKB || null; }
+    function words(q) { return q.toLowerCase().split(/[^a-z0-9+]+/).filter(function (w) { return w.length > 1 || /\d/.test(w); }); }
+    function score(text, ws, q) {
+      var t = String(text || "").toLowerCase(), s = 0;
+      if (t.indexOf(q) !== -1) s += 5;
+      var hit = 0;
+      ws.forEach(function (w) { if (t.indexOf(w) !== -1) { hit++; s += 2; if (new RegExp("\\b" + w.replace(/[+]/g, "\\+")).test(t)) s += 1; } });
+      return hit === ws.length || s >= 5 ? s : (hit > 0 && ws.length > 1 ? s * 0.4 : 0);
+    }
+    function top(arr, n) { return arr.sort(function (a, b) { return b.s - a.s; }).slice(0, n); }
+    function searchGuides(q, ws) {
+      var K = kb(); if (!K || !K.guides) return [];
+      var res = [];
+      K.guides.forEach(function (g) {
+        var gs = score(g.title + " " + (g.source || ""), ws, q);
+        if (gs > 0) res.push({ s: gs + 1, icon: "📚", title: g.title, sub: (g.sections || []).length + " sections", guide: g.id });
+        (g.sections || []).forEach(function (sec) {
+          var ss = score(sec.title, ws, q);
+          if (ss > 0) res.push({ s: ss, icon: "📄", title: sec.title, sub: g.title, guide: g.id, section: sec.id });
+        });
+      });
+      return top(res, 6);
+    }
+    function searchVideos(q, ws) {
+      var list = VIDEOS || BUILTIN_VIDEOS;
+      return top(list.map(function (v) { return { s: score(v.title + " " + (v.category || "") + " " + (v.desc || ""), ws, q), icon: "🎬", title: v.title, sub: (v.category || "Video") + (v.duration ? " • " + v.duration : ""), file: v.file }; }).filter(function (x) { return x.s > 0; }), 5);
+    }
+    function searchTools(q, ws) {
+      return top(TOOLS.map(function (t) { return { s: score(t.name.replace(/&amp;/g, "&") + " " + t.kw, ws, q), icon: t.icon, title: t.name, sub: "Tools tab", tool: t.id }; }).filter(function (x) { return x.s > 0; }), 6);
+    }
+    function searchMaps(q, ws) {
+      return top(MAPS.map(function (m) { return { s: score(m.name.replace(/&amp;/g, "&") + " " + m.kw, ws, q), icon: m.icon, title: m.name, sub: m.sub || "Maps tab", map: true, poi: m.poi }; }).filter(function (x) { return x.s > 0; }), 4);
+    }
+    var current = [];
+    function group(label, items) {
+      if (!items.length) return "";
+      var h = '<div class="us-group"><div class="us-group-h">' + label + "</div>";
+      items.forEach(function (it) {
+        var idx = current.push(it) - 1;
+        h += '<button type="button" class="us-item" data-us="' + idx + '"><span class="us-ico">' + it.icon + '</span><span class="us-txt"><span class="us-title" style="display:block">' + esc(it.title) + '</span><span class="us-sub" style="display:block">' + esc(it.sub || "") + '</span></span><span class="us-go">›</span></button>';
+      });
+      return h + "</div>";
+    }
+    function run() {
+      var q = input.value.trim().toLowerCase();
+      clear.hidden = !input.value;
+      if (!q) { out.hidden = true; out.innerHTML = ""; return; }
+      var ws = words(q); if (!ws.length) ws = [q];
+      current = [];
+      var html = group("📚 Survival Guides", searchGuides(q, ws)) + group("🎬 Offline How-To Videos", searchVideos(q, ws)) + group("🧰 Tools", searchTools(q, ws)) + group("🗺️ Maps &amp; Emergency POIs", searchMaps(q, ws));
+      out.innerHTML = html || '<div class="us-empty">No matches for “' + esc(input.value.trim()) + '”. Try a simpler word like “water”, “cpr”, or “knot”.</div>';
+      out.hidden = false;
+    }
+    function openResult(it) {
+      if (it.guide) {
+        goTab("guides");
+        var lb = document.querySelector('[data-gpanel-btn="library"]'); if (lb) lb.click();
+        setTimeout(function () {
+          var ls = $("libSearch");
+          if (ls && ls.value) { ls.value = ""; ls.dispatchEvent(new Event("input", { bubbles: true })); }
+          var K = kb(), g = K && K.guides.filter(function (x) { return x.id === it.guide; })[0];
+          var sid = it.section || (g && g.sections && g.sections[0] && g.sections[0].id);
+          var card = document.querySelector('.gcard[data-guide-id="' + it.guide + '"]');
+          if (card && !card.classList.contains("open")) { var hd = card.querySelector(".gcard-head"); if (hd) hd.click(); }
+          var sb = sid ? document.querySelector('.gcard[data-guide-id="' + it.guide + '"] .sec-item[data-sec-id="' + sid + '"]') : null;
+          if (sb) sb.click();
+          else if (window.ArkOpenLibGuide) window.ArkOpenLibGuide(it.guide);
+          var r = $("libReader"); if (r) { try { r.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e2) {} }
+        }, 120);
+      } else if (it.file) {
+        goTab("guides");
+        var vb = document.querySelector('[data-gpanel-btn="visuals"]'); if (vb) vb.click();
+        setTimeout(function () {
+          var vids = Array.prototype.slice.call(document.querySelectorAll("#vidGrid video"));
+          var want = String(it.file).replace(/^\/+/, "");
+          var v = vids.filter(function (x) { return (x.getAttribute("src") || "").replace(/^\/+/, "") === want; })[0];
+          if (v) { var card = v.closest(".vid-card"); card.scrollIntoView({ behavior: "smooth", block: "center" }); flash(card); try { v.play().catch(function () {}); } catch (e) {} }
+        }, 260);
+      } else if (it.tool) {
+        goTab("tools");
+        scrollToEl($(it.tool));
+      } else if (it.map) {
+        goTab("maps");
+        setTimeout(function () {
+          if (it.poi) { var p = document.querySelector('.rmap-poi-pill[data-poi="' + it.poi + '"]'); if (p && p.getAttribute("aria-pressed") === "false") p.click(); }
+          var el = it.poi ? $("rmapPoiBar") : $("mapPlannerCard");
+          if (el) { el.scrollIntoView({ behavior: "smooth", block: it.poi ? "center" : "start" }); flash(el); }
+        }, 200);
+      }
+    }
+    input.addEventListener("input", run);
+    input.addEventListener("focus", function () { if (input.value.trim()) run(); });
+    input.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") { input.value = ""; run(); input.blur(); }
+      if (e.key === "Enter") { e.preventDefault(); if (current.length) openResult(current[0]); }
+    });
+    clear.addEventListener("click", function () { input.value = ""; run(); input.focus(); });
+    out.addEventListener("click", function (e) { var b = e.target.closest("[data-us]"); if (b) openResult(current[+b.dataset.us]); });
+  })();
+
+  /* ---------- CPR Rhythm Metronome ---------- */
+  (function cpr() {
+    var startBtn = $("cprStartBtn"); if (!startBtn) return;
+    var circle = $("cprCircle"), prompt = $("cprPrompt"), muteBtn = $("cprMuteBtn"), breathBtn = $("cprBreathDoneBtn");
+    var BPM = 110, INTERVAL = 60000 / BPM;
+    var running = false, pausedForBreaths = false, inCycle = 0, total = 0, cycles = 0, startedAt = 0, elapsedBefore = 0;
+    var nextBeat = 0, timer = null, muted = false, actx = null, who = "adult";
+    function fmt(ms) { var s = Math.floor(ms / 1000); return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2); }
+    function click() {
+      if (muted) return;
+      try {
+        if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+        if (actx.state === "suspended") actx.resume();
+        var t = actx.currentTime, o = actx.createOscillator(), g = actx.createGain();
+        o.type = "square"; o.frequency.value = inCycle === 0 ? 1320 : 880;
+        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.35, t + 0.005); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.06);
+        o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + 0.07);
+      } catch (e) {}
+    }
+    function render() {
+      $("cprBeatNum").textContent = inCycle;
+      $("cprTotal").textContent = total;
+      $("cprCycles").textContent = cycles;
+      var el = elapsedBefore + (running && startedAt ? Date.now() - startedAt : 0);
+      $("cprTime").textContent = fmt(el);
+    }
+    function beat() {
+      if (!running || pausedForBreaths) return;
+      inCycle++; total++;
+      click();
+      circle.classList.add("beat"); setTimeout(function () { circle.classList.remove("beat"); }, 110);
+      if (navigator.vibrate && !muted) { try { navigator.vibrate(25); } catch (e) {} }
+      if (inCycle >= 30) {
+        pausedForBreaths = true; cycles++;
+        prompt.textContent = "30 compressions done — give 2 rescue breaths, then continue";
+        breathBtn.hidden = false;
+        startBtn.textContent = "⏸ Pause";
+      } else {
+        prompt.textContent = "Push hard and fast • " + (30 - inCycle) + " to go";
+      }
+      render();
+    }
+    function loop() {
+      if (!running) return;
+      var now = performance.now();
+      while (nextBeat <= now && running && !pausedForBreaths) { beat(); nextBeat += INTERVAL; }
+      render();
+      timer = setTimeout(loop, 20);
+    }
+    function start() {
+      try { if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)(); if (actx && actx.state === "suspended") actx.resume(); } catch (e) {}
+      running = true; pausedForBreaths = false; startedAt = Date.now(); nextBeat = performance.now();
+      startBtn.textContent = "⏸ Pause"; startBtn.classList.remove("primary"); startBtn.classList.add("stop");
+      breathBtn.hidden = true;
+      prompt.textContent = "Push hard and fast on every beat";
+      loop();
+    }
+    function pause() {
+      running = false; clearTimeout(timer);
+      if (startedAt) elapsedBefore += Date.now() - startedAt; startedAt = 0;
+      startBtn.textContent = "▶ Resume"; startBtn.classList.add("primary"); startBtn.classList.remove("stop");
+      if (!pausedForBreaths) prompt.textContent = "Paused";
+      render();
+    }
+    startBtn.addEventListener("click", function () { if (running) pause(); else start(); });
+    breathBtn.addEventListener("click", function () {
+      inCycle = 0; pausedForBreaths = false; breathBtn.hidden = true;
+      if (!running) { start(); return; }
+      nextBeat = performance.now(); prompt.textContent = "Push hard and fast on every beat"; render();
+    });
+    $("cprResetBtn").addEventListener("click", function () {
+      pause(); inCycle = 0; total = 0; cycles = 0; elapsedBefore = 0; pausedForBreaths = false; breathBtn.hidden = true;
+      startBtn.textContent = "▶ Start"; prompt.textContent = "Press Start and push on every beat"; render();
+    });
+    muteBtn.addEventListener("click", function () {
+      muted = !muted; muteBtn.textContent = muted ? "🔇 Muted" : "🔊 Sound On"; muteBtn.setAttribute("aria-pressed", muted ? "true" : "false");
+    });
+    $("cprWho").addEventListener("click", function (e) {
+      var b = e.target.closest("[data-cpr-who]"); if (!b) return;
+      who = b.dataset.cprWho;
+      $("cprWho").querySelectorAll("button").forEach(function (x) { var on = x === b; x.classList.toggle("active", on); x.setAttribute("aria-pressed", on ? "true" : "false"); });
+      $("cprDepthNote").innerHTML = who === "child"
+        ? "<b>Child (1 year to puberty):</b> 30 compressions, then 2 rescue breaths (15:2 if two rescuers). Depth about 2 inches (5 cm), or one-third the chest depth. Rate 100–120 per minute."
+        : "<b>Adult:</b> 30 compressions, then 2 rescue breaths. Depth at least 2 inches (5 cm), no more than 2.4 inches (6 cm). Rate 100–120 per minute.";
+    });
+  })();
+
+  /* ---------- Calm Breathing Timer ---------- */
+  (function breathing() {
+    var btn = $("breathStartBtn"); if (!btn) return;
+    var circle = $("breathCircle"), phaseEl = $("breathPhase"), countEl = $("breathCount");
+    var mode = "calm", running = false, t0 = 0, raf = null, rounds = 0;
+    var PATTERNS = {
+      calm: [{ n: "Breathe in", d: 4, to: 1 }, { n: "Breathe out", d: 6, to: 0.62 }],
+      box: [{ n: "Breathe in", d: 4, to: 1 }, { n: "Hold", d: 4, to: 1 }, { n: "Breathe out", d: 4, to: 0.62 }, { n: "Hold", d: 4, to: 0.62 }]
+    };
+    function cycleLen() { return PATTERNS[mode].reduce(function (a, p) { return a + p.d; }, 0); }
+    function frame() {
+      if (!running) return;
+      var el = (performance.now() - t0) / 1000, len = cycleLen();
+      rounds = Math.floor(el / len); $("breathRounds").textContent = rounds;
+      var t = el % len, p = PATTERNS[mode], startScale = 0.62, idx = 0;
+      for (var i = 0; i < p.length; i++) { if (t < p[i].d) { idx = i; break; } t -= p[i].d; }
+      var from = idx === 0 ? p[p.length - 1].to : p[idx - 1].to;
+      var k = Math.min(1, t / p[idx].d), e = 0.5 - 0.5 * Math.cos(Math.PI * k);
+      var sc = from + (p[idx].to - from) * e;
+      circle.style.transform = "scale(" + sc.toFixed(3) + ")";
+      phaseEl.textContent = p[idx].n;
+      countEl.textContent = Math.ceil(p[idx].d - t) || 1;
+      raf = requestAnimationFrame(frame);
+    }
+    function stop() {
+      running = false; cancelAnimationFrame(raf);
+      btn.textContent = "▶ Start"; btn.classList.add("primary"); btn.classList.remove("stop");
+      phaseEl.textContent = "Ready"; countEl.textContent = ""; circle.style.transform = "scale(.62)";
+    }
+    btn.addEventListener("click", function () {
+      if (running) { stop(); return; }
+      running = true; t0 = performance.now(); rounds = 0;
+      btn.textContent = "⏹ Stop"; btn.classList.remove("primary"); btn.classList.add("stop");
+      frame();
+    });
+    $("breathMode").addEventListener("click", function (e) {
+      var b = e.target.closest("[data-breath]"); if (!b) return;
+      mode = b.dataset.breath;
+      $("breathMode").querySelectorAll("button").forEach(function (x) { var on = x === b; x.classList.toggle("active", on); x.setAttribute("aria-pressed", on ? "true" : "false"); });
+      if (running) t0 = performance.now();
+    });
+  })();
+
+  /* ---------- Water Bleach Calculator ---------- */
+  (function bleach() {
+    var vol = $("bleachVol"); if (!vol) return;
+    var strength = "6", timer = null, left = 1800, endAt = 0;
+    function frac(tsp) {
+      var opts = [[1 / 8, "1/8"], [1 / 4, "1/4"], [1 / 3, "1/3"], [3 / 8, "3/8"], [1 / 2, "1/2"], [5 / 8, "5/8"], [2 / 3, "2/3"], [3 / 4, "3/4"], [7 / 8, "7/8"], [1, "1"], [1.25, "1 1/4"], [1.5, "1 1/2"], [1.75, "1 3/4"], [2, "2"], [2.5, "2 1/2"], [3, "3"], [3.5, "3 1/2"], [4, "4"], [5, "5"], [6, "6"], [7, "7"], [8, "8"]];
+      var best = null;
+      opts.forEach(function (o) { if (!best || Math.abs(o[0] - tsp) < Math.abs(best[0] - tsp)) best = o; });
+      return Math.abs(best[0] - tsp) / tsp < 0.12 ? best[1] : tsp.toFixed(2).replace(/0$/, "");
+    }
+    function calc() {
+      var g = parseFloat(vol.value), cloudy = $("bleachCloudy").checked;
+      var perGal = strength === "825" ? 6 : 8;
+      var drops = g * perGal * (cloudy ? 2 : 1);
+      var liters = g * 3.785;
+      $("bleachVolLbl").textContent = (Math.round(g * 100) / 100) + " gallon" + (g === 1 ? "" : "s") + " (" + (liters < 10 ? liters.toFixed(1) : Math.round(liters)) + " L)";
+      var dTxt = (Math.round(drops * 10) / 10) + " drop" + (drops === 1 ? "" : "s");
+      $("bleachDose").textContent = dTxt;
+      var tsp = drops / 64, sub = "≈ " + (Math.round(drops / 64 * 4.93 * 100) / 100) + " mL";
+      if (tsp >= 0.1) sub += " • about " + frac(tsp) + " teaspoon" + (tsp > 1 ? "s" : "");
+      if (tsp >= 3) sub += " (" + frac(tsp / 3) + " tablespoon" + (tsp / 3 > 1 ? "s" : "") + ")";
+      sub += " • " + perGal * (cloudy ? 2 : 1) + " drops per gallon of " + (strength === "825" ? "8.25%" : "5–6%") + " bleach" + (cloudy ? " (doubled for cloudy/cold water)" : "");
+      $("bleachDoseSub").textContent = sub;
+    }
+    vol.addEventListener("input", calc);
+    $("bleachCloudy").addEventListener("change", calc);
+    $("bleachStrength").addEventListener("click", function (e) {
+      var b = e.target.closest("[data-bleach]"); if (!b) return;
+      strength = b.dataset.bleach;
+      $("bleachStrength").querySelectorAll("button").forEach(function (x) { var on = x === b; x.classList.toggle("active", on); x.setAttribute("aria-pressed", on ? "true" : "false"); });
+      calc();
+    });
+    function showLeft() { var s = Math.max(0, Math.ceil(left)); $("bleachTimerVal").textContent = Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2); }
+    function tick() {
+      left = (endAt - Date.now()) / 1000;
+      if (left <= 0) { left = 0; clearInterval(timer); timer = null; showLeft(); $("bleachTimerBtn").textContent = "⏱ Start 30-minute wait"; $("bleachTimerMsg").textContent = "✔ 30 minutes are up — check for a slight bleach smell before drinking."; try { if (navigator.vibrate) navigator.vibrate([300, 150, 300]); } catch (e) {} return; }
+      showLeft();
+    }
+    $("bleachTimerBtn").addEventListener("click", function () {
+      if (timer) { clearInterval(timer); timer = null; left = 1800; showLeft(); this.textContent = "⏱ Start 30-minute wait"; $("bleachTimerMsg").textContent = ""; return; }
+      endAt = Date.now() + 1800 * 1000; left = 1800; timer = setInterval(tick, 500);
+      this.textContent = "⏹ Cancel timer"; $("bleachTimerMsg").textContent = "Waiting 30 minutes after adding bleach…"; showLeft();
+    });
+    calc();
+  })();
+
+  /* ---------- Fallout Decay Clock ---------- */
+  (function fallout() {
+    var startBtn = $("falloutStartBtn"); if (!startBtn) return;
+    var KEY = "arkstick_fallout_start_v1";
+    function startTs() { var v = parseInt(lsGet(KEY) || "", 10); return isFinite(v) && v > 0 ? v : null; }
+    function fmtDur(h) {
+      var totalMin = Math.floor(h * 60), d = Math.floor(totalMin / 1440), hh = Math.floor((totalMin % 1440) / 60), mm = totalMin % 60;
+      return (d ? d + "d " : "") + hh + "h " + mm + "m";
+    }
+    function render() {
+      var st = startTs();
+      if (!st) { $("falloutElapsed").textContent = "Not started"; $("falloutPct").textContent = "Press Start when the blast happens, or enter the hours since the blast."; startBtn.textContent = "▶ Start clock now (blast just happened)"; return; }
+      startBtn.textContent = "↻ Restart clock from now";
+      var h = Math.max(0, (Date.now() - st) / 3600000);
+      $("falloutElapsed").textContent = fmtDur(h);
+      if (h < 1) {
+        $("falloutPct").innerHTML = "Under 1 hour — radiation is at its most dangerous. Stay sheltered. The 7-10 estimate begins at 1 hour.";
+      } else {
+        var pct = 100 * Math.pow(h, -1.2);
+        var txt = pct >= 10 ? pct.toFixed(1) : pct >= 1 ? pct.toFixed(2) : pct.toFixed(3);
+        $("falloutPct").innerHTML = "Estimated radiation remaining: <b style=\"color:#fb923c;font-size:20px;\">" + txt + "%</b> of the 1-hour level";
+      }
+    }
+    startBtn.addEventListener("click", function () { lsSet(KEY, String(Date.now())); render(); });
+    $("falloutResetBtn").addEventListener("click", function () { lsDel(KEY); $("falloutHours").value = ""; render(); });
+    $("falloutSetBtn").addEventListener("click", function () {
+      var h = parseFloat($("falloutHours").value);
+      if (!isFinite(h) || h < 0) { $("falloutHours").focus(); return; }
+      lsSet(KEY, String(Math.round(Date.now() - h * 3600000))); render();
+    });
+    setInterval(render, 15000);
+    render();
+  })();
+
+  /* ---------- Lightning Distance ---------- */
+  (function lightning() {
+    var btn = $("lightningBtn"); if (!btn) return;
+    var state = "idle", t0 = 0, iv = null, hist = [];
+    function show(secs) {
+      var mi = secs / 5, km = secs / 3;
+      $("lightningResult").hidden = false;
+      $("lightningDist").textContent = mi.toFixed(1) + " miles • " + km.toFixed(1) + " km away";
+      var b = $("lightningBadge");
+      if (mi < 6) { b.className = "et-badge danger"; b.textContent = "⚠ Under 6 miles — lightning is close. Seek shelter now!"; }
+      else if (mi < 10) { b.className = "et-badge warn"; b.textContent = "Under 10 miles — head to shelter now"; }
+      else { b.className = "et-badge ok"; b.textContent = "Over 10 miles — still seek shelter if storms are approaching"; }
+      hist.unshift({ s: secs, mi: mi, km: km }); hist = hist.slice(0, 3);
+      $("lightningHistory").innerHTML = hist.map(function (h) { return "<li><b>" + h.s.toFixed(1) + " s</b> → " + h.mi.toFixed(1) + " miles (" + h.km.toFixed(1) + " km)</li>"; }).join("");
+    }
+    function reset() { state = "idle"; clearInterval(iv); btn.textContent = "⚡ Saw Flash"; btn.classList.remove("waiting"); $("lightningSecs").textContent = "0.0"; }
+    btn.addEventListener("click", function () {
+      if (state === "idle") {
+        state = "waiting"; t0 = performance.now(); btn.textContent = "🌩 Heard Thunder (tap now)"; btn.classList.add("waiting");
+        iv = setInterval(function () { $("lightningSecs").textContent = ((performance.now() - t0) / 1000).toFixed(1); }, 100);
+      } else {
+        var secs = (performance.now() - t0) / 1000;
+        clearInterval(iv); $("lightningSecs").textContent = secs.toFixed(1);
+        show(secs); state = "idle"; btn.textContent = "⚡ Saw Flash (new reading)"; btn.classList.remove("waiting");
+      }
+    });
+    $("lightningResetBtn").addEventListener("click", function () { reset(); $("lightningResult").hidden = true; });
+  })();
+
+  /* ---------- Offline Medical Card QR ---------- */
+  (function medqr() {
+    var gen = $("mqrGenBtn"); if (!gen) return;
+    var KEY = "arkstick_med_card_v1";
+    var F = { name: "mqrName", blood: "mqrBlood", allergies: "mqrAllergies", meds: "mqrMeds", conds: "mqrConds", contact: "mqrContact" };
+    function data() { var d = {}; Object.keys(F).forEach(function (k) { d[k] = ($(F[k]).value || "").trim(); }); return d; }
+    function fill(d) { Object.keys(F).forEach(function (k) { if (d && d[k] != null) $(F[k]).value = d[k]; }); }
+    function text(d) {
+      var L = ["ARKSTICK MEDICAL CARD"];
+      L.push("Name: " + (d.name || "-"));
+      L.push("Blood type: " + (d.blood || "Unknown"));
+      L.push("Allergies: " + (d.allergies || "None listed"));
+      L.push("Medications: " + (d.meds || "None listed"));
+      L.push("Conditions: " + (d.conds || "None listed"));
+      L.push("Emergency contact: " + (d.contact || "-"));
+      return L.join("\n");
+    }
+    function build(save) {
+      var d = data();
+      if (save) { lsSet(KEY, JSON.stringify(d)); $("mqrSaved").textContent = "Saved on this device"; }
+      var t = text(d);
+      try {
+        var qr = window.ArkQR.draw($("mqrCanvas"), t, { ecl: "M" });
+        $("mqrText").textContent = t;
+        $("mqrInfo").textContent = "QR version " + qr.version + " • " + qr.size + "×" + qr.size + " • generated offline";
+        $("mqrOut").hidden = false;
+      } catch (e) {
+        $("mqrOut").hidden = false; $("mqrText").textContent = t; $("mqrInfo").textContent = "Could not make the QR code: " + e.message;
+      }
+    }
+    var saved = null; try { saved = JSON.parse(lsGet(KEY) || "null"); } catch (e) {}
+    if (saved) { fill(saved); build(false); $("mqrSaved").textContent = "Loaded saved card"; }
+    gen.addEventListener("click", function () { build(true); });
+    var deb = null;
+    Object.keys(F).forEach(function (k) { $(F[k]).addEventListener("input", function () { clearTimeout(deb); deb = setTimeout(function () { if (!$("mqrOut").hidden || Object.keys(data()).some(function (x) { return data()[x]; })) build(true); }, 350); }); });
+    $("mqrClearBtn").addEventListener("click", function () { lsDel(KEY); fill({ name: "", blood: "", allergies: "", meds: "", conds: "", contact: "" }); $("mqrOut").hidden = true; $("mqrSaved").textContent = "Cleared"; });
+    $("mqrPrintBtn").addEventListener("click", function () {
+      try {
+        var url = $("mqrCanvas").toDataURL("image/png");
+        var w = window.open("", "_blank");
+        if (!w) { var a = document.createElement("a"); a.href = url; a.download = "arkstick-medical-qr.png"; a.click(); return; }
+        w.document.write('<html><head><title>ArkStick Medical Card</title></head><body style="font-family:sans-serif;text-align:center;padding:24px"><h2>Medical Card</h2><img src="' + url + '" style="width:320px;image-rendering:pixelated"><pre style="text-align:left;display:inline-block">' + esc($("mqrText").textContent) + "</pre></body></html>");
+        w.document.close(); setTimeout(function () { try { w.print(); } catch (e) {} }, 300);
+      } catch (e) {}
+    });
+  })();
+})();
+</script>
+
 </body>
 </html>
