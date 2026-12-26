@@ -1901,7 +1901,7 @@
       <button class="nv-btn rail-nv" data-nv-toggle aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span>Night Vision</span></button>
       <div class="rail-status">
         <div class="rs-top"><span class="dot ok"></span>100% OFFLINE</div>
-        <div class="rs-sub" id="railStats">27 guides • 18 diagrams • Local AI</div>
+        <div class="rs-sub" id="railStats">28 guides • 18 diagrams • Local AI</div>
       </div>
     </div>
   </aside>
@@ -1962,7 +1962,7 @@
         <div class="usearch-results" id="uSearchResults" hidden aria-live="polite"></div>
       </div>
 
-      <div class="home-sec-h"><h2>Quick Launch</h2><span id="homeCounts">27 guides • 1,716 passages • 18 diagrams</span></div>
+      <div class="home-sec-h"><h2>Quick Launch</h2><span id="homeCounts">28 guides • 1,722 passages • 18 diagrams</span></div>
       <div class="ql-grid" id="quickLaunch">
         <button type="button" class="ql-btn" data-open-photoid><span class="ql-ico">📷</span><span class="ql-name">Photo ID</span><span class="ql-sub">Offline Vision AI — plants, bites, gear &amp; more</span></button>
         <button type="button" class="ql-btn" id="homeFamilyPlanBtn" data-tile="familyplan"><span class="ql-ico">👨‍👩‍👧‍👦</span><span class="ql-name">Family Plan</span><span class="ql-sub">Contacts, rally points &amp; go-bag lists</span></button>
@@ -2887,6 +2887,168 @@
 </div>
 
 <script>
+/* ===== ACE-50: Off-Grid Mesh Radio Guide (Heltec V4 & Meshtastic) =====
+   Adds the guide to the in-memory library (All Guides list, Comms & Power filter,
+   library search, Universal Search) without changing knowledge.json. */
+(function () {
+  var GID = "offgrid-mesh-radio-guide";
+  var TITLE = "Off-Grid Mesh Radio Guide (Heltec V4 & Meshtastic)";
+  var SECTIONS = [
+    { id: "mesh-sec-1", title: "What It Does: Off-Grid Mesh Texting & GPS Sharing", text:
+"OFF-GRID MESH RADIO GUIDE (HELTEC V4 & MESHTASTIC)\n" +
+"========================\n" +
+"Written in plain English for families. No radio license or technical background needed to get started.\n\n" +
+"WHAT IT DOES\n" +
+"A Heltec V4 running Meshtastic is a small, low-power radio that lets you send encrypted text messages and share your GPS location with family and neighbors when there is no cell service and no internet.\n\n" +
+"- Messages hop from radio to radio (a \"mesh\"), so each radio helps carry messages farther.\n" +
+"- Messages on your private channel are encrypted, so strangers can't read them.\n" +
+"- Works phone-to-phone through Bluetooth: your phone types the message, the radio sends it.\n" +
+"- Uses very little power, so a small battery or solar panel can keep it running for days.\n\n" +
+"WHAT'S IN THIS GUIDE\n" +
+"1. Assemble the Heltec V4 Kit\n" +
+"2. Flash Meshtastic Firmware\n" +
+"3. Set Region on the Board\n" +
+"4. Pair With Your Phone\n" +
+"5. Field Tips & Quick Troubleshooting\n\n" +
+"WHAT YOU NEED\n" +
+"- Heltec V4 board (WiFi LoRa 32 V4)\n" +
+"- The black antenna and the small GPS module from the kit\n" +
+"- A USB-C DATA cable (some charging-only cables won't work)\n" +
+"- A computer with a Chrome or Edge browser (for the one-time firmware install, while you still have internet)\n" +
+"- A phone with the free Meshtastic app" },
+
+    { id: "mesh-sec-2", title: "1. Assemble the Heltec V4 Kit (Antenna & GPS)", text:
+"1. ASSEMBLE THE HELTEC V4 KIT\n" +
+"========================\n" +
+"Step 1 - Attach the antenna FIRST\n" +
+"- Find the small, round gold connector on the FRONT of the board (called U.FL).\n" +
+"- Line up the black antenna's small plug over it and press straight down until it snaps firmly into place.\n" +
+"- IMPORTANT: Always attach the antenna BEFORE powering on the board. Turning the radio on without an antenna can damage the transmitter.\n\n" +
+"Step 2 - Plug in the GPS module\n" +
+"- Turn the board over. Find the white port on the BACK.\n" +
+"- Plug the GPS module's cable into the white port and push gently until it is fully seated.\n\n" +
+"Step 3 - Set the extras aside for now\n" +
+"- The included header pins and the red/black JST wires (for a battery or solar panel) are NOT needed for initial setup.\n" +
+"- Keep them in the box for later, when you want to add battery or solar power.\n\n" +
+"QUICK CHECK\n" +
+"- Antenna snapped on (front)\n" +
+"- GPS module plugged in (back)\n" +
+"- Nothing else connected yet" },
+
+    { id: "mesh-sec-3", title: "2. Flash Meshtastic Firmware onto the Heltec V4", text:
+"2. FLASH MESHTASTIC FIRMWARE\n" +
+"========================\n" +
+"\"Flashing\" means installing the Meshtastic software onto the board. You only do this once, and it needs internet, so do it BEFORE an emergency.\n\n" +
+"Step 1 - Connect to the computer\n" +
+"- Make sure the antenna is attached.\n" +
+"- Plug the board into your computer with a USB-C data cable.\n\n" +
+"Step 2 - Open the web flasher\n" +
+"- In Chrome or Edge, go to: flasher.meshtastic.org\n\n" +
+"Step 3 - Choose the board and firmware\n" +
+"- Select Heltec, then Heltec V4.\n" +
+"- Pick a Stable firmware version (Beta is fine if you want the newest features).\n" +
+"- Leave the baud rate at 115200.\n" +
+"- Turn Full Erase and Install ON.\n\n" +
+"CRITICAL WARNING\n" +
+"- Leave the MESHTASTIC UI toggle OFF.\n" +
+"- That option is only for boards with a color touch screen (TFT). The Heltec V4 has a small OLED screen, and turning Meshtastic UI on can leave it with a blank or unusable screen.\n\n" +
+"Step 4 - Install\n" +
+"- Click the install button and follow the on-screen prompts to pick the board's USB port.\n" +
+"- Wait until it says the install is finished. Don't unplug the board while it is flashing.\n" +
+"- The board restarts on its own when done." },
+
+    { id: "mesh-sec-4", title: "3. Set Region on the Board (PRG & RST Buttons)", text:
+"3. SET REGION ON THE BOARD\n" +
+"========================\n" +
+"After flashing, the screen asks you to pick your LoRa region. This tells the radio which frequencies are legal where you live.\n\n" +
+"THE TWO BUTTONS\n" +
+"- PRG (on the top edge): short click to MOVE to the next choice, long-press to SELECT.\n" +
+"- RST: restarts (reboots) the board if the screen is stuck or you want to start over.\n\n" +
+"STEPS\n" +
+"1. If the region screen isn't showing, press RST to reboot.\n" +
+"2. Short-click PRG to move through the list until US is highlighted (or your own local region if you are outside the US).\n" +
+"3. Long-press PRG to select it.\n" +
+"4. The board reboots.\n\n" +
+"AFTER THE REBOOT\n" +
+"- Short-clicking PRG cycles through the screens: Messages, Last Heard, Distance, GPS, and Clock.\n" +
+"- Seeing these screens means the board is set up and ready to pair with your phone." },
+
+    { id: "mesh-sec-5", title: "4. Pair the Meshtastic Radio With Your Phone", text:
+"4. PAIR WITH YOUR PHONE\n" +
+"========================\n" +
+"Step 1 - Install the app\n" +
+"- Install the free Meshtastic app from the App Store (iPhone) or Google Play (Android). Do this while you still have internet.\n\n" +
+"Step 2 - Pair over Bluetooth\n" +
+"- Turn on Bluetooth on your phone.\n" +
+"- Open the Meshtastic app and choose your Heltec V4 from the list of nearby radios.\n" +
+"- If the radio shows a pairing code on its screen, type that code into your phone.\n\n" +
+"Step 3 - Set up the radio\n" +
+"- Tap Set Up Radio.\n" +
+"- Keep the default Long Range - Fast preset to start. It is a good balance of distance and speed.\n" +
+"- Give your radio a short name so family members can recognize it.\n\n" +
+"TIP: SET UP A PRIVATE FAMILY CHANNEL AHEAD OF TIME\n" +
+"- In the app, create a private, encrypted channel just for your family.\n" +
+"- Share that channel's QR code IN PERSON, so each family member can scan it with their own radio.\n" +
+"- Practice sending a few messages before an emergency, so everyone knows how.\n" +
+"- Keep the QR code private. Anyone who has it can join your family channel." },
+
+    { id: "mesh-sec-6", title: "5. Field Tips & Quick Troubleshooting for Mesh Radios", text:
+"5. FIELD TIPS & QUICK TROUBLESHOOTING\n" +
+"========================\n" +
+"GET MORE RANGE\n" +
+"- Height and line-of-sight matter most for LoRa range.\n" +
+"- A hilltop, upstairs window, or rooftop works far better than a basement or a car.\n" +
+"- Hold or mount the antenna upright, and keep it away from metal.\n" +
+"- If someone in between has a radio placed up high, it can relay (hop) your messages farther.\n\n" +
+"SAVE BATTERY\n" +
+"- Turn the radio off when you don't need it, and agree on check-in times with your family.\n" +
+"- Later, the red/black JST wires can connect a battery or small solar panel for longer use.\n\n" +
+"QUICK TROUBLESHOOTING\n" +
+"- Board won't show up in the browser flasher: try a different USB-C cable. Many charging cables have no data lines. Also make sure you are using Chrome or Edge.\n" +
+"- Screen is blank or odd after flashing: check that MESHTASTIC UI was left OFF, then flash again with Full Erase and Install ON.\n" +
+"- Screen frozen: press RST to reboot.\n" +
+"- Phone won't pair: make sure Bluetooth is on, the radio is powered, and it isn't already connected to another phone.\n" +
+"- Messages not arriving: move higher with a clear view, confirm everyone is on the same region and the same family channel, and check the antenna is firmly attached.\n" +
+"- No GPS location: make sure the GPS module is fully seated in the white port on the back, and step outside with a view of the sky." }
+  ];
+
+  function addGuide(KB) {
+    if (!KB || !Array.isArray(KB.guides) || !Array.isArray(KB.chunks)) return;
+    if (KB.guides.some(function (g) { return g.id === GID; })) return;
+    var guide = {
+      id: GID, title: TITLE,
+      source: "ArkStick plain-English guide (Heltec V4 & Meshtastic LoRa setup)",
+      category: "Comms & Radio",
+      sections: SECTIONS.map(function (s) { return { id: s.id, title: s.title, text: s.text }; })
+    };
+    var at = KB.guides.findIndex(function (g) { return g.id === "radio-comms-cheat-sheet"; });
+    if (at < 0) KB.guides.push(guide); else KB.guides.splice(at + 1, 0, guide);
+    SECTIONS.forEach(function (s, i) {
+      KB.chunks.push({ id: "mesh-c" + (i + 1), guideId: GID, guideTitle: TITLE, category: "Comms & Radio", sectionId: s.id, sectionTitle: s.title, text: s.text });
+    });
+    KB.guideCount = KB.guides.length;
+    KB.chunkCount = KB.chunks.length;
+  }
+
+  var _fetch = window.fetch;
+  if (typeof _fetch === "function") {
+    window.fetch = function (input) {
+      var url = typeof input === "string" ? input : (input && input.url) || "";
+      var p = _fetch.apply(this, arguments);
+      if (!/(^|\/)knowledge\.json(\?|#|$)/.test(url)) return p;
+      return p.then(function (r) {
+        if (!r || !r.ok) return r;
+        return r.clone().json().then(function (kb) {
+          try { addGuide(kb); } catch (e) { console.warn(e); }
+          return new Response(JSON.stringify(kb), { status: 200, headers: { "Content-Type": "application/json" } });
+        }, function () { return r; });
+      });
+    };
+  }
+})();
+</script>
+
+<script>
 (function() {
   const STOPWORDS = new Set([
     "a","an","and","are","as","at","be","by","for","from","has","he","in","is","it","its",
@@ -3460,7 +3622,7 @@
       if (pdfGuides.length) {
         const shelfHtml = '<div class="reader-meta">Offline ArkStick Library (' + KB.guideCount + ' guides, ' + KB.chunkCount + ' searchable passages)</div>' +
           '<h2 class="reader-title">Select a guide or open an official PDF</h2>' +
-          '<div class="reader-body">All 27 offline manuals — U.S. Army manuals (FM 21-76, FM 4-25.11), FEMA &amp; Red Cross guides, USDA Home Canning guides, Self-Defense Fundamentals, Securing Dwellings &amp; Perimeter Alerts, Emergency Sanitation, Survival Hacks &amp; Dangerous Myths, Emergency Radio &amp; Comms Cheat Sheet, Home Shut-Off &amp; Vehicle Breakdown Basics, the Severe Weather &amp; Natural Disasters Field Guide, and the Printable Family Plan &amp; Wallet Cards — are searchable instantaneously offline.</div>' +
+          '<div class="reader-body">All 28 offline manuals — U.S. Army manuals (FM 21-76, FM 4-25.11), FEMA &amp; Red Cross guides, USDA Home Canning guides, Self-Defense Fundamentals, Securing Dwellings &amp; Perimeter Alerts, Emergency Sanitation, Survival Hacks &amp; Dangerous Myths, Emergency Radio &amp; Comms Cheat Sheet, the Off-Grid Mesh Radio Guide (Heltec V4 &amp; Meshtastic), Home Shut-Off &amp; Vehicle Breakdown Basics, the Severe Weather &amp; Natural Disasters Field Guide, and the Printable Family Plan &amp; Wallet Cards — are searchable instantaneously offline.</div>' +
           '<div class="pdf-shelf">' + pdfGuides.map(g =>
             '<a class="pdf-card" href="' + escHtml(g.pdfFile) + '" target="_blank" rel="noopener"><div class="pdf-card-title">📄 ' + escHtml(g.title) + '</div><div class="pdf-card-meta">' + escHtml(g.category) + (g.pageCount ? ' • ' + g.pageCount + ' pages' : '') + '</div></a>'
           ).join("") + '</div>';
@@ -5080,7 +5242,7 @@ function logs(x, y) {
   const VIEW_TITLES = {
     home: ["Home Command Center", "Flagship offline survival instrument • arkstick.com"],
     chat: ["AI Survival Assistant", "Offline Qwen 2.5 • answers cite the bundled library"],
-    library: ["Survival Library", "27 guides • 1,716 searchable passages • official PDFs"],
+    library: ["Survival Library", "28 guides • 1,722 searchable passages • official PDFs"],
     visuals: ["Visual Diagrams & Videos", "18 step-by-step diagrams • English CPR video"],
     wiki: ["Offline Wiki & Libraries", "15 offline Kiwix libraries • Wikipedia, medical, preparedness & more"],
     tools: ["Field Tools", "Morse code • radio & comms • conversions • PDF shelf • night vision"],
